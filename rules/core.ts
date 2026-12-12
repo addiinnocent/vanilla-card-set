@@ -1,5 +1,5 @@
 /**
- * Spell Poker — the card model and the payment rule.
+ * Fantasy Fire Siege — the card model and the payment rule.
  *
  * Card model: Arcmage (https://arcmage.org), CC BY-SA 4.0 — names, artwork
  * and stats; the rules are our own (docs/feat/card-script.md). Factions

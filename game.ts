@@ -1,5 +1,5 @@
 /**
- * Spell Poker as a card-pipeline game (packages/card-pipeline; this file
+ * Fantasy Fire Siege as a card-pipeline game (packages/card-pipeline; this file
  * is the one `card-pipeline` finds by its default name) — the ONE
  * place the pipeline learns our rules: the card set, how a text reads (the
  * card script), what a legal proposal is (the gate) and what a designer
@@ -14,9 +14,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineGame, type Card, type FaceParts, type Proposal, type Review } from 'card-pipeline';
-import { DESIGNED_FACTIONS, SPELL_POKER_CARDS, TOKEN_CARD, isOwnCard, isTokenCard, type ArcmageSnapshotCard } from './data/index.js';
+import { DESIGNED_FACTIONS, SIEGE_CARDS, TOKEN_CARD, isOwnCard, isTokenCard, type ArcmageSnapshotCard } from './data/index.js';
 import {
   SIEGE_CITY_TEMPLATES,
+  SIEGE_ABILITY_TEMPLATES,
   SIEGE_EFFECT_TEMPLATES,
   SIEGE_LASTING_TEMPLATES,
   SIEGE_KEYWORD_RULES,
@@ -55,7 +56,7 @@ const numeric = (v: string | null): number | null => (/^\d+$/.test(v ?? '') ? Nu
 const isToken = isTokenCard;
 /** The token cards — printed with a TOKEN pill where a card has its cost:
  *  a token is never cast, an effect puts it on the board. */
-const TOKEN_IDS = new Set(SPELL_POKER_CARDS.filter(isTokenCard).map((c) => c.guid));
+const TOKEN_IDS = new Set(SIEGE_CARDS.filter(isTokenCard).map((c) => c.guid));
 
 /** A set card as the pipeline sees it — its print is `<guid>.webp`. */
 export function toPipelineCard(c: ArcmageSnapshotCard): Card {
@@ -98,7 +99,7 @@ function asSiegeCard(p: Pick<Proposal, 'name' | 'faction' | 'type' | 'subTypes' 
 /** The designed creatures' stat totals by cost — the size a body may have. */
 function bodyBudget(): Map<number, number> {
   const max = new Map<number, number>();
-  for (const c of SPELL_POKER_CARDS) {
+  for (const c of SIEGE_CARDS) {
     if (c.type !== 'Creature' || isToken(c) || !DESIGNED_FACTIONS.includes(c.faction) || c.cost == null) continue;
     const total = (numeric(c.attack) ?? 0) + (numeric(c.defense) ?? 0);
     max.set(c.cost, Math.max(max.get(c.cost) ?? 0, total));
@@ -174,18 +175,19 @@ export function cardDesignBrief(): string {
     .join('\n');
   const cityBonuses = SIEGE_CITY_TEMPLATES.map((t) => `- ${t.text}${t.note ? `   ${t.note}` : ''}`).join('\n');
   const effects = SIEGE_EFFECT_TEMPLATES.map((t) => `- ${t.text}   [target: ${t.target}] ${t.note}`).join('\n');
+  const abilities = SIEGE_ABILITY_TEMPLATES.map((t) => `- ${t.text}   ${t.note}`).join('\n');
   const lasting = SIEGE_LASTING_TEMPLATES.map((t) => `- ${t.text}   [target: ${t.target}] ${t.note}`).join('\n');
-  const reference = SPELL_POKER_CARDS.filter((c) => DESIGNED_FACTIONS.includes(c.faction) && !isToken(c) && c.ruleText !== '')
+  const reference = SIEGE_CARDS.filter((c) => DESIGNED_FACTIONS.includes(c.faction) && !isToken(c) && c.ruleText !== '')
     .map(referenceLine)
     .join('\n');
-  return `You design cards for Spell Poker, a weekly fantasy card game played by small friend groups.
+  return `You design cards for Fantasy Fire Siege, a weekly fantasy card game played by small friend groups.
 
 THE GAME. Two players a week: one ATTACKS, one DEFENDS a castle. Five battle days. Each player has a hand of 7 cards for the whole week. Each player fields ONE city for the week, and that city gives their mana, all of it in the city's faction: the defender 1 on day one rising to 5 on day five, the attacker one more every day (2 rising to 6) — the head start for moving first. A card needs at least one mana of its own faction, so a hand is built around the faction of the city it is played with, and mana a card GIVES (in a named faction, or of any faction) is how a card of another faction is played. An artifact is paid with any mana. Unspent mana is lost at dusk. A card may cost more than a day gives — then it needs ramp to be cast, and it is a rare, game-changing card. The defender's city is also the wall: its defence is what the attacker must bring to 0 — and a city may carry one bonus for its defender (a richer city, a wall that mends, a moat). The attacker's city stays home and cannot be attacked. ONLY THE ATTACKER HAS CREATURES ON THE BOARD: the defender fields none and answers the attacker's host with spells — damage, destroy, weaken, freeze (a frozen creature does not attack that day) — and by raising the wall. A day is one turn each, the attacker first: the attacker casts creatures and spells (a creature attacks from the day it is cast); then the defender sees the whole host and casts their answers; at dusk every standing, unfrozen creature deals its attack to the wall. A creature dies when damage reaches its defence; wounds, freezes and one-day effects end at dusk, deaths are permanent. The attacker wins when the wall reaches 0, the defender wins by holding through day five. A creature on the board has no abilities to use — it attacks; everything else a card does happens when it is cast. A card the role cannot use (a creature in the defender's hand, removal in the attacker's) stays in hand, dead for the week. RAMP is on cards: a one-day burst of mana, or a cheap spell that makes the city give more mana every day. The player does not know in advance whether they attack or defend: a faction needs both creatures and buffs for the attack and answers for the defence, and a single card is good when it is clearly strong in one role.
 
 THE CARD SCRIPT. A card's rules text is written in a strict vocabulary and is executed literally by the game engine. One ability per line. Use ONLY the forms below, with their exact wording — change only the numbers, the keyword, the subtype, the faction and the token's stats and name. Any other sentence makes the card invalid. Do not add reminder text.
 
 Line forms by card type:
-- Creature: a keyword line ("Flying, First strike."), "Arrival: <effect>." (untargeted effects only, when it is cast).
+- Creature: a keyword line ("Flying, First strike."), "Arrival: <effect>." (untargeted effects only, when it is cast). Rarely an ABILITY line, "Once: <ability>." — used from the board, free, one time (the abilities are listed below).
 - Spell, Event: "<effect>." — one line per effect. All targeted effects of one card share a single target, so never mix enemy-target and own-target effects on one card.
 - Enchantment: a card that STAYS on the creature it is cast at, for as long as that creature stands (it is gone when the creature dies or leaves). Every line is a lasting effect from the list below, written "Enchanted creature <…>." — either boons for one of the attacker's own creatures, or curses the defender puts on an enemy creature; never both on one card. An enchantment has no one-day effects.
 - Artifact: an object that STAYS on its owner's board once cast (casting does nothing else) and is used from there, on the owner's turn, for free. It has exactly ONE ability, untargeted effects only: "Use: <effect>." (usable once a day, every day) or "Sacrifice: <effect>." (usable once — the artifact is gone). Further effects of the same ability follow as plain "<effect>." lines. An artifact is always Neutral (faction none — any mana pays for it), has no attack or defense, cannot be attacked or targeted, and is the only card that may cost 0. An EQUIPMENT is an artifact whose one ability is "Equip: Bearer <…>." with further "Bearer <…>." lines — boons only, from the lasting effects below: it is cast AT one of the attacker's creatures and stays on it; when its bearer dies it stays on the board and its owner moves it onto another creature for free, once a day. It cannot be removed, so it gives a little less than an enchantment of its cost; it costs at least 1.
@@ -199,6 +201,9 @@ ${keywords}
 
 Effects (canonical wording):
 ${effects}
+
+Creature abilities — a creature's "Once:" line only:
+${abilities}
 
 Lasting effects — for an Enchantment ("Enchanted creature …") and an Equipment ("Bearer …") only:
 ${lasting}
@@ -222,7 +227,7 @@ function applyProposal(card: Card, proposal: Proposal): string {
   const source = readFileSync(textsFile, 'utf8');
   const entry = new RegExp(`^  \\{ guid: '${card.id}',.*\\},$`, 'm');
   if (!entry.test(source)) throw new Error(`no entry for ${card.id} in card-texts.ts`);
-  const printed = SPELL_POKER_CARDS.find((c) => c.guid === card.id)!;
+  const printed = SIEGE_CARDS.find((c) => c.guid === card.id)!;
   const stats =
     card.type === 'Creature'
       ? (['attack', 'defense'] as const)
@@ -238,10 +243,10 @@ function applyProposal(card: Card, proposal: Proposal): string {
 }
 
 export default defineGame({
-  name: 'Spell Poker',
+  name: 'Fantasy Fire Siege',
   factions: FACTIONS,
   types: CARD_TYPES,
-  cards: () => SPELL_POKER_CARDS.map(toPipelineCard),
+  cards: () => SIEGE_CARDS.map(toPipelineCard),
   out: { prints: resolve(assets, 'print'), proposals: resolve(assets, 'proposals') },
 
   // the face: every keyword with its one-line rule, then the other lines
