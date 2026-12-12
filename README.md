@@ -1,6 +1,6 @@
 # Vanilla card set — printed card faces
 
-The finished card faces of the **Vanilla** set: 458 cards across five
+The finished card faces of the **Vanilla** set: 462 cards across five
 factions, built on the libre card game [Arcmage](https://arcmage.org).
 
 Each card is one picture, drawn by code from the card's data and its

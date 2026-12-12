@@ -556,7 +556,7 @@
   "name": "Binding Contract",
   "faction": "houseOfNobles",
   "type": "Enchantment",
-  "cost": 4,
+  "cost": 2,
   "artist": "Emilien Rotival",
   "artworkLicensor": "Battle for Wesnoth",
   "own": false,
@@ -754,6 +754,18 @@
   "own": false,
   "file": "print/ea359438-22f9-4175-a238-ada31623843d.webp",
   "tile": "print/ea359438-22f9-4175-a238-ada31623843d.s.webp"
+ },
+ {
+  "id": "da068ea6-c8d8-41b6-a0dc-e86350bfa7fe",
+  "name": "Burning Arrow",
+  "faction": "redBanner",
+  "type": "Event",
+  "cost": 1,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/da068ea6-c8d8-41b6-a0dc-e86350bfa7fe.webp",
+  "tile": "print/da068ea6-c8d8-41b6-a0dc-e86350bfa7fe.s.webp"
  },
  {
   "id": "22f56df9-24ba-4268-b0f3-542a032e7b0f",
@@ -1776,6 +1788,18 @@
   "tile": "print/d8226916-b7aa-4039-8614-9cff654ab51b.s.webp"
  },
  {
+  "id": "568b9b1c-5836-4016-9d1f-dc1002e853b0",
+  "name": "Faction Recall",
+  "faction": "houseOfNobles",
+  "type": "Event",
+  "cost": 1,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/568b9b1c-5836-4016-9d1f-dc1002e853b0.webp",
+  "tile": "print/568b9b1c-5836-4016-9d1f-dc1002e853b0.s.webp"
+ },
+ {
   "id": "798c326f-a14d-48ef-acb6-08fd5535e08a",
   "name": "Faction Signet",
   "faction": "none",
@@ -1822,6 +1846,18 @@
   "own": false,
   "file": "print/bc91e84b-f231-4997-8e94-7f9fcdddc982.webp",
   "tile": "print/bc91e84b-f231-4997-8e94-7f9fcdddc982.s.webp"
+ },
+ {
+  "id": "ae736b3a-1a1f-4c57-b14b-5fa98277df04",
+  "name": "Fast Walk",
+  "faction": "houseOfNobles",
+  "type": "Event",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/ae736b3a-1a1f-4c57-b14b-5fa98277df04.webp",
+  "tile": "print/ae736b3a-1a1f-4c57-b14b-5fa98277df04.s.webp"
  },
  {
   "id": "4e87f673-2ecf-4aa2-b384-1cfb3fa0f30d",
@@ -3244,7 +3280,7 @@
   "name": "Morph",
   "faction": "redBanner",
   "type": "Creature — Dragon",
-  "cost": 3,
+  "cost": 4,
   "artist": "AI Generated",
   "artworkLicensor": "wtactics.org",
   "own": false,
@@ -4024,7 +4060,7 @@
   "name": "Rope Trap",
   "faction": "gaian",
   "type": "Enchantment",
-  "cost": 4,
+  "cost": 2,
   "artist": "Santiago Iborra",
   "artworkLicensor": "wtactics.org",
   "own": false,
@@ -4744,7 +4780,7 @@
   "name": "Tame",
   "faction": "redBanner",
   "type": "Creature — Desert Troll",
-  "cost": 3,
+  "cost": 2,
   "artist": "Bora Orcal",
   "artworkLicensor": "Battle for Wesnoth",
   "own": false,
@@ -4978,6 +5014,18 @@
   "own": false,
   "file": "print/78410907-4984-448b-af9d-db5d2721293f.webp",
   "tile": "print/78410907-4984-448b-af9d-db5d2721293f.s.webp"
+ },
+ {
+  "id": "384d8a93-f1f0-4abe-bede-409eaf751cd4",
+  "name": "Time Wheel",
+  "faction": "houseOfNobles",
+  "type": "Event",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/384d8a93-f1f0-4abe-bede-409eaf751cd4.webp",
+  "tile": "print/384d8a93-f1f0-4abe-bede-409eaf751cd4.s.webp"
  },
  {
   "id": "9f99fd52-76f5-4569-8ecc-b694ec5da1b0",

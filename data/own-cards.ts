@@ -1,7 +1,7 @@
 /**
  * Our OWN cards — cards that are not in the Arcmage snapshot: own id, own
  * artwork, own text (the card script — docs/feat/card-script.md). Hand-
- * maintained; `SPELL_POKER_CARDS` (card-texts.ts) appends them to the set.
+ * maintained; `SIEGE_CARDS` (card-texts.ts) appends them to the set.
  * A card's `ruleText` here IS its text — there is no `CARD_TEXTS` entry.
  *
  * Adding one: a fresh guid, the artwork as `card-assets/art/<guid>.webp`
@@ -37,6 +37,29 @@ const artifact = (guid: string, name: string, cost: number, rarity: Rarity, rule
   cost,
   rarity,
   loyalty: 0,
+  attack: null,
+  defense: null,
+  ruleText,
+  flavorText,
+  artist: '',
+  artworkLicensor: '',
+  imageSmall: `print/${guid}.s.webp`,
+  imageNormal: `print/${guid}.webp`,
+  imageArt: `art/${guid}.webp`,
+});
+
+/** A House of Nobles event of our own — rare, its lines as the text. */
+const nobleSpell = (guid: string, name: string, cost: number, ruleText: string, flavorText: string): OwnCard => ({
+  guid,
+  name,
+  faction: 'houseOfNobles',
+  type: 'Event',
+  typeLine: 'Event',
+  subType: 'Event',
+  subTypes: [],
+  cost,
+  rarity: 'rare',
+  loyalty: 1,
   attack: null,
   defense: null,
   ruleText,
@@ -106,6 +129,42 @@ export const OWN_CARDS: OwnCard[] = [
     imageNormal: 'print/02db7dfc-f471-4dde-83b6-45b4cc1cf7da.webp',
     imageArt: 'art/02db7dfc-f471-4dde-83b6-45b4cc1cf7da.webp',
   },
+  // the first SPELL of our own — a Red Banner arrow with a line for each
+  // role (the siege has one of the two to hit, never both): the defender
+  // shoots a creature, the attacker the castle. One mana, one damage.
+  {
+    guid: 'da068ea6-c8d8-41b6-a0dc-e86350bfa7fe',
+    name: 'Burning Arrow',
+    faction: 'redBanner',
+    type: 'Event',
+    typeLine: 'Event',
+    subType: 'Event',
+    subTypes: [],
+    cost: 1,
+    rarity: 'common',
+    loyalty: 1,
+    attack: null,
+    defense: null,
+    ruleText: 'Deal 1 damage to target creature.\nDeal 1 damage to the enemy castle.',
+    flavorText: 'It does not ask what it lands on.',
+    artist: '',
+    artworkLicensor: '',
+    imageSmall: 'print/da068ea6-c8d8-41b6-a0dc-e86350bfa7fe.s.webp',
+    imageNormal: 'print/da068ea6-c8d8-41b6-a0dc-e86350bfa7fe.webp',
+    imageArt: 'art/da068ea6-c8d8-41b6-a0dc-e86350bfa7fe.webp',
+  },
+  // the three TIME spells — House of Nobles, rare, one, two and three mana:
+  // what the oldest card game's cheapest power did, in the siege's terms.
+  // Faction Recall is card advantage where there is no deck — three cards
+  // of the sideboard join the hand, which grows past its seven (the free
+  // exchange only swaps one for one); Fast Walk a turn the opponent does
+  // not get (the attacker's host hits twice; the defender's castle is not
+  // hit at all); the Time Wheel trades the whole hand for the whole
+  // sideboard — a new hand, and more cards when the old one was spent.
+  // All of it for the week only (card-script.md).
+  nobleSpell('568b9b1c-5836-4016-9d1f-dc1002e853b0', 'Faction Recall', 1, 'Put three cards from your sideboard into your hand.', 'The House keeps more in reserve than it ever shows.'),
+  nobleSpell('ae736b3a-1a1f-4c57-b14b-5fa98277df04', 'Fast Walk', 2, 'Your host hits the castle now.\nYour castle takes no damage today.', 'A noble is never late. The hour waits.'),
+  nobleSpell('384d8a93-f1f0-4abe-bede-409eaf751cd4', 'Time Wheel', 3, 'Exchange your hand with your sideboard.', 'It takes many hands to turn back a single day.'),
 ];
 
 /**

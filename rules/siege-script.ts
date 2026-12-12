@@ -1,5 +1,5 @@
 /**
- * The card script — Spell Poker's OWN rules vocabulary. A card's rules text
+ * The card script — Fantasy Fire Siege's OWN rules vocabulary. A card's rules text
  * is written in this small, strict grammar and the text IS the definition:
  * what the player reads is exactly what the siege engine plays. There is no
  * fuzzy reading of foreign prose — a line that is not in the grammar is an
@@ -12,6 +12,11 @@
  *              Arrival: <effect>.               when it joins the board
  *              Fallen: <effect>.                when it dies
  *              Breach: <effect>.                each dusk it hits the castle
+ *              Once: <effect>.                  an ABILITY — used from the
+ *                                               board, free: one time,
+ *              Use: <effect>.                   once a day (it does not
+ *                                               attack that day), or
+ *              Sacrifice: <effect>.             by dying for it
  *   spell      <effect>.                        one line per effect (a spell
  *                                               or an event)
  *   enchantment  Enchanted creature <lasting>.  it STAYS on the creature it is
@@ -32,7 +37,7 @@
  *
  * Keywords — the whole list: flying, ranged, deadly, overrun, first strike,
  * fatigue, swarm, shifting, sanctuary, infiltrate, bodyguard,
- * indestructible.
+ * indestructible, uncounterable.
  * Only the ATTACKER has creatures, so every keyword is about how a
  * creature is answered (`SIEGE_KEYWORD_RULES`).
  *
@@ -64,6 +69,18 @@
  *   The attacker's weakest creature dies.             (defender — the edict)
  *   Shield target creature.                           (own)
  *   Target creature gets double attack today. It dies at dusk.   (own — frenzy)
+ *   Neutralise the next creature your opponent casts.  (a COUNTERSPELL — it
+ *   Neutralise the next spell your opponent casts.      waits, hidden, for the
+ *   Neutralise the next card your opponent casts.       opponent's next turn)
+ *   Put N cards from your sideboard into your hand.   (a FETCH — the hand grows)
+ *   Exchange your hand with your sideboard.           (the EXCHANGE)
+ *   Your host hits the castle now.                    (attacker — the CHARGE:
+ *                                                      an extra hit, before dusk)
+ *   Cast the last spell you cast this week again, for free.   (a creature's
+ *                                                      ability only — the REPEAT)
+ *   Target creature hits the castle now.              (own — one creature's charge)
+ *   Return target creature to your hand.              (own — it is cast again)
+ *   Return your last fallen creature to your hand.    (attacker)
  *
  * Lasting effects — what an attached card does for as long as it stays:
  *
@@ -92,7 +109,8 @@ export type SiegeKeyword =
   | 'sanctuary'
   | 'infiltrate'
   | 'bodyguard'
-  | 'indestructible';
+  | 'indestructible'
+  | 'uncounterable';
 
 /** Every keyword with its one-line rule (the card's reminder text). */
 export const SIEGE_KEYWORD_RULES: Record<SiegeKeyword, string> = {
@@ -108,12 +126,13 @@ export const SIEGE_KEYWORD_RULES: Record<SiegeKeyword, string> = {
   infiltrate: 'Moats, palisades, passes and thorns do not stop me.',
   bodyguard: 'While I stand, enemy spells can only target creatures with bodyguard.',
   indestructible: 'Damage and destroy do nothing to me.',
+  uncounterable: 'I cannot be neutralised.',
 };
 
 /** Keywords that are for the day a creature ARRIVES — never granted. */
 const ARRIVAL_KEYWORDS: SiegeKeyword[] = ['first strike', 'fatigue'];
 /** Keywords that are part of a creature's print — never granted. */
-const PRINTED_KEYWORDS: SiegeKeyword[] = ['swarm', 'shifting', 'sanctuary', 'infiltrate', 'bodyguard', 'indestructible'];
+const PRINTED_KEYWORDS: SiegeKeyword[] = ['swarm', 'shifting', 'sanctuary', 'infiltrate', 'bodyguard', 'indestructible', 'uncounterable'];
 
 export const SIEGE_KEYWORDS = Object.keys(SIEGE_KEYWORD_RULES) as SiegeKeyword[];
 
@@ -170,6 +189,28 @@ export type SiegeEffect =
   | { kind: 'shield' }
   /** FRENZY — one of my creatures attacks for double today and dies at dusk. */
   | { kind: 'frenzy' }
+  /** A COUNTERSPELL — it waits for the opponent's next turn: the first
+   *  card of that kind they cast is paid, spent and does nothing (a
+   *  `spell` is every cast that is not a creature). */
+  | { kind: 'neutralise'; what: SiegeNeutralised }
+  /** A FETCH — the first `count` cards of my sideboard join my hand for
+   *  the week: the hand grows past its seven. */
+  | { kind: 'fetch'; count: number }
+  /** THE EXCHANGE — every card of my hand I have not cast goes to my
+   *  sideboard, my whole sideboard comes to my hand; for the week. */
+  | { kind: 'exchange' }
+  /** THE CHARGE — my host hits the castle at once, as it would at dusk —
+   *  and at dusk it hits again. */
+  | { kind: 'charge' }
+  /** THE REPEAT — the last spell or event I cast this week resolves
+   *  again, unpaid. A creature's `Once:` ability only. */
+  | { kind: 'repeat' }
+  /** One of my creatures hits the castle at once — and again at dusk. */
+  | { kind: 'strike' }
+  /** One of my creatures goes back to my hand, to be cast again. */
+  | { kind: 'withdraw' }
+  /** My last fallen creature is in my hand again. */
+  | { kind: 'raise' }
   // ── lasting effects: the card stays ATTACHED to the creature ──
   /** A boon — the creature is bigger for as long as the card is on it. */
   | { kind: 'attach'; attack: number; defence: number }
@@ -179,6 +220,14 @@ export type SiegeEffect =
   | { kind: 'curse'; attack: number; defence: number }
   /** A CURSE — an enemy creature does not attack, at any dusk. */
   | { kind: 'bind' };
+
+/** How often a creature's ability is used: one time, once a day (it does
+ *  not attack that day), or by dying for it. */
+export type SiegeAbilityHead = 'once' | 'use' | 'sacrifice';
+
+/** What a counterspell catches: the next creature, the next cast that is
+ *  not a creature, or the next card whatever it is. */
+export type SiegeNeutralised = 'creature' | 'spell' | 'card';
 
 /** The lasting effects — what an attached card (an enchantment, an
  *  equipment) does; they are never a spell's, a trigger's or a `Use:`'s. */
@@ -279,6 +328,8 @@ export function siegeEffectTarget(effect: SiegeEffect): SiegeTarget {
     case 'grant':
     case 'shield':
     case 'frenzy':
+    case 'strike':
+    case 'withdraw':
       return 'own';
     default:
       return 'none';
@@ -316,6 +367,25 @@ export const SIEGE_EFFECT_TEMPLATES: { text: string; target: SiegeTarget; note: 
   { text: 'The attacker\'s weakest creature dies.', target: 'none', note: 'defender only — the edict: lowest attack today (then lowest defence). No target, so ranged, sanctuary, a bodyguard and indestructible do not help; a token can take the fall' },
   { text: 'Shield target creature.', target: 'own', note: 'the next spell that would kill or freeze it today does nothing' },
   { text: 'Target creature gets double attack today. It dies at dusk.', target: 'own', note: 'frenzy — one line; the death at dusk is certain' },
+  { text: 'Put three cards from your sideboard into your hand.', target: 'none', note: 'a FETCH, both roles — the first N cards of the sideboard, as it lists them; the hand grows past seven, for this week only. Real card advantage (the free exchange only swaps one for one): rare, House of Nobles. Nothing without a sideboard' },
+  { text: 'Exchange your hand with your sideboard.', target: 'none', note: 'the EXCHANGE, both roles — every card of the hand not cast yet goes to the sideboard, the whole sideboard comes to hand; for this week only. Card advantage when the hand is nearly empty. One card in the set; nothing without a sideboard' },
+  { text: 'Your host hits the castle now.', target: 'none', note: 'attacker only — the CHARGE: every creature that would hit at dusk hits at once (the city\'s moat, pass, palisade, calm and ward apply), and again at dusk. No Breach, no thorns. A second dusk: rare, and never cheap for what it does' },
+  { text: 'Target creature hits the castle now.', target: 'own', note: 'attacker only — the charge for ONE creature: it hits at once as it would at dusk, and again at dusk. Strong on a big body: an ability used once, or a dear spell' },
+  { text: 'Return target creature to your hand.', target: 'own', note: 'attacker only — one of MY creatures comes back with its card, to be cast (and paid) again: its Arrival once more, or out of a sweeper\'s way. Counters and attached enchantments are lost' },
+  { text: 'Return your last fallen creature to your hand.', target: 'none', note: 'attacker only — the creature of mine that died last (never a token) is in hand again, to be cast and paid once more' },
+  { text: 'Neutralise the next creature your opponent casts.', target: 'none', note: 'a COUNTERSPELL, defender only — it waits, hidden, for the attacker\'s next turn: their first creature is paid, spent and never lands. Also "the next spell" (every cast that is not a creature — both roles) and "the next card" (both roles). Not an uncounterable creature. House of Nobles; a spell line or an Arrival only' },
+];
+
+/**
+ * A creature's ABILITIES as text — one canonical example each, as the
+ * creature prints it (a `Once:` line). The docs, the design prompt and the
+ * tests read this list (every `text` must parse on a Creature).
+ */
+export const SIEGE_ABILITY_TEMPLATES: { text: string; note: string }[] = [
+  { text: 'Once: Cast the last spell you cast this week again, for free.', note: 'the REPEAT — an ability only; the repeated spell asks for its target again. Spells and events only. As strong as the best spell beside it — on a small body the defender can kill first' },
+  { text: 'Once: Deal 3 damage to the enemy castle.', note: 'ONE time — any attacker effect from the list above that is untargeted or aims at one of MY creatures (never an enemy creature, a counterspell, the exchange or the host\'s charge). It costs no attack' },
+  { text: 'Use: Target creature gets +1/+0 today.', note: 'once a DAY — and the creature that uses it does NOT attack that day (it is busy). So it belongs on a small body, or must be worth more than the creature\'s own hit' },
+  { text: 'Sacrifice: Gain 1 Red Banner mana today.', note: 'the creature DIES for it (its Fallen line resolves) — one time, at any point of my turn' },
 ];
 
 /**
@@ -419,6 +489,16 @@ function parseEffect(t: string): SiegeEffect | null {
   if (/^the attacker['’]s weakest creature dies$/.test(t)) return { kind: 'edict' };
   if (t === 'shield target creature') return { kind: 'shield' };
   if (t === 'target creature gets double attack today. it dies at dusk') return { kind: 'frenzy' };
+  m = t.match(/^neutralise the next (creature|spell|card) your opponent casts$/);
+  if (m) return { kind: 'neutralise', what: m[1] as SiegeNeutralised };
+  m = t.match(new RegExp(`^put ${NUM} cards? from your sideboard into your hand$`));
+  if (m) return { kind: 'fetch', count: num(m[1]!) };
+  if (t === 'exchange your hand with your sideboard') return { kind: 'exchange' };
+  if (t === 'your host hits the castle now') return { kind: 'charge' };
+  if (t === 'cast the last spell you cast this week again, for free') return { kind: 'repeat' };
+  if (t === 'target creature hits the castle now') return { kind: 'strike' };
+  if (t === 'return target creature to your hand') return { kind: 'withdraw' };
+  if (t === 'return your last fallen creature to your hand') return { kind: 'raise' };
   return null;
 }
 
@@ -442,6 +522,14 @@ function effectIssue(effect: SiegeEffect): string | null {
   if (ARRIVAL_KEYWORDS.includes(effect.keyword)) return `${effect.keyword} is for the day a creature arrives — it cannot be granted`;
   return null;
 }
+
+/** A fetch, the exchange and the charge are a SPELL's — never a
+ *  creature's trigger or an artifact's ability (no second dusk every day,
+ *  no hand that refills itself). */
+const isSpellOnly = (effect: SiegeEffect): boolean => effect.kind === 'fetch' || effect.kind === 'exchange' || effect.kind === 'charge';
+const SPELL_ONLY = 'a fetch, the exchange and the charge are cast — a spell line only';
+
+const REPEAT_ONLY = 'the repeat is a creature\'s ability — a "Once:", "Use:" or "Sacrifice:" line only';
 
 /** One line for ladders, pills and the play-by-play. */
 export function siegeEffectSummary(effect: SiegeEffect): string {
@@ -499,6 +587,22 @@ export function siegeEffectSummary(effect: SiegeEffect): string {
       return 'shield a creature — the next kill or freeze does nothing';
     case 'frenzy':
       return 'a creature attacks for double today and dies at dusk';
+    case 'neutralise':
+      return `neutralise the next ${effect.what} the opponent casts`;
+    case 'fetch':
+      return effect.count === 1 ? 'a card comes from your sideboard into your hand' : `${effect.count} cards come from your sideboard into your hand`;
+    case 'exchange':
+      return 'your hand and your sideboard change places';
+    case 'charge':
+      return 'your host hits the castle now';
+    case 'repeat':
+      return 'the last spell you cast is cast again, for free';
+    case 'strike':
+      return 'a creature hits the castle now';
+    case 'withdraw':
+      return 'a creature of yours returns to your hand';
+    case 'raise':
+      return 'your last fallen creature returns to your hand';
     case 'attach':
       return `attached: +${effect.attack}/+${effect.defence}`;
     case 'attach keyword':
@@ -521,6 +625,11 @@ export interface SiegeScript {
   fallen: SiegeEffect[];
   /** Effects that resolve each dusk the creature hits the castle (`Breach:`). */
   breach: SiegeEffect[];
+  /** A creature's ABILITY — its ONE line, used from the board; `head`
+   *  says how often: `once` (one time), `use` (once a day — the creature
+   *  does not attack that day), `sacrifice` (it dies for it). */
+  ability: SiegeEffect[];
+  head: SiegeAbilityHead | null;
   /** A spell's effects, in printed order — an ENCHANTMENT's are lasting
    *  ones (`isSiegeLasting`): the card stays on its target. */
   effects: SiegeEffect[];
@@ -550,7 +659,7 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
   const hit = cache.get(key);
   if (hit) return hit;
 
-  const script: SiegeScript = { keywords: [], arrival: [], fallen: [], breach: [], effects: [], equip: [], use: [], city: [], sacrifice: false, issues: [] };
+  const script: SiegeScript = { keywords: [], arrival: [], fallen: [], breach: [], ability: [], head: null, effects: [], equip: [], use: [], city: [], sacrifice: false, issues: [] };
   let headed = false; // an artifact's ability has had its `Use:` / `Sacrifice:` / `Equip:` line
   let equipping = false; // … and it was `Equip:` — the lines that follow are the bearer's
   const lines = card.ruleText
@@ -575,6 +684,23 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
 
     if (isCreature) {
       // a trigger line: when it arrives, when it dies, when it hits the castle
+      // an ABILITY line: used from the board — it may aim at one of my
+      // own creatures (there is no enemy creature to aim at)
+      const able = t.match(/^(once|use|sacrifice): (.+)$/);
+      if (able) {
+        const effect = parseEffect(able[2]!);
+        if (!effect) issue('unknown effect');
+        else if (effectIssue(effect)) issue(effectIssue(effect)!);
+        else if (siegeEffectTarget(effect) === 'foe') issue('a creature\'s ability cannot target an enemy creature — only the attacker has creatures');
+        else if (effect.kind === 'neutralise') issue('a counterspell is cast — a spell line or an Arrival');
+        else if (effect.kind === 'exchange' || effect.kind === 'charge') issue(SPELL_ONLY);
+        else if (script.head) issue('a creature has one ability');
+        else {
+          script.ability.push(effect);
+          script.head = able[1] as SiegeAbilityHead;
+        }
+        continue;
+      }
       const trigger = t.match(/^(arrival|fallen|breach): (.+)$/);
       if (trigger) {
         const when = trigger[1] as 'arrival' | 'fallen' | 'breach';
@@ -582,6 +708,9 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
         if (!effect) issue('unknown effect');
         else if (effectIssue(effect)) issue(effectIssue(effect)!);
         else if (siegeEffectTarget(effect) !== 'none') issue(when === 'arrival' ? 'an arrival cannot target' : `a ${when} line cannot target`);
+        else if (effect.kind === 'neutralise' && when !== 'arrival') issue('a counterspell is cast — a spell line or an Arrival');
+        else if (isSpellOnly(effect)) issue(SPELL_ONLY);
+        else if (effect.kind === 'repeat') issue(REPEAT_ONLY);
         else script[when].push(effect);
         continue;
       }
@@ -590,7 +719,7 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
         for (const w of words) if (!script.keywords.includes(w as SiegeKeyword)) script.keywords.push(w as SiegeKeyword);
         continue;
       }
-      issue('not a keyword line or an Arrival / Fallen / Breach line');
+      issue('not a keyword line, an Arrival / Fallen / Breach line or an ability (Once / Use / Sacrifice)');
       continue;
     }
 
@@ -624,6 +753,9 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
       if (!effect) issue('unknown effect');
       else if (effectIssue(effect)) issue(effectIssue(effect)!);
       else if (siegeEffectTarget(effect) !== 'none') issue('an artifact cannot target');
+      else if (effect.kind === 'neutralise') issue('a counterspell is cast — a spell line or an Arrival');
+      else if (isSpellOnly(effect)) issue(SPELL_ONLY);
+      else if (effect.kind === 'repeat') issue(REPEAT_ONLY);
       else script.use.push(effect);
       continue;
     }
@@ -645,6 +777,10 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
     }
     if (effectIssue(effect)) {
       issue(effectIssue(effect)!);
+      continue;
+    }
+    if (effect.kind === 'repeat') {
+      issue(REPEAT_ONLY);
       continue;
     }
     script.effects.push(effect);

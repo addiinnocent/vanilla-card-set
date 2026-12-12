@@ -1,6 +1,6 @@
 # Card index
 
-458 cards, sorted by name. Each has a full face (630×880) and a tile (252×352, `.s.webp`) in `print/`.
+462 cards, sorted by name. Each has a full face (630×880) and a tile (252×352, `.s.webp`) in `print/`.
 
 | Card | Faction | Type | Artist | Artwork from | File |
 | --- | --- | --- | --- | --- | --- |
@@ -67,6 +67,7 @@
 | Brave Approach | empire | Spell | Nico Goeminne | wtactics.org | [face](print/ec38ff9c-026f-4d56-b464-199407db7c5b.webp) |
 | Brugur | redBanner | Creature — Troll | Emilien Rotival | Battle for Wesnoth | [face](print/57d5c7fb-9f8e-4e38-9db5-27219371b402.webp) |
 | Burin | empire | Creature — Imp Soldier | Emilien Rotival | Battle for Wesnoth | [face](print/ea359438-22f9-4175-a238-ada31623843d.webp) |
+| Burning Arrow | redBanner | Event | — | this project | [face](print/da068ea6-c8d8-41b6-a0dc-e86350bfa7fe.webp) |
 | Cadhar Pass | darkLegion | City | AI Generated | wtactics.org | [face](print/22f56df9-24ba-4268-b0f3-542a032e7b0f.webp) |
 | Call to Aid | gaian | Event | Santiago Iborra | wtactics.org | [face](print/5df799f2-8796-4d0d-abe0-dced3ece38d1.webp) |
 | Canyon of Stavine | redBanner | City | Santiago Iborra | wtactics.org | [face](print/aaef97fd-9bc7-4435-a13e-729e9575717e.webp) |
@@ -152,10 +153,12 @@
 | Esteemed Councilor | houseOfNobles | Creature — Human | Kathrin Polikeit | Battle for Wesnoth | [face](print/b20145cd-1779-49c8-9f6c-cf96681f5deb.webp) |
 | Esteemed Duelist | houseOfNobles | Creature — Human | Emilien Rotival | Battle for Wesnoth | [face](print/248c52c1-b9e4-4b89-9b86-79c98142fe81.webp) |
 | Ethan of White | houseOfNobles | Creature — Human Keeper | Kathrin Polikeit | Battle for Wesnoth | [face](print/d8226916-b7aa-4039-8614-9cff654ab51b.webp) |
+| Faction Recall | houseOfNobles | Event | — | this project | [face](print/568b9b1c-5836-4016-9d1f-dc1002e853b0.webp) |
 | Faction Signet | none | Artifact | — | this project | [face](print/798c326f-a14d-48ef-acb6-08fd5535e08a.webp) |
 | Fading Morale | empire | Enchantment | Emilien Rotival | Battle for Wesnoth | [face](print/5fb6256d-1a8b-4883-ac0e-b903db15d826.webp) |
 | Falconer | gaian | Creature — Human | Santiago Iborra | wtactics.org | [face](print/ac88c304-fa49-4ba8-987d-04dbf15534de.webp) |
 | Farmland | gaian | City | Santiago Iborra | wtactics.org | [face](print/bc91e84b-f231-4997-8e94-7f9fcdddc982.webp) |
+| Fast Walk | houseOfNobles | Event | — | this project | [face](print/ae736b3a-1a1f-4c57-b14b-5fa98277df04.webp) |
 | Fear of the Dark | darkLegion | Spell | Kathrin Polikeit | Battle for Wesnoth | [face](print/4e87f673-2ecf-4aa2-b384-1cfb3fa0f30d.webp) |
 | Fearless Assault | darkLegion | Event | Emilien Rotival | Battle for Wesnoth | [face](print/1c8e33b1-7a8b-43e8-b690-f99970e9f1a0.webp) |
 | Ferraris' Maps | darkLegion | Spell | Battle for Wesnoth | Battle for Wesnoth | [face](print/cb0de2b5-2b54-4a7c-beff-4dd0c2b12fd7.webp) |
@@ -419,6 +422,7 @@
 | Throwing Mud | redBanner | Spell | Kathrin Polikeit | Battle for Wesnoth | [face](print/82d48ff0-f4af-432c-afa6-b1add6c22e59.webp) |
 | Thursagan | empire | Creature — Imp Thug | Emilien Rotival | Battle for Wesnoth | [face](print/bdf99975-27f9-451c-8771-613fcfbc0ec9.webp) |
 | Tiger Dragon | empire | City — Gate | Stephane Wootha Richard | Stephane Wootha Richard | [face](print/78410907-4984-448b-af9d-db5d2721293f.webp) |
+| Time Wheel | houseOfNobles | Event | — | this project | [face](print/384d8a93-f1f0-4abe-bede-409eaf751cd4.webp) |
 | Touch of Genius | houseOfNobles | Event | Santiago Iborra | wtactics.org | [face](print/9f99fd52-76f5-4569-8ecc-b694ec5da1b0.webp) |
 | Tower of the Condemned | darkLegion | City | Santiago Iborra | wtactics.org | [face](print/0d9feb3b-ba79-450d-a3da-dccbd5d88d8a.webp) |
 | Towers of Knowledge | houseOfNobles | City | Santiago Iborra | wtactics.org | [face](print/fccb84d1-1cae-4765-9c79-9377dc92451a.webp) |

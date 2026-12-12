@@ -23,7 +23,7 @@
  * gets the same amount as OPEN mana: their first faction card of the day
  * gives all of it that card's colour.
  *
- * CARDS are read through the card script (siege-script.ts) — Spell Poker's
+ * CARDS are read through the card script (siege-script.ts) — Fantasy Fire Siege's
  * own rules vocabulary. The text on a card is its definition; nothing is
  * guessed from prose.
  *
@@ -57,10 +57,12 @@ import {
   siegeEffectSummary,
   siegeEffectTarget,
   siegeScriptOf,
+  type SiegeAbilityHead,
   type SiegeCityBonus,
   type SiegeEffect,
   type SiegeKeyword,
   type SiegeLastingEffect,
+  type SiegeNeutralised,
 } from './siege-script.js';
 
 /** Every castle starts the week at this defence when its card carries no
@@ -164,6 +166,22 @@ export function siegeRoleOf(card: SiegeCard): SiegeRole {
   return spellRoleOf(effects);
 }
 
+/**
+ * A card's role AS THIS SIDE CASTS IT. A spell may hold a line for each
+ * role ("Deal 1 damage to target creature." / "Deal 1 damage to the enemy
+ * castle."): the defender aims it at a creature, the attacker has nothing
+ * to aim at — for them it is an untargeted `order`. The engine, the
+ * pilots and the client's Cast all read this, so nobody is asked for a
+ * target the cast would not use.
+ */
+export function siegeRoleFor(card: SiegeCard, defending: boolean): SiegeRole {
+  const role = siegeRoleOf(card);
+  if (role.kind !== 'bolt' && role.kind !== 'buff') return role;
+  const mine = role.effects.filter((e) => siegeEffectForRole(e, defending) == null);
+  if (mine.length === 0 || mine.some((e) => siegeEffectTarget(e) !== 'none')) return role;
+  return { kind: 'order', effects: role.effects };
+}
+
 /** Does this card take part in a siege at all? */
 export function isSiegePlayable(card: SiegeCard): boolean {
   return siegeRoleOf(card).kind !== 'inert';
@@ -194,6 +212,9 @@ export function keywordsOf(card: SiegeCard): SiegeKeyword[] {
 /** A battle day's windows, in order: the attacker's turn (`lead`), the
  *  defender's turn (`answer`); `done` spans dusk to the next dawn. */
 export type SiegeWindow = 'lead' | 'answer' | 'done';
+
+/** Sunday — the week's last battle day (0 = Wednesday). */
+export const SIEGE_LAST_DAY = 4;
 
 /** One turn each, THE ATTACKER FIRST: the window in which a side casts its
  *  cards. The attacker leads — their host marches at dusk; the defender
@@ -233,6 +254,14 @@ export interface SiegeCreature {
   /** A CURSE holds it ("Enchanted creature cannot attack.") — it attacks
    *  at no dusk while it stands. */
   bound?: boolean;
+  /** Its ABILITY — used from the board (`head`: one time, once a day, or
+   *  by dying for it). `used` — a `Once:` that was used; `usedDay` — the
+   *  last day a `Use:` was used: that day the creature does not attack. A
+   *  bounced creature that is cast again has its ability anew. */
+  ability?: SiegeEffect[];
+  head?: SiegeAbilityHead;
+  used?: boolean;
+  usedDay?: number;
 }
 
 /**
@@ -277,6 +306,29 @@ export interface SiegeArtifact {
   gone: boolean;
 }
 
+/**
+ * A COUNTERSPELL that was cast ("Neutralise the next … your opponent
+ * casts.") — it waits for the opponent's NEXT turn: the attacker's for the
+ * defender's turn of the same day, the defender's for the attacker's turn
+ * of the next day. The first card of its kind cast there is paid, spent
+ * and does nothing. It is `spent` once it sprang or the turn it covered
+ * ended (`siegeWaiting`).
+ */
+export interface SiegeCounterspell {
+  cardId: string;
+  name?: string;
+  userId: string;
+  /** The day it was cast, and the slot of the play that cast it. */
+  day: number;
+  slot: number;
+  what: SiegeNeutralised;
+  /** Cast as a SPELL — while it waits the opponent is not told (the read
+   *  models hide its play). An `Arrival:` counterspell is printed on a
+   *  creature that stands on the board for all to read. */
+  hidden: boolean;
+  spent: boolean;
+}
+
 /** The week's mutable state: the wall's remaining strength, the
  *  attacker's host (the fallen kept for the graveyard view) and both
  *  sides' artifacts. */
@@ -296,6 +348,21 @@ export interface SiegeState {
    *  amount), raised by "Your city gives N more mana each day". It counts
    *  from the dawn after it was cast. */
   income: Record<string, number>;
+  /** The counterspells cast this week — waiting, sprung and lapsed. */
+  counterspells: SiegeCounterspell[];
+  /** Every hand card that was CAST this week (user id → card ids) — the
+   *  exchange leaves these where they are. */
+  cast: Record<string, string[]>;
+  /** The week's hand moves (a fetch, the exchange), over the roster the
+   *  week was locked with (`SiegeDayInput.rosters`): `fetched` — sideboard
+   *  cards that are in hand; `benched` — hand cards that are in the
+   *  sideboard. User id → card ids. `siegeHandNow` reads them. */
+  fetched: Record<string, string[]>;
+  benched: Record<string, string[]>;
+  /** The last spell or event each side CAST this week (user id → the
+   *  card) — what a repeat casts again. Never a creature, an artifact or
+   *  an attached card. */
+  lastSpell: Record<string, SiegeCard>;
   fell: boolean;
 }
 
@@ -332,6 +399,11 @@ export function siegeInitialCity(city: SiegeCityInput): SiegeState {
     artifacts: [],
     attachments: [],
     income: {},
+    counterspells: [],
+    cast: {},
+    fetched: {},
+    benched: {},
+    lastSpell: {},
     fell: false,
   };
 }
@@ -380,6 +452,35 @@ export interface SiegeDayInput {
    *  roll the same X on every replay (a league week passes its week and
    *  attacker, the solo siege its deal). Default ''. */
   seed?: string;
+  /** Each side's ROSTER for the week — the hand and the sideboard as they
+   *  were fielded (user id → card ids, in their order). A fetch and the
+   *  exchange move cards between the two, for the week
+   *  (`SiegeState.fetched` / `benched`); without a roster a side has no
+   *  sideboard. */
+  rosters?: Record<string, SiegeRoster>;
+}
+
+/** A side's fielded hand and sideboard — card ids, in order. */
+export interface SiegeRoster {
+  hand: string[];
+  sideboard: string[];
+}
+
+/**
+ * A side's hand and sideboard AS THE WEEK STANDS: the roster with the
+ * week's fetches and exchanges laid over it. The hand lists the roster's
+ * cards first, then what came from the sideboard; cast cards stay in the
+ * hand list (the services drop them by what was played).
+ */
+export function siegeHandNow(state: Pick<SiegeState, 'fetched' | 'benched'>, userId: string, roster: SiegeRoster | undefined): SiegeRoster {
+  const fetched = state.fetched[userId] ?? [];
+  const benched = state.benched[userId] ?? [];
+  const hand = roster?.hand ?? [];
+  const sideboard = roster?.sideboard ?? [];
+  return {
+    hand: [...hand.filter((id) => !benched.includes(id)), ...sideboard.filter((id) => fetched.includes(id))],
+    sideboard: [...sideboard.filter((id) => !fetched.includes(id)), ...hand.filter((id) => benched.includes(id))],
+  };
 }
 
 /** SHIFTING — the X a creature arrives as, 1 to 4: a hash of the seed,
@@ -416,7 +517,13 @@ export interface SiegeDayEvent {
     | 'returned'
     /** The defended CITY kept a creature's hit off the wall at dusk. */
     | 'repelled'
-    | 'breakthrough';
+    | 'breakthrough'
+    /** A counterspell was cast — it waits for the opponent's next turn. */
+    | 'set'
+    /** A cast was NEUTRALISED by a counterspell: paid, spent, nothing happened. */
+    | 'neutralised'
+    /** A counterspell's turn passed without a card to catch. */
+    | 'lapsed';
   text: string;
 }
 
@@ -622,6 +729,8 @@ export interface SiegeDuskEntry {
   frozen: boolean;
   /** A curse holds it — it does not attack (`SiegeCreature.bound`). */
   bound?: boolean;
+  /** It used its `Use:` ability today — it does not attack. */
+  rested?: boolean;
 }
 
 /** What a creature does at dusk: how much it deals to the castle, and —
@@ -630,7 +739,7 @@ export interface SiegeDuskHit {
   cardId: string;
   attack: number;
   deals: number;
-  why: null | 'frozen' | 'cursed' | 'arrived' | 'fatigued' | 'struck' | 'small' | 'crowded' | 'calm' | 'fog';
+  why: null | 'frozen' | 'cursed' | 'rested' | 'arrived' | 'fatigued' | 'struck' | 'small' | 'crowded' | 'calm' | 'fog';
 }
 
 /**
@@ -670,6 +779,8 @@ export function siegeDuskPlan(
         ? 'frozen'
         : c.bound
           ? 'cursed'
+          : c.rested
+            ? 'rested'
           : today && moat && !sneaks
           ? 'arrived'
           : today && c.keywords.includes('fatigue')
@@ -768,6 +879,19 @@ export function siegeEffectForRole(effect: SiegeEffect, defending: boolean): str
     case 'artifact mana':
     case 'income':
       return null;
+    case 'neutralise':
+      // only the attacker casts creatures — a creature counterspell is the defender's
+      return effect.what === 'creature' && !defending ? SIEGE_NO_HOST : null;
+    case 'fetch':
+    case 'exchange':
+    case 'repeat':
+      return null;
+    case 'strike':
+    case 'withdraw':
+    case 'raise':
+      return defending ? SIEGE_NO_HOST : null;
+    case 'charge':
+      return defending ? SIEGE_NO_HOST : null;
   }
 }
 
@@ -776,6 +900,10 @@ export function siegeEffectForRole(effect: SiegeEffect, defending: boolean): str
 export interface SiegeBoardNow {
   day: number;
   host: readonly Pick<SiegeCreature, 'cardId' | 'userId' | 'dead' | 'keywords'>[];
+  /** How many cards each side's sideboard holds right now (user id →
+   *  count) — a fetch and the exchange need one; not given, they are not
+   *  judged. */
+  sideboards?: Record<string, number>;
 }
 
 /**
@@ -805,6 +933,14 @@ export function siegeEffectRefusal(
   if (side === 'none') {
     // the edict needs somebody to fall
     if (effect.kind === 'edict' && board && !board.host.some((c) => !c.dead)) return 'no creature to fall';
+    // a fetch and the exchange need a sideboard with a card in it
+    if ((effect.kind === 'fetch' || effect.kind === 'exchange') && board?.sideboards && !(board.sideboards[actorId]! > 0)) return 'your sideboard is empty';
+    // a creature to raise: one of mine that fell (a token has no card)
+    if (effect.kind === 'raise' && board && !board.host.some((c) => c.dead && c.userId === actorId && !isSiegeTokenId(c.cardId))) {
+      return 'no fallen creature of yours';
+    }
+    // the charge needs a host
+    if (effect.kind === 'charge' && board && !board.host.some((c) => !c.dead && c.userId === actorId)) return 'no host to charge';
     return null;
   }
   if (!target || target.dead) return side === 'foe' ? 'no enemy creature there' : 'no creature of mine there';
@@ -868,6 +1004,22 @@ export function siegeNoUse(card: SiegeCard, defending: boolean): boolean {
   return role.effects.every((e) => siegeEffectForRole(e, defending) != null);
 }
 
+/**
+ * Is this card one a side would FIELD in this role? Castable there
+ * (`siegeNoUse`) — and not merely for a mana rider: a spell whose real
+ * lines are the other role's and that only leaves this one a "Gain N
+ * mana" (Sea Serpent: a creature counterspell and 1 mana) is the other
+ * role's card. The practice deal reads it; a hand may still cast it.
+ */
+export function siegeFitsRole(card: SiegeCard, defending: boolean): boolean {
+  if (siegeNoUse(card, defending)) return false;
+  const role = siegeRoleOf(card);
+  if (!('effects' in role)) return true;
+  const mine = role.effects.filter((e) => siegeEffectForRole(e, defending) == null);
+  const rider = (e: SiegeEffect): boolean => e.kind === 'mana' || e.kind === 'artifact mana' || e.kind === 'income';
+  return mine.length === role.effects.length || !mine.every(rider);
+}
+
 /** What a spell that targets a creature holding `keywords` costs on top
  *  of its print — RANGED: a spell that targets me costs 1 more. */
 export function siegeTargetSurcharge(keywords: readonly SiegeKeyword[] | undefined): number {
@@ -889,9 +1041,34 @@ export function siegeUseRefusal(
   defending: boolean,
   day: number,
   target?: SiegeCreature,
+  board?: SiegeBoardNow,
 ): string | null {
   if (defending) return SIEGE_NO_ARTIFACT;
   const role = siegeRoleOf(card);
+  if (role.kind === 'creature') {
+    // a creature's ABILITY — it stands on my board and is ready (a
+    // `Once:` not used yet, a `Use:` not used today); what it does needs
+    // its own target. A REPEAT needs a spell to cast again, and that
+    // spell's target
+    const creature = state.creatures.find((c) => c.cardId === card.id && c.userId === actorId && !c.dead);
+    if (!creature?.ability?.length) return 'not on your board';
+    if (creature.head === 'once' && creature.used) return 'already used';
+    if (creature.head === 'use' && creature.usedDay === day) return 'already used today';
+    const plain = creature.ability.filter((e) => e.kind !== 'repeat');
+    if (plain.length > 0) {
+      const why = siegePlayRefusal(plain, actorId, defending, target, undefined, board);
+      if (why) return why;
+    }
+    if (plain.length < creature.ability.length) {
+      const last = state.lastSpell[actorId];
+      const spell = last ? siegeRoleFor(last, defending) : undefined;
+      if (!spell || !('effects' in spell)) return 'no spell to repeat';
+      const aimed = spell.kind === 'bolt' || spell.kind === 'buff' ? target : undefined;
+      const why = siegePlayRefusal(spell.effects, actorId, defending, aimed, undefined, board);
+      if (why) return why;
+    }
+    return null;
+  }
   if (role.kind === 'equipment') {
     // an EQUIPMENT is used by MOVING it onto another creature of mine
     const equipment = state.attachments.find((a) => a.cardId === card.id && a.userId === actorId && !a.gone);
@@ -941,6 +1118,8 @@ export function resolveSiegeDay(
     /** FRENZY — it dies at dusk. */
     doomed: boolean;
   };
+  /** Did `c` use its `Use:` ability today? Then it does not attack. */
+  const rested = (c: Live): boolean => c.base.head === 'use' && c.base.usedDay === input.day;
   const board = new Map<string, Live>();
   for (const c of state.creatures) {
     board.set(c.cardId, { base: c, attack: c.attack, defence: c.defence, dead: c.dead, frozen: false, struck: false, shield: false, doomed: false });
@@ -1027,10 +1206,32 @@ export function resolveSiegeDay(
 
   /** Would `c` still hit the castle at dusk? (the defender's credit for
    *  stopping it is counted once) */
-  const marches = (c: Live): boolean => !c.dead && !c.frozen && !c.struck;
+  const marches = (c: Live): boolean => !c.dead && !c.frozen && !c.struck && !rested(c);
 
   /** The board as the legality rule reads it — today, the host as it stands. */
-  const boardNow = (): SiegeBoardNow => ({ day: input.day, host: [...board.values()].map((c) => c.base) });
+  const boardNow = (): SiegeBoardNow => ({
+    day: input.day,
+    host: [...board.values()].map((c) => c.base),
+    sideboards: Object.fromEntries([attackerUserId, defenderUserId].map((id) => [id, siegeHandNow(state, id, input.rosters?.[id]).sideboard.length])),
+  });
+
+  /** A hand card was cast (paid) — the exchange leaves it where it is. */
+  const markCast = (play: SiegePlayInput): void => {
+    const list = (state.cast[play.userId] ??= []);
+    if (!list.includes(play.card.id)) list.push(play.card.id);
+  };
+  /** Move `cardId` between `actor`'s hand and sideboard for the week — a
+   *  card that goes back where the roster has it just loses its mark. */
+  const toHand = (actor: string, cardId: string): void => {
+    const benched = (state.benched[actor] ??= []);
+    if (benched.includes(cardId)) state.benched[actor] = benched.filter((id) => id !== cardId);
+    else (state.fetched[actor] ??= []).push(cardId);
+  };
+  const toSideboard = (actor: string, cardId: string): void => {
+    const fetched = (state.fetched[actor] ??= []);
+    if (fetched.includes(cardId)) state.fetched[actor] = fetched.filter((id) => id !== cardId);
+    else (state.benched[actor] ??= []).push(cardId);
+  };
 
   /** `c` is dead — for good: the swarm loses one, and its FALLEN line
    *  resolves for its owner. */
@@ -1423,6 +1624,113 @@ export function resolveSiegeDay(
         target.doomed = true;
         emit('strengthened', `frenzy — ${nameOf(target)} attacks for ${target.attack} today and dies at dusk`, target.base.cardId);
         return;
+      case 'neutralise':
+        // a COUNTERSPELL — it waits for the opponent's next turn. Cast as a
+        // spell it is hidden while it waits; an Arrival's stands printed on
+        // its creature (the source is on the board)
+        state.counterspells.push({
+          cardId: tokenKey[0],
+          name: playing?.card.name,
+          userId: actor,
+          day: input.day,
+          slot: tokenKey[1],
+          what: effect.what,
+          hidden: !board.has(tokenKey[0]),
+          spent: false,
+        });
+        emit('set', `waits — the next ${effect.what} the opponent casts is neutralised`);
+        return;
+      case 'fetch': {
+        // the first N of my sideboard, as it lists them — which ones is
+        // not told: a hand is hidden
+        const take = siegeHandNow(state, actor, input.rosters?.[actor]).sideboard.slice(0, effect.count);
+        for (const id of take) toHand(actor, id);
+        emit('strengthened', `${take.length === 1 ? 'a card comes' : `${take.length} cards come`} from the sideboard into the hand`);
+        return;
+      }
+      case 'exchange': {
+        // every hand card not cast yet goes to the sideboard, the whole
+        // sideboard comes to hand
+        const now = siegeHandNow(state, actor, input.rosters?.[actor]);
+        const cast = state.cast[actor] ?? [];
+        const out = now.hand.filter((id) => !cast.includes(id));
+        for (const id of out) toSideboard(actor, id);
+        for (const id of now.sideboard) toHand(actor, id);
+        emit('strengthened', `the hand and the sideboard change places — ${out.length} out, ${now.sideboard.length} in`);
+        return;
+      }
+      case 'charge': {
+        // an extra hit, NOW — who hits is the dusk's own rule (the city's
+        // moat, pass, palisade and calm; fog); a WARDED city is only hurt at
+        // dusk. Nobody is marked: at dusk they all hit again. No Breach,
+        // no thorns — those are the dusk's.
+        emit('strengthened', 'the host charges — it hits the castle now');
+        const host = [...board.values()].filter((c) => !c.dead && c.base.userId === actor);
+        const plan = siegeDuskPlan(
+          bonuses,
+          input.day,
+          host.map((c) => ({ cardId: c.base.cardId, attack: c.attack, day: c.base.day, keywords: c.base.keywords, frozen: c.frozen, bound: c.base.bound, rested: rested(c) })),
+          { fog },
+        );
+        for (const hit of plan) {
+          if (hit.deals <= 0) continue;
+          const c = board.get(hit.cardId)!;
+          const dealt = hitCastle(hit.deals, false);
+          emit(
+            'breakthrough',
+            dealt > 0
+              ? `the charge — ${nameOf(c)} hits the castle for ${dealt} (the wall stands at ${Math.max(0, state.wall)})`
+              : `the charge — but ${cover()}: ${nameOf(c)} deals nothing`,
+            hit.cardId,
+          );
+        }
+        return;
+      }
+      case 'repeat':
+        // a creature's ability — resolved where it is used (the play loop)
+        return;
+      case 'strike': {
+        // ONE creature's charge: it hits now as the dusk would let it
+        // (the city's moat, pass and palisade; fog; not a warded city) —
+        // and again at dusk
+        if (!target || target.dead) return;
+        const host = [...board.values()].filter((c) => !c.dead && c.base.userId === actor);
+        const hit = siegeDuskPlan(
+          bonuses,
+          input.day,
+          host.map((c) => ({ cardId: c.base.cardId, attack: c.attack, day: c.base.day, keywords: c.base.keywords, frozen: c.frozen, bound: c.base.bound, rested: rested(c) })),
+          { fog },
+        ).find((h) => h.cardId === target.base.cardId);
+        const dealt = hit && hit.deals > 0 ? hitCastle(hit.deals, false) : 0;
+        emit(
+          'breakthrough',
+          dealt > 0
+            ? `${nameOf(target)} hits the castle at once for ${dealt} (the wall stands at ${Math.max(0, state.wall)})`
+            : `${nameOf(target)} cannot reach the castle now — it deals nothing`,
+          target.base.cardId,
+        );
+        return;
+      }
+      case 'withdraw':
+        // back to my hand with its card — cast again, it arrives again
+        if (!target || target.dead) return;
+        board.delete(target.base.cardId);
+        state.creatures = state.creatures.filter((c) => c !== target.base);
+        release(target.base.cardId);
+        for (const s of swarming(target.base.userId, target.base.cardId)) s.attack = Math.max(0, s.attack - 1);
+        if (!target.base.token) returned.push(target.base.cardId);
+        emit('returned', target.base.token ? `${nameOf(target)} is sent away — a token is gone for good` : `${nameOf(target)} returns to its owner's hand`, target.base.cardId);
+        return;
+      case 'raise': {
+        // the creature of mine that fell last — its card is in hand again
+        const fallen = [...board.values()].filter((c) => c.dead && c.base.userId === actor && !c.base.token).at(-1);
+        if (!fallen) return;
+        board.delete(fallen.base.cardId);
+        state.creatures = state.creatures.filter((c) => c !== fallen.base);
+        returned.push(fallen.base.cardId);
+        emit('returned', `${nameOf(fallen)} returns to its owner's hand`, fallen.base.cardId);
+        return;
+      }
       case 'attach':
       case 'attach keyword':
       case 'curse':
@@ -1432,6 +1740,42 @@ export function resolveSiegeDay(
     }
   };
 
+  // ── counterspells ──
+
+  /** The counterspells of `userId`'s OPPONENT that cover this turn: the
+   *  attacker's were cast today, the defender's yesterday. */
+  const covering = (userId: string): SiegeCounterspell[] =>
+    state.counterspells.filter(
+      (cs) => !cs.spent && cs.userId !== userId && cs.day === (cs.userId === attackerUserId ? input.day : input.day - 1),
+    );
+  /** Is this cast NEUTRALISED? The oldest counterspell that catches its
+   *  kind springs: the cast was judged and PAID like any other — and now
+   *  does nothing; the card is spent. A creature the defender never had to
+   *  answer is their credit. Not an UNCOUNTERABLE creature — the
+   *  counterspell keeps waiting. */
+  const neutralised = (play: SiegePlayInput, kind: 'creature' | 'spell', emit: Emit, attack = 0): boolean => {
+    if (kind === 'creature' && keywordsOf(play.card).includes('uncounterable')) return false;
+    const cs = covering(play.userId).find((c) => c.what === 'card' || c.what === kind);
+    if (!cs) return false;
+    cs.spent = true;
+    if (kind === 'creature') stopped += Math.max(0, attack);
+    emit('neutralised', `neutralised by ${cs.name ?? 'a counterspell'} — the card is lost and its mana spent`);
+    return true;
+  };
+  /** A counterspell's turn passed with nothing to catch — it is spent.
+   *  (The line takes a slot of its own, never a play's: a play's first
+   *  event is its verdict.) */
+  const lapse = (cs: SiegeCounterspell, slot: number): void => {
+    cs.spent = true;
+    events.push({ slot, cardId: cs.cardId, userId: cs.userId, kind: 'lapsed', text: `${cs.name ?? 'the counterspell'} waited in vain — nothing was cast for it to neutralise` });
+  };
+  // what an earlier day left behind (a day that was never fought out)
+  for (const cs of state.counterspells) {
+    if (!cs.spent && cs.day < input.day - (cs.userId === attackerUserId ? 0 : 1)) cs.spent = true;
+  }
+  /** The play being resolved — a counterspell takes its card's name. */
+  let playing: SiegePlayInput | undefined;
+
   // plays — slot order: the attacker's turn, then the defender's
   const ordered = [...input.plays].sort((a, b) => a.slot - b.slot);
   for (const play of ordered) {
@@ -1439,7 +1783,11 @@ export function resolveSiegeDay(
       events.push({ slot: play.slot, cardId: cardId ?? play.card.id, playedCardId: play.card.id, playedName: play.card.name, userId: play.userId, kind, text });
     };
     const defending = play.userId === defenderUserId;
-    const role = siegeRoleOf(play.card);
+    const role = siegeRoleFor(play.card, defending);
+    playing = play;
+    // the defender's turn has begun — the attacker's is over, and with it
+    // what yesterday's counterspells of the defender were waiting for
+    if (defending) for (const cs of covering(attackerUserId)) lapse(cs, play.slot - 0.5);
 
     if (role.kind === 'inert' || role.kind === 'city') {
       push('fizzled', 'takes no part in the siege');
@@ -1473,6 +1821,8 @@ export function resolveSiegeDay(
         push('fizzled', 'unaffordable — the mana ran dry');
         continue;
       }
+      markCast(play);
+      if (neutralised(play, 'spell', push)) continue;
       state.artifacts.push({ cardId: play.card.id, name: play.card.name, userId: play.userId, day: input.day, usedDay: null, gone: false });
       push('joined', 'is placed on the board');
       continue;
@@ -1510,6 +1860,8 @@ export function resolveSiegeDay(
         push('fizzled', 'unaffordable — the mana ran dry');
         continue;
       }
+      markCast(play);
+      if (neutralised(play, 'spell', push)) continue;
       const equipment: SiegeAttachment = {
         cardId: play.card.id,
         name: play.card.name,
@@ -1528,7 +1880,46 @@ export function resolveSiegeDay(
       continue;
     }
     if (play.action === 'use') {
-      push('fizzled', 'only an artifact is used');
+      if (role.kind !== 'creature') {
+        push('fizzled', 'only an artifact or a creature with an ability is used');
+        continue;
+      }
+      // a creature's ABILITY — free, from the board: one time (`Once:`),
+      // once a day and instead of its attack (`Use:`), or by dying for it
+      // (`Sacrifice:`)
+      const aim = alive(play.targetCardId);
+      const why = siegeUseRefusal(state, play.card, play.userId, defending, input.day, aim?.base, boardNow());
+      if (why) {
+        push('fizzled', `${why} — the ability is not used`);
+        continue;
+      }
+      const user = board.get(play.card.id)!;
+      const head = user.base.head ?? 'once';
+      if (head === 'once') user.base.used = true;
+      if (head === 'use') user.base.usedDay = input.day;
+      // the verdict line — a repeat tells its own (which spell it repeats)
+      if (!user.base.ability?.some((e) => e.kind === 'repeat')) {
+        push('used', head === 'sacrifice' ? 'gives itself up for its ability' : head === 'use' ? 'uses its ability — it does not attack today' : 'uses its ability');
+      }
+      for (const effect of user.base.ability ?? []) {
+        if (effect.kind !== 'repeat') {
+          apply(effect, play.userId, siegeEffectTarget(effect) === 'own' ? aim : undefined, push, [play.card.id, play.slot]);
+          continue;
+        }
+        // THE REPEAT — my last spell resolves again, unpaid. It is no
+        // cast: no counterspell catches it, nothing is paid or discounted.
+        const last = state.lastSpell[play.userId]!;
+        const spell = siegeRoleFor(last, defending) as Extract<SiegeRole, { effects: SiegeEffect[] }>;
+        push('used', `repeats ${last.name ?? 'the last spell'} — for free`);
+        const target = spell.kind === 'bolt' || spell.kind === 'buff' ? aim : undefined;
+        for (const again of spell.effects) apply(again, play.userId, target, push, [play.card.id, play.slot]);
+      }
+      // SACRIFICE — it dies for it, after its ability resolved; its
+      // Fallen line follows (it may have left the board: a withdraw)
+      if (head === 'sacrifice' && !user.dead && board.has(play.card.id)) {
+        push('killed', `${nameOf(user)} is sacrificed`, play.card.id);
+        fall(user, push);
+      }
       continue;
     }
 
@@ -1544,6 +1935,8 @@ export function resolveSiegeDay(
         continue;
       }
       castToday.get(play.userId)!.creatures += 1;
+      markCast(play);
+      if (neutralised(play, 'creature', push, role.attack)) continue;
       const script = siegeScriptOf(play.card);
       const live = join({
         cardId: play.card.id,
@@ -1557,6 +1950,7 @@ export function resolveSiegeDay(
         subTypes: play.card.subTypes,
         ...(script.fallen.length > 0 ? { fallen: script.fallen } : {}),
         ...(script.breach.length > 0 ? { breach: script.breach } : {}),
+        ...(script.head ? { ability: script.ability, head: script.head } : {}),
       });
       push('joined', `${live.base.attack}/${live.base.defence} takes the field${script.keywords.includes('shifting') ? ' (shifting rolled)' : ''}`);
       for (const effect of script.arrival) apply(effect, play.userId, undefined, push, [play.card.id, play.slot]);
@@ -1604,6 +1998,11 @@ export function resolveSiegeDay(
       continue;
     }
     castToday.get(play.userId)!.spells += 1;
+    markCast(play);
+    // the last spell I cast — what a REPEAT casts again (an attached card
+    // stays on its creature: it is no spell to repeat)
+    if (!role.effects.some(isSiegeLasting)) state.lastSpell[play.userId] = play.card;
+    if (neutralised(play, 'spell', push)) continue;
     // an ENCHANTMENT stays on its target — its lines are lasting effects
     const lasting = role.effects.filter(isSiegeLasting);
     if (lasting.length > 0 && target) {
@@ -1620,15 +2019,23 @@ export function resolveSiegeDay(
   for (const c of board.values()) {
     if (!c.dead) live[c.base.cardId] = { attack: Math.max(0, c.attack), defence: c.defence, keywords: [...keywordsNow(c)], shield: c.shield, doomed: c.doomed };
   }
+  playing = undefined;
   if (input.fought !== false) {
     const duskEvent = (kind: SiegeDayEvent['kind'], cardId: string | undefined, userId: string, text: string): void => {
       events.push({ slot: Number.MAX_SAFE_INTEGER, cardId, userId, kind, text });
     };
+    // both turns are over: yesterday's counterspells of the defender (when
+    // the defender cast nothing today), today's of the attacker — and on
+    // Sunday the defender's own, with no turn left to wait for
+    for (const cs of state.counterspells) {
+      if (cs.spent) continue;
+      if (cs.userId === attackerUserId || cs.day < input.day || input.day >= SIEGE_LAST_DAY) lapse(cs, Number.MAX_SAFE_INTEGER);
+    }
     const host = [...board.values()].filter((c) => !c.dead && c.base.userId === attackerUserId);
     const plan = siegeDuskPlan(
       bonuses,
       input.day,
-      host.map((c) => ({ cardId: c.base.cardId, attack: c.attack, day: c.base.day, keywords: c.base.keywords, frozen: c.frozen, bound: c.base.bound })),
+      host.map((c) => ({ cardId: c.base.cardId, attack: c.attack, day: c.base.day, keywords: c.base.keywords, frozen: c.frozen, bound: c.base.bound, rested: rested(c) })),
       { fog },
     );
     const thorns = siegeBonus(bonuses, 'thorns')?.amount ?? 0;
@@ -1760,7 +2167,7 @@ export function siegeThreats(state: SiegeState, attackerUserId: string, day: num
     siegeDuskPlan(
       state.bonuses,
       day,
-      host.map((c) => ({ cardId: c.cardId, attack: c.attack, day: c.day, keywords: c.keywords, frozen: frozen.includes(c.cardId), bound: c.bound })),
+      host.map((c) => ({ cardId: c.cardId, attack: c.attack, day: c.day, keywords: c.keywords, frozen: frozen.includes(c.cardId), bound: c.bound, rested: c.head === 'use' && c.usedDay === day })),
     )
       .filter((h) => h.deals > 0)
       .map((h) => h.cardId),
@@ -1774,6 +2181,22 @@ export function siegeThreats(state: SiegeState, attackerUserId: string, day: num
 export function siegeBackInHand(state: SiegeState, results: readonly SiegeDayResult[]): Set<string> {
   const onBoard = new Set(state.creatures.map((c) => c.cardId));
   return new Set(results.flatMap((r) => r.returned).filter((id) => !onBoard.has(id)));
+}
+
+/**
+ * The counterspells still WAITING as the clock stands — the ones a read
+ * model hides from everyone but their caster (`hidden` ones: a spell's;
+ * an Arrival's is printed on its creature). An attacker's waits through
+ * the defender's turn of its day; a defender's through the attacker's
+ * turn of the next day — on Sunday there is none.
+ */
+export function siegeWaiting(state: SiegeState, attackerUserId: string, day: number, window: SiegeWindow | null): SiegeCounterspell[] {
+  return state.counterspells.filter((cs) => {
+    if (cs.spent || window == null) return false;
+    if (cs.userId === attackerUserId) return cs.day === day && window !== 'done';
+    if (cs.day >= SIEGE_LAST_DAY) return cs.day === day && window !== 'done';
+    return cs.day === day || (cs.day === day - 1 && window === 'lead');
+  });
 }
 
 /** A refused play's reason as the API names it — read off the engine's
