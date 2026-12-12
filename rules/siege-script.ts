@@ -1,0 +1,699 @@
+/**
+ * The card script — Spell Poker's OWN rules vocabulary. A card's rules text
+ * is written in this small, strict grammar and the text IS the definition:
+ * what the player reads is exactly what the siege engine plays. There is no
+ * fuzzy reading of foreign prose — a line that is not in the grammar is an
+ * ISSUE (`siegeScriptOf(...).issues`), and the card set's tests keep the
+ * issue count at zero (docs/feat/card-script.md).
+ *
+ * One ability per line. Reminder text in (parentheses) is ignored.
+ *
+ *   creature   Flying, First strike.            keywords, comma separated
+ *              Arrival: <effect>.               when it joins the board
+ *              Fallen: <effect>.                when it dies
+ *              Breach: <effect>.                each dusk it hits the castle
+ *   spell      <effect>.                        one line per effect (a spell
+ *                                               or an event)
+ *   enchantment  Enchanted creature <lasting>.  it STAYS on the creature it is
+ *                                               cast at — a boon on one of
+ *                                               mine, a curse on an enemy's
+ *   artifact   Use: <effect>.                   the attacker's — stays on their
+ *                                               board; usable once a day
+ *                                               (untargeted effects only)
+ *              Sacrifice: <effect>.             usable once — it leaves the board
+ *              <effect>.                        further lines of the ONE ability
+ *              Equip: Bearer <lasting>.         EQUIPMENT — cast at one of my
+ *              Bearer <lasting>.                creatures, it stays on it; when
+ *                                               the bearer leaves it lies loose
+ *                                               and is moved for free, once a day
+ *   city       <city bonus>.                    ONE line, or none: what the
+ *                                               city gives its DEFENDER (a city
+ *                                               without a line is just a wall)
+ *
+ * Keywords — the whole list: flying, ranged, deadly, overrun, first strike,
+ * fatigue, swarm, shifting, sanctuary, infiltrate, bodyguard,
+ * indestructible.
+ * Only the ATTACKER has creatures, so every keyword is about how a
+ * creature is answered (`SIEGE_KEYWORD_RULES`).
+ *
+ * Effects — the whole list:
+ *
+ *   Deal N damage to target creature.                 (enemy)
+ *   Target creature gets -X/-Y today.                 (enemy)
+ *   Destroy target creature.                          (enemy)
+ *   Destroy target creature with attack|defence N or less.
+ *   Freeze target creature.                           (enemy — it does not
+ *   Freeze target creature with attack N or less.      attack today)
+ *   Target creature gets +X/+Y today.                 (own)
+ *   Put a +X/+Y counter on target creature.           (own, permanent)
+ *   Target creature gains <keyword> today.            (own)
+ *   Your castle gains N defence.                      (the defender's wall)
+ *   Deal N damage to the enemy castle.                (the attacker's reach)
+ *   Deal N damage to the castle.                      (whoever casts it — a
+ *                                                      defender hits their own wall)
+ *   Your host gets +X/+Y today.     / Your Soldiers get +X/+Y today.
+ *   Your host gains <keyword> today. / Your Soldiers gain <keyword> today.
+ *   Put a 1/1 Soldier token onto your board.
+ *   Gain N <Faction> mana today.    / Gain N mana of any faction today.
+ *   Gain N artifact mana today.                       (pays for artifacts only)
+ *   Your city gives N more mana each day.             (ramp — from tomorrow)
+ *   Attackers get -X/-Y today.      / Attackers without flying get …  (defender —
+ *                                                      every attacker at once)
+ *   Return target creature to its owner's hand.       (enemy — a bounce)
+ *   Your castle takes no damage today.                (defender — fog)
+ *   The attacker's weakest creature dies.             (defender — the edict)
+ *   Shield target creature.                           (own)
+ *   Target creature gets double attack today. It dies at dusk.   (own — frenzy)
+ *
+ * Lasting effects — what an attached card does for as long as it stays:
+ *
+ *   … gets +X/+Y.                                     (own — a boon)
+ *   … has <keyword>.                                  (own — flying, ranged,
+ *                                                      deadly or overrun)
+ *   … gets -X/-Y.                                     (enemy — a curse; an
+ *   … cannot attack.                                   enchantment only)
+ *
+ * PURE TypeScript. No DB, no clock, no platform imports.
+ */
+
+import type { Faction } from './core.js';
+
+// ── keywords ──────────────────────────────────────────────────────────────────
+
+export type SiegeKeyword =
+  | 'flying'
+  | 'ranged'
+  | 'deadly'
+  | 'overrun'
+  | 'first strike'
+  | 'fatigue'
+  | 'swarm'
+  | 'shifting'
+  | 'sanctuary'
+  | 'infiltrate'
+  | 'bodyguard'
+  | 'indestructible';
+
+/** Every keyword with its one-line rule (the card's reminder text). */
+export const SIEGE_KEYWORD_RULES: Record<SiegeKeyword, string> = {
+  flying: 'I cannot be frozen.',
+  ranged: 'A spell that targets me costs 1 more.',
+  deadly: 'When a spell kills me, I deal my attack to the castle.',
+  overrun: 'My attack cannot be reduced.',
+  'first strike': 'The day I arrive, I hit the castle at once — before the defender’s turn.',
+  fatigue: 'I do not attack the day I arrive.',
+  swarm: 'I get +1/+0 for each other creature in your host.',
+  shifting: 'I arrive as X/X — X is rolled, 1 to 4.',
+  sanctuary: 'The day I arrive, enemy spells cannot target me.',
+  infiltrate: 'Moats, palisades, passes and thorns do not stop me.',
+  bodyguard: 'While I stand, enemy spells can only target creatures with bodyguard.',
+  indestructible: 'Damage and destroy do nothing to me.',
+};
+
+/** Keywords that are for the day a creature ARRIVES — never granted. */
+const ARRIVAL_KEYWORDS: SiegeKeyword[] = ['first strike', 'fatigue'];
+/** Keywords that are part of a creature's print — never granted. */
+const PRINTED_KEYWORDS: SiegeKeyword[] = ['swarm', 'shifting', 'sanctuary', 'infiltrate', 'bodyguard', 'indestructible'];
+
+export const SIEGE_KEYWORDS = Object.keys(SIEGE_KEYWORD_RULES) as SiegeKeyword[];
+
+// ── effects ───────────────────────────────────────────────────────────────────
+
+export type SiegeEffect =
+  /** Damage an enemy creature — a wound heals at dusk, a kill is permanent. */
+  | { kind: 'damage'; amount: number }
+  /** An enemy creature shrinks for the day (dead at 0 defence). */
+  | { kind: 'weaken'; attack: number; defence: number }
+  /** An enemy creature dies — optionally only a small one. */
+  | { kind: 'destroy'; maxAttack?: number; maxDefence?: number }
+  /** An enemy creature does not attack today — optionally only a small one. */
+  | { kind: 'freeze'; maxAttack?: number }
+  /** One of my creatures grows for the day. */
+  | { kind: 'pump'; attack: number; defence: number }
+  /** One of my creatures grows for good. */
+  | { kind: 'counter'; attack: number; defence: number }
+  /** One of my creatures has a keyword for the day. */
+  | { kind: 'grant'; keyword: SiegeKeyword }
+  /** The defended castle's wall rises (permanent). */
+  | { kind: 'wall'; defence: number }
+  /** The castle's wall is hit directly — the enemy's (an attacker only),
+   *  or with `whoever` THE castle, even when its own defender casts it. */
+  | { kind: 'ram'; damage: number; whoever?: true }
+  /** My host (or its named subtypes) grows for the day. */
+  | { kind: 'buff'; attack: number; defence: number; subTypes: string[] | null }
+  /** My host (or its named subtypes) has a keyword for the day. */
+  | { kind: 'keyword'; keyword: SiegeKeyword; subTypes: string[] | null }
+  /** Tokens join my board. */
+  | { kind: 'token'; count: number; attack: number; defence: number; label: string }
+  /** Today's mana pool grows — in one colour, or ('none') as WILD mana
+   *  that pays for a card of any faction. */
+  | { kind: 'mana'; faction: Faction; amount: number }
+  /** Today's mana pool grows by ARTIFACT mana — it pays for casting an
+   *  artifact and nothing else. */
+  | { kind: 'artifact mana'; amount: number }
+  /** RAMP — my city gives more mana every day from the next dawn, in its
+   *  own colour, for the rest of the week. */
+  | { kind: 'income'; amount: number }
+  /** Every creature attacking the defended castle shrinks for the day
+   *  (dead at 0 defence) — the defender's sweeper. */
+  | { kind: 'aura'; attack: number; defence: number; exceptFlying: boolean }
+  /** An enemy creature goes back to its owner's hand — counters and day
+   *  effects are lost, a token is gone; the card may be cast again. */
+  | { kind: 'bounce' }
+  /** FOG — the defended castle takes no damage for the rest of the day. */
+  | { kind: 'fog' }
+  /** THE EDICT — the attacker's weakest standing creature dies; no target,
+   *  so nothing protects it from being chosen. */
+  | { kind: 'edict' }
+  /** One of my creatures is shielded: the next spell that would kill or
+   *  freeze it today does nothing. */
+  | { kind: 'shield' }
+  /** FRENZY — one of my creatures attacks for double today and dies at dusk. */
+  | { kind: 'frenzy' }
+  // ── lasting effects: the card stays ATTACHED to the creature ──
+  /** A boon — the creature is bigger for as long as the card is on it. */
+  | { kind: 'attach'; attack: number; defence: number }
+  /** A boon — the creature holds a keyword for as long as the card is on it. */
+  | { kind: 'attach keyword'; keyword: SiegeKeyword }
+  /** A CURSE — an enemy creature is smaller for good (dead at 0 defence). */
+  | { kind: 'curse'; attack: number; defence: number }
+  /** A CURSE — an enemy creature does not attack, at any dusk. */
+  | { kind: 'bind' };
+
+/** The lasting effects — what an attached card (an enchantment, an
+ *  equipment) does; they are never a spell's, a trigger's or a `Use:`'s. */
+export type SiegeLastingEffect = Extract<SiegeEffect, { kind: 'attach' | 'attach keyword' | 'curse' | 'bind' }>;
+
+export const isSiegeLasting = (effect: SiegeEffect): effect is SiegeLastingEffect =>
+  effect.kind === 'attach' || effect.kind === 'attach keyword' || effect.kind === 'curse' || effect.kind === 'bind';
+
+// ── city bonuses ──────────────────────────────────────────────────────────────
+
+/**
+ * What a city gives the player who DEFENDS with it, all week — the city
+ * card's one line. A city with a high wall has none. The attacker's city
+ * stays home: its line does nothing that week.
+ */
+export type SiegeCityBonus =
+  /** The city gives its defender more mana every day, from Wednesday. */
+  | { kind: 'income'; amount: number }
+  /** The wall is rebuilt a little after every dusk it survives. */
+  | { kind: 'rebuild'; amount: number }
+  /** A creature does not attack the day it arrives (first strike included). */
+  | { kind: 'moat' }
+  /** A creature that hits the castle takes damage for it — dead at 0. */
+  | { kind: 'thorns'; amount: number }
+  /** Small creatures deal nothing to the castle. */
+  | { kind: 'palisade'; maxAttack: number }
+  /** Only so many creatures reach the castle a day — the hardest hitters. */
+  | { kind: 'pass'; limit: number }
+  /** The defender's first spell each day is cheaper. */
+  | { kind: 'discount'; amount: number }
+  /** The defender's damage spells hit harder. */
+  | { kind: 'sharpen'; amount: number }
+  /** The attacker's first creature each day is dearer. */
+  | { kind: 'tax'; amount: number }
+  /** Nothing damages the castle on the first day. */
+  | { kind: 'calm' }
+  /** Only creatures at dusk damage the castle — no castle strikes, no
+   *  first strikes, no deadly death blows. */
+  | { kind: 'warded' };
+
+/** Every city bonus as text — one canonical example each, with what it
+ *  does. The docs, the design prompt and the tests read this list. */
+export const SIEGE_CITY_TEMPLATES: { text: string; note: string }[] = [
+  { text: 'Your city gives 1 more mana each day.', note: 'the defender\'s mana is 2 … 6 — a mana ahead of the attacker\'s' },
+  { text: 'Each dusk your castle gains 1 defence.', note: 'after the day\'s hits, while the wall stands' },
+  { text: 'Creatures do not attack the day they arrive.', note: 'every creature loses its first hit; first strike does nothing here' },
+  { text: 'A creature that hits your castle takes 1 damage.', note: 'at dusk, after its hit — it dies at 0 defence; wounds heal overnight' },
+  { text: 'Creatures with attack 1 or less deal no damage to your castle.', note: 'reads today\'s attack — a buff gets a small creature through' },
+  { text: 'At most 3 creatures hit your castle each day.', note: 'the hardest hitters get through; the rest find no room' },
+  { text: 'The first spell you cast each day costs 1 less.', note: 'the defender\'s' },
+  { text: 'Your spells deal 1 more damage.', note: '"Deal N damage to target creature" only' },
+  { text: 'The first creature the attacker casts each day costs 1 more.', note: '' },
+  { text: 'Your castle takes no damage on Wednesday.', note: 'from anything' },
+  { text: 'Only creatures at dusk damage your castle.', note: 'no castle strikes, no first strike on arrival, no deadly death blow' },
+];
+
+/** One city line (lowercase, no trailing period) → the bonus, or null. */
+function parseCityBonus(t: string): SiegeCityBonus | null {
+  let m = t.match(new RegExp(`^your city gives ${NUM} more mana each day$`));
+  if (m) return { kind: 'income', amount: num(m[1]!) };
+  m = t.match(/^each dusk your castle gains (\d+) defence$/);
+  if (m) return { kind: 'rebuild', amount: Number(m[1]) };
+  if (t === 'creatures do not attack the day they arrive') return { kind: 'moat' };
+  m = t.match(/^a creature that hits your castle takes (\d+) damage$/);
+  if (m) return { kind: 'thorns', amount: Number(m[1]) };
+  m = t.match(/^creatures with attack (\d+) or less deal no damage to your castle$/);
+  if (m) return { kind: 'palisade', maxAttack: Number(m[1]) };
+  m = t.match(/^at most (\d+) creatures hit your castle each day$/);
+  if (m) return { kind: 'pass', limit: Number(m[1]) };
+  m = t.match(/^the first spell you cast each day costs (\d+) less$/);
+  if (m) return { kind: 'discount', amount: Number(m[1]) };
+  m = t.match(/^your spells deal (\d+) more damage$/);
+  if (m) return { kind: 'sharpen', amount: Number(m[1]) };
+  m = t.match(/^the first creature the attacker casts each day costs (\d+) more$/);
+  if (m) return { kind: 'tax', amount: Number(m[1]) };
+  if (t === 'your castle takes no damage on wednesday') return { kind: 'calm' };
+  if (t === 'only creatures at dusk damage your castle') return { kind: 'warded' };
+  return null;
+}
+
+/** Whom an effect needs pointed at. */
+export type SiegeTarget = 'foe' | 'own' | 'none';
+
+export function siegeEffectTarget(effect: SiegeEffect): SiegeTarget {
+  switch (effect.kind) {
+    case 'damage':
+    case 'weaken':
+    case 'destroy':
+    case 'freeze':
+    case 'bounce':
+    case 'curse':
+    case 'bind':
+      return 'foe';
+    case 'attach':
+    case 'attach keyword':
+    case 'pump':
+    case 'counter':
+    case 'grant':
+    case 'shield':
+    case 'frenzy':
+      return 'own';
+    default:
+      return 'none';
+  }
+}
+
+/**
+ * The vocabulary as text — one canonical example per effect with what it
+ * does. The one list the docs, the card-design pipeline's prompt and the
+ * tests read (every `text` here must parse — siege-script.test.ts).
+ */
+export const SIEGE_EFFECT_TEMPLATES: { text: string; target: SiegeTarget; note: string }[] = [
+  { text: 'Deal 2 damage to target creature.', target: 'foe', note: 'a wound heals at dusk, a kill is permanent' },
+  { text: 'Target creature gets -2/-1 today.', target: 'foe', note: 'dies at 0 defence' },
+  { text: 'Destroy target creature.', target: 'foe', note: 'unconditional removal — expensive' },
+  { text: 'Destroy target creature with attack 2 or less.', target: 'foe', note: 'reads printed stats; also "with defence N or less"' },
+  { text: 'Freeze target creature.', target: 'foe', note: 'it does not attack today — cheap, and as good as a kill on Sunday; not on a flyer' },
+  { text: 'Freeze target creature with attack 2 or less.', target: 'foe', note: 'reads printed stats' },
+  { text: 'Target creature gets +2/+2 today.', target: 'own', note: 'until dusk' },
+  { text: 'Put a +1/+1 counter on target creature.', target: 'own', note: 'permanent' },
+  { text: 'Target creature gains flying today.', target: 'own', note: 'flying, ranged, deadly or overrun — every other keyword is printed only' },
+  { text: 'Your castle gains 2 defence.', target: 'none', note: 'permanent wall; does nothing while attacking' },
+  { text: 'Deal 2 damage to the enemy castle.', target: 'none', note: 'does nothing while defending' },
+  { text: 'Deal 2 damage to the castle.', target: 'none', note: 'hits the defended castle whoever casts it — a price for the defender, a gift for the attacker' },
+  { text: 'Your host gets +1/+1 today.', target: 'none', note: 'all my creatures; or a subtype: "Your Soldiers get +1/+1 today."' },
+  { text: 'Your host gains overrun today.', target: 'none', note: 'or a subtype: "Your Knights gain flying today."' },
+  { text: 'Put a 1/1 Soldier token onto your board.', target: 'none', note: 'counts: a, two, three; any A/D and label' },
+  { text: 'Gain 1 Empire mana today.', target: 'none', note: 'factions: Gaian, Dark Legion, Red Banner, House of Nobles, Empire' },
+  { text: 'Gain 1 mana of any faction today.', target: 'none', note: 'wild mana — it pays for a card of any faction; rare and strong' },
+  { text: 'Gain 2 artifact mana today.', target: 'none', note: 'narrow mana — it pays for casting an artifact and nothing else' },
+  { text: 'Your city gives 1 more mana each day.', target: 'none', note: 'RAMP — from tomorrow, in the city\'s colour, for the rest of the week; only worth it on a cheap card (cost 1–2) cast early' },
+  { text: 'Attackers get -1/-0 today.', target: 'none', note: 'defender only — every attacker at once, dead at 0 defence; or "Attackers without flying get -1/-1 today."' },
+  { text: 'Return target creature to its owner\'s hand.', target: 'foe', note: 'a bounce — counters and buffs are lost, a token is gone for good; the attacker may cast it again (and pay again). It answers a flyer and an indestructible creature' },
+  { text: 'Your castle takes no damage today.', target: 'none', note: 'defender only — fog: from the cast to dusk, whatever stands. One day bought; cost 3 or more' },
+  { text: 'The attacker\'s weakest creature dies.', target: 'none', note: 'defender only — the edict: lowest attack today (then lowest defence). No target, so ranged, sanctuary, a bodyguard and indestructible do not help; a token can take the fall' },
+  { text: 'Shield target creature.', target: 'own', note: 'the next spell that would kill or freeze it today does nothing' },
+  { text: 'Target creature gets double attack today. It dies at dusk.', target: 'own', note: 'frenzy — one line; the death at dusk is certain' },
+];
+
+/**
+ * The lasting effects as text — one canonical example each, as an
+ * enchantment prints it ("Enchanted creature …"); an equipment prints the
+ * boons as "Equip: Bearer …". The docs, the design prompt and the tests
+ * read this list (every `text` must parse on an Enchantment).
+ */
+export const SIEGE_LASTING_TEMPLATES: { text: string; target: SiegeTarget; note: string }[] = [
+  { text: 'Enchanted creature gets +2/+2.', target: 'own', note: 'a boon — for as long as the card stays on it; on an equipment: "Equip: Bearer gets +2/+2."' },
+  { text: 'Enchanted creature has flying.', target: 'own', note: 'a boon — flying, ranged, deadly or overrun; on an equipment: "Bearer has flying."' },
+  { text: 'Enchanted creature gets -1/-1.', target: 'foe', note: 'a curse, defender only — for good; it dies at 0 defence. An enchantment only' },
+  { text: 'Enchanted creature cannot attack.', target: 'foe', note: 'a curse, defender only — held at every dusk; not on a flyer. A kill for the price of a freeze: cost 4 or more' },
+];
+
+const NUMBER_WORDS: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5 };
+const num = (raw: string): number => NUMBER_WORDS[raw] ?? Number(raw);
+const NUM = '(\\d+|an?|one|two|three|four|five)';
+const KEYWORD = `(${SIEGE_KEYWORDS.join('|')})`;
+
+const FACTION_NAMES: Record<string, Faction> = {
+  gaian: 'gaian',
+  'dark legion': 'darkLegion',
+  'red banner': 'redBanner',
+  'house of nobles': 'houseOfNobles',
+  empire: 'empire',
+};
+
+const FACTION_LABEL: Partial<Record<Faction, string>> = {
+  gaian: 'Gaian',
+  darkLegion: 'Dark Legion',
+  redBanner: 'Red Banner',
+  houseOfNobles: 'House of Nobles',
+  empire: 'Empire',
+};
+
+/** "soldiers" / "flowers and trees" → lowercase singular subtypes. */
+function subTypesOf(raw: string): string[] | null {
+  if (raw === 'host') return null;
+  return raw
+    .split(/\s+and\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((s) => (s.length > 3 && s.endsWith('s') && !s.endsWith('ss') ? s.slice(0, -1) : s));
+}
+
+const WHO = '(host|[a-z]+(?: and [a-z]+)?)';
+
+/** One effect clause (lowercase, no trailing period) → the effect, or null
+ *  when the clause is not in the vocabulary. */
+function parseEffect(t: string): SiegeEffect | null {
+  let m = t.match(/^deal (\d+) damage to target creature$/);
+  if (m) return { kind: 'damage', amount: Number(m[1]) };
+  m = t.match(/^target creature gets -(\d+)\/-(\d+) today$/);
+  if (m) return { kind: 'weaken', attack: Number(m[1]), defence: Number(m[2]) };
+  m = t.match(/^destroy target creature(?: with (attack|defence) (\d+) or less)?$/);
+  if (m) {
+    if (!m[1]) return { kind: 'destroy' };
+    return m[1] === 'attack' ? { kind: 'destroy', maxAttack: Number(m[2]) } : { kind: 'destroy', maxDefence: Number(m[2]) };
+  }
+  m = t.match(/^freeze target creature(?: with attack (\d+) or less)?$/);
+  if (m) return m[1] ? { kind: 'freeze', maxAttack: Number(m[1]) } : { kind: 'freeze' };
+  m = t.match(/^target creature gets \+(\d+)\/\+(\d+) today$/);
+  if (m) return { kind: 'pump', attack: Number(m[1]), defence: Number(m[2]) };
+  m = t.match(/^put a \+(\d+)\/\+(\d+) counter on target creature$/);
+  if (m) return { kind: 'counter', attack: Number(m[1]), defence: Number(m[2]) };
+  m = t.match(new RegExp(`^target creature gains ${KEYWORD} today$`));
+  if (m) return { kind: 'grant', keyword: m[1] as SiegeKeyword };
+  m = t.match(/^your castle gains (\d+) defence$/);
+  if (m) return { kind: 'wall', defence: Number(m[1]) };
+  m = t.match(/^deal (\d+) damage to the enemy castle$/);
+  if (m) return { kind: 'ram', damage: Number(m[1]) };
+  m = t.match(/^deal (\d+) damage to the castle$/);
+  if (m) return { kind: 'ram', damage: Number(m[1]), whoever: true };
+  m = t.match(new RegExp(`^your ${WHO} gets? \\+(\\d+)\\/\\+(\\d+) today$`));
+  if (m) return { kind: 'buff', attack: Number(m[2]), defence: Number(m[3]), subTypes: subTypesOf(m[1]!) };
+  m = t.match(new RegExp(`^your ${WHO} gains? ${KEYWORD} today$`));
+  if (m) return { kind: 'keyword', keyword: m[2] as SiegeKeyword, subTypes: subTypesOf(m[1]!) };
+  m = t.match(new RegExp(`^put ${NUM} (\\d+)\\/(\\d+) ([a-z][a-z ]*?) tokens? onto your board$`));
+  if (m) {
+    return {
+      kind: 'token',
+      count: num(m[1]!),
+      attack: Number(m[2]),
+      defence: Number(m[3]),
+      label: m[4]!.replace(/\b\w/g, (ch) => ch.toUpperCase()),
+    };
+  }
+  m = t.match(new RegExp(`^gain ${NUM} (${Object.keys(FACTION_NAMES).join('|')}) mana today$`));
+  if (m) return { kind: 'mana', faction: FACTION_NAMES[m[2]!]!, amount: num(m[1]!) };
+  m = t.match(new RegExp(`^gain ${NUM} mana of any faction today$`));
+  if (m) return { kind: 'mana', faction: 'none', amount: num(m[1]!) };
+  m = t.match(new RegExp(`^gain ${NUM} artifact mana today$`));
+  if (m) return { kind: 'artifact mana', amount: num(m[1]!) };
+  m = t.match(new RegExp(`^your city gives ${NUM} more mana each day$`));
+  if (m) return { kind: 'income', amount: num(m[1]!) };
+  m = t.match(/^attackers (without flying )?get -(\d+)\/-(\d+) today$/);
+  if (m) return { kind: 'aura', attack: Number(m[2]), defence: Number(m[3]), exceptFlying: !!m[1] };
+  if (/^return target creature to its owner['’]s hand$/.test(t)) return { kind: 'bounce' };
+  if (t === 'your castle takes no damage today') return { kind: 'fog' };
+  if (/^the attacker['’]s weakest creature dies$/.test(t)) return { kind: 'edict' };
+  if (t === 'shield target creature') return { kind: 'shield' };
+  if (t === 'target creature gets double attack today. it dies at dusk') return { kind: 'frenzy' };
+  return null;
+}
+
+/** One lasting clause, its subject taken off ("gets +2/+2", "has flying",
+ *  "cannot attack") → the effect, or null. */
+function parseLasting(t: string): SiegeLastingEffect | null {
+  let m = t.match(/^gets \+(\d+)\/\+(\d+)$/);
+  if (m) return { kind: 'attach', attack: Number(m[1]), defence: Number(m[2]) };
+  m = t.match(new RegExp(`^has ${KEYWORD}$`));
+  if (m) return { kind: 'attach keyword', keyword: m[1] as SiegeKeyword };
+  m = t.match(/^gets -(\d+)\/-(\d+)$/);
+  if (m) return { kind: 'curse', attack: Number(m[1]), defence: Number(m[2]) };
+  if (t === 'cannot attack') return { kind: 'bind' };
+  return null;
+}
+
+/** Why a parsed effect is not allowed on any card (null = it is). */
+function effectIssue(effect: SiegeEffect): string | null {
+  if (effect.kind !== 'grant' && effect.kind !== 'keyword' && effect.kind !== 'attach keyword') return null;
+  if (PRINTED_KEYWORDS.includes(effect.keyword)) return `${effect.keyword} is printed on a creature — it cannot be granted`;
+  if (ARRIVAL_KEYWORDS.includes(effect.keyword)) return `${effect.keyword} is for the day a creature arrives — it cannot be granted`;
+  return null;
+}
+
+/** One line for ladders, pills and the play-by-play. */
+export function siegeEffectSummary(effect: SiegeEffect): string {
+  const plural = (s: string) => {
+    const cap = s.charAt(0).toUpperCase() + s.slice(1);
+    return /dead$/.test(s) ? cap : `${cap}s`;
+  };
+  const who = (subTypes: string[] | null) => (subTypes ? `your ${subTypes.map(plural).join(' & ')}` : 'your host');
+  switch (effect.kind) {
+    case 'damage':
+      return `${effect.amount} damage to a creature`;
+    case 'weaken':
+      return `a creature gets −${effect.attack}/−${effect.defence} today`;
+    case 'destroy':
+      return effect.maxAttack != null
+        ? `destroy a creature with attack ${effect.maxAttack} or less`
+        : effect.maxDefence != null
+          ? `destroy a creature with defence ${effect.maxDefence} or less`
+          : 'destroy a creature';
+    case 'freeze':
+      return effect.maxAttack != null ? `freeze a creature with attack ${effect.maxAttack} or less` : 'freeze a creature';
+    case 'pump':
+      return `a creature gets +${effect.attack}/+${effect.defence} today`;
+    case 'counter':
+      return `+${effect.attack}/+${effect.defence} counter`;
+    case 'grant':
+      return `a creature gains ${effect.keyword} today`;
+    case 'wall':
+      return `castle wall +${effect.defence}`;
+    case 'ram':
+      return effect.whoever ? `${effect.damage} damage to the castle` : `${effect.damage} damage to the enemy castle`;
+    case 'buff':
+      return `${who(effect.subTypes)} +${effect.attack}/+${effect.defence} today`;
+    case 'keyword':
+      return `${who(effect.subTypes)} ${effect.subTypes ? 'gain' : 'gains'} ${effect.keyword} today`;
+    case 'token':
+      return `${effect.count > 1 ? `${effect.count}× ` : ''}${effect.attack}/${effect.defence} ${effect.label} token`;
+    case 'mana':
+      return effect.faction === 'none'
+        ? `+${effect.amount} mana of any faction today`
+        : `+${effect.amount} ${FACTION_LABEL[effect.faction] ?? effect.faction} mana today`;
+    case 'artifact mana':
+      return `+${effect.amount} artifact mana today`;
+    case 'income':
+      return `your city gives +${effect.amount} mana each day`;
+    case 'aura':
+      return `attackers${effect.exceptFlying ? ' without flying' : ''} −${effect.attack}/−${effect.defence}`;
+    case 'bounce':
+      return 'return a creature to its owner’s hand';
+    case 'fog':
+      return 'the castle takes no damage today';
+    case 'edict':
+      return 'the attacker’s weakest creature dies';
+    case 'shield':
+      return 'shield a creature — the next kill or freeze does nothing';
+    case 'frenzy':
+      return 'a creature attacks for double today and dies at dusk';
+    case 'attach':
+      return `attached: +${effect.attack}/+${effect.defence}`;
+    case 'attach keyword':
+      return `attached: ${effect.keyword}`;
+    case 'curse':
+      return `cursed: −${effect.attack}/−${effect.defence} for good`;
+    case 'bind':
+      return 'cursed: it cannot attack';
+  }
+}
+
+// ── the script ────────────────────────────────────────────────────────────────
+
+/** A card's rules text, read. */
+export interface SiegeScript {
+  keywords: SiegeKeyword[];
+  /** Effects that resolve when the creature joins the board. */
+  arrival: SiegeEffect[];
+  /** Effects that resolve when the creature dies (`Fallen:`). */
+  fallen: SiegeEffect[];
+  /** Effects that resolve each dusk the creature hits the castle (`Breach:`). */
+  breach: SiegeEffect[];
+  /** A spell's effects, in printed order — an ENCHANTMENT's are lasting
+   *  ones (`isSiegeLasting`): the card stays on its target. */
+  effects: SiegeEffect[];
+  /** An EQUIPMENT's boons (`Equip:`) — what its bearer gets. */
+  equip: SiegeLastingEffect[];
+  /** An artifact's ONE ability — what resolves when it is used on the board. */
+  use: SiegeEffect[];
+  /** A city's bonus for its defender (none, or one). */
+  city: SiegeCityBonus[];
+  /** The artifact leaves the board when used (`Sacrifice:`), else it is
+   *  usable once a day (`Use:`). */
+  sacrifice: boolean;
+  /** Every line the vocabulary does not cover, with the reason. Empty for
+   *  a card of our own set. */
+  issues: string[];
+}
+
+const cache = new Map<string, SiegeScript>();
+
+/** Read a card's rules text. `types` picks the line forms that are legal. */
+export function siegeScriptOf(card: { types: string[]; ruleText: string }): SiegeScript {
+  const isCity = card.types.includes('City');
+  const isCreature = card.types.includes('Creature');
+  const isArtifact = !isCity && !isCreature && card.types.includes('Artifact');
+  const isEnchantment = !isCity && !isCreature && !isArtifact && card.types.includes('Enchantment');
+  const key = `${isCity ? 'city' : isCreature ? 'creature' : isArtifact ? 'artifact' : isEnchantment ? 'enchantment' : 'spell'}\u0000${card.ruleText}`;
+  const hit = cache.get(key);
+  if (hit) return hit;
+
+  const script: SiegeScript = { keywords: [], arrival: [], fallen: [], breach: [], effects: [], equip: [], use: [], city: [], sacrifice: false, issues: [] };
+  let headed = false; // an artifact's ability has had its `Use:` / `Sacrifice:` / `Equip:` line
+  let equipping = false; // … and it was `Equip:` — the lines that follow are the bearer's
+  const lines = card.ruleText
+    .replace(/\([^)]*\)/g, '')
+    .split('\n')
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+
+  for (const line of lines) {
+    const bare = line.replace(/\.$/, '').trim();
+    const t = bare.toLowerCase();
+    const issue = (why: string) => script.issues.push(`${why}: "${line}"`);
+
+    if (isCity) {
+      // ONE line: what the city gives its defender
+      const bonus = parseCityBonus(t);
+      if (!bonus) issue('not a city bonus');
+      else if (script.city.length > 0) issue('a city has one bonus');
+      else script.city.push(bonus);
+      continue;
+    }
+
+    if (isCreature) {
+      // a trigger line: when it arrives, when it dies, when it hits the castle
+      const trigger = t.match(/^(arrival|fallen|breach): (.+)$/);
+      if (trigger) {
+        const when = trigger[1] as 'arrival' | 'fallen' | 'breach';
+        const effect = parseEffect(trigger[2]!);
+        if (!effect) issue('unknown effect');
+        else if (effectIssue(effect)) issue(effectIssue(effect)!);
+        else if (siegeEffectTarget(effect) !== 'none') issue(when === 'arrival' ? 'an arrival cannot target' : `a ${when} line cannot target`);
+        else script[when].push(effect);
+        continue;
+      }
+      const words = t.split(/\s*,\s*/);
+      if (words.every((w) => (SIEGE_KEYWORDS as string[]).includes(w))) {
+        for (const w of words) if (!script.keywords.includes(w as SiegeKeyword)) script.keywords.push(w as SiegeKeyword);
+        continue;
+      }
+      issue('not a keyword line or an Arrival / Fallen / Breach line');
+      continue;
+    }
+
+    if (isArtifact) {
+      // ONE ability: a `Use:`, `Sacrifice:` or `Equip:` line, then plain lines
+      const head = t.match(/^(use|sacrifice|equip): (.+)$/);
+      if (head && headed) {
+        issue('an artifact has one ability');
+        continue;
+      }
+      if (!head && !headed) {
+        issue('an artifact stays on the board — its ability starts with "Use:", "Sacrifice:" or "Equip:"');
+        continue;
+      }
+      if (head) {
+        headed = true;
+        script.sacrifice = head[1] === 'sacrifice';
+        equipping = head[1] === 'equip';
+      }
+      if (equipping) {
+        // EQUIPMENT — every line is a boon for its bearer
+        const clause = (head ? head[2]! : t).match(/^bearer (.+)$/);
+        const boon = clause ? parseLasting(clause[1]!) : null;
+        if (!boon) issue('an equipment line reads "Bearer gets +X/+Y" or "Bearer has <keyword>"');
+        else if (effectIssue(boon)) issue(effectIssue(boon)!);
+        else if (siegeEffectTarget(boon) !== 'own') issue('an equipment is carried by my own creature — a curse is an enchantment');
+        else script.equip.push(boon);
+        continue;
+      }
+      const effect = parseEffect(head ? head[2]! : t);
+      if (!effect) issue('unknown effect');
+      else if (effectIssue(effect)) issue(effectIssue(effect)!);
+      else if (siegeEffectTarget(effect) !== 'none') issue('an artifact cannot target');
+      else script.use.push(effect);
+      continue;
+    }
+
+    if (isEnchantment) {
+      // it STAYS on the creature it is cast at: every line is a lasting effect
+      const clause = t.match(/^enchanted creature (.+)$/);
+      const lasting = clause ? parseLasting(clause[1]!) : null;
+      if (!lasting) issue('an enchantment stays on a creature — its lines read "Enchanted creature …"');
+      else if (effectIssue(lasting)) issue(effectIssue(lasting)!);
+      else script.effects.push(lasting);
+      continue;
+    }
+
+    const effect = parseEffect(t);
+    if (!effect) {
+      issue('unknown effect');
+      continue;
+    }
+    if (effectIssue(effect)) {
+      issue(effectIssue(effect)!);
+      continue;
+    }
+    script.effects.push(effect);
+  }
+
+  if (!isCity && !isCreature && !isArtifact) {
+    const targets = new Set(script.effects.map(siegeEffectTarget));
+    if (targets.has('foe') && targets.has('own')) {
+      script.issues.push(isEnchantment ? 'an enchantment is a boon or a curse — not both' : 'a spell cannot target both sides');
+    }
+  }
+  cache.set(key, script);
+  return script;
+}
+
+// ── the card face ─────────────────────────────────────────────────────────────
+
+/** One printed ability line: a bold head and, for keywords, its rule. */
+export interface SiegeTextLine {
+  head: string;
+  rule: string;
+}
+
+/**
+ * A card's rules text as it is PRINTED — on the rendered card and in the
+ * card popover alike: every keyword on its own line with its one-line
+ * rule, then the card's other lines as written. `extraKeywords` adds what
+ * a creature holds beyond its print (granted on the board today).
+ */
+export function siegeTextLines(card: { types: string[]; ruleText: string }, extraKeywords: string[] = []): SiegeTextLine[] {
+  const script = siegeScriptOf(card);
+  const keywords = new Set<string>([...script.keywords, ...extraKeywords]);
+  const isCreature = card.types.includes('Creature');
+  const isKeywordLine = (line: string): boolean =>
+    line
+      .replace(/\.$/, '')
+      .toLowerCase()
+      .split(/\s*,\s*/)
+      .every((w) => w in SIEGE_KEYWORD_RULES);
+  const rest = card.ruleText
+    .replace(/\([^)]*\)/g, '')
+    .split('\n')
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter((line) => line && !(isCreature && isKeywordLine(line)));
+  return [
+    ...[...keywords].map((k) => ({
+      head: k.charAt(0).toUpperCase() + k.slice(1),
+      rule: SIEGE_KEYWORD_RULES[k as SiegeKeyword] ?? '',
+    })),
+    ...rest.map((line) => ({ head: line, rule: '' })),
+  ];
+}
