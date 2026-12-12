@@ -27,25 +27,112 @@ The whole `print` folder is also attached to each release as one download,
 
 ## Make cards
 
-The faces are printed by [card-pipeline](https://github.com/addiinnocent/card-pipeline).
-With Node 22 or newer:
+This repository is not only an archive of pictures. It holds everything
+needed to print the cards again, to give a card a new rules text, and to
+turn a new picture into a new card.
+
+The tool that does this is
+[card-pipeline](https://github.com/addiinnocent/card-pipeline). It follows
+one rule: **a model proposes, the rules reader checks, a person approves.**
+A model never draws a card and never decides what goes into the set.
+
+### Set up
+
+You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
+git clone https://github.com/addiinnocent/vanilla-card-set
+cd vanilla-card-set
 npm install
-npm run render                                  # prints every face that is missing or out of date
-npm run design -- --card "Mounted Eagle" --dry-run   # shows the designer's brief, sends nothing
 ```
 
-- **Render** draws a face from the card's data and artwork. A second run
-  renders nothing, because nothing changed.
-- **Design** shows a model a card's artwork and asks for variants of its
-  rules text. Every proposal is read by the rules reader in `rules/`; one it
-  cannot play is rejected. Nothing becomes a card until a person approves it.
-  A real run needs model credentials; see the pipeline's README.
+### The easy way: let an AI agent do it
 
-`data/`, `rules/` and `game.ts` are copies exported from the game this set
-belongs to. Changes are made there and exported again, so a pull request
-that edits them here is welcome as a proposal but is applied upstream.
+The pipeline is made to be driven by a coding agent such as Claude Code.
+Open this folder with your agent and say what you want in plain words:
+
+- "Make a new card from `my-dragon.png` for the Red Banner — something
+  aggressive."
+- "Give Mounted Eagle a different rules text, more defensive."
+- "Re-print all card faces."
+
+The agent runs the commands below, shows you the candidates as finished
+card faces, and waits for your choice. It cannot get a card past the rules
+reader, and nothing changes in the set until you say so.
+
+### By hand: three things you can do
+
+**1. Make a new card from a picture.** Any picture works: your own
+artwork, a freely licensed one, or an AI-generated image. Put the file
+anywhere in this folder, then:
+
+```bash
+npm run design -- --art my-dragon.png --faction redBanner --prompt "something aggressive"
+npm run render -- --proposal new-my-dragon
+```
+
+The first command asks a model for three different cards that fit the
+picture: name, type, cost, stats and rules text. The second prints each
+variant as a card face (`proposals/new-my-dragon.1.png`, `.2.png`,
+`.3.png`) so you can look at them side by side. `--faction` and `--prompt`
+are optional; without them the picture decides. The factions are `gaian`,
+`darkLegion`, `redBanner`, `houseOfNobles` and `empire`; an artifact
+belongs to none.
+
+**2. Give an existing card a new rules text.**
+
+```bash
+npm run design -- --card "Mounted Eagle" --prompt "more defensive"
+npm run render -- --proposal mounted-eagle
+```
+
+The card keeps its name, artwork and faction; only the text (and, for a
+creature, possibly its stats) is proposed anew.
+
+**3. Print the faces.**
+
+```bash
+npm run render
+```
+
+This draws every face that is missing or out of date from the card's data
+and artwork. Run it twice and the second run prints nothing, because
+nothing changed.
+
+### What it costs, and how to try it for free
+
+A `design` run sends the picture and the designer's brief to Anthropic's
+Claude API and is billed to your own account. Sign in with
+`ant auth login`, or set `ANTHROPIC_API_KEY`.
+
+Add `--dry-run` to any `design` command to see exactly what would be sent,
+without sending or paying for anything:
+
+```bash
+npm run design -- --card "Mounted Eagle" --dry-run
+```
+
+`render` needs no account and costs nothing.
+
+### What the rules reader checks
+
+Every proposed text is read by the same code the game uses to play its
+cards (`rules/`). A text it cannot play is rejected and sent back to the
+model with the reason, at most twice. What you get to choose from is marked
+`ok`, `ok, check` (playable, but look twice at its strength) or `REJECTED`.
+
+### How a card gets into the set
+
+A proposal is a file in `proposals/` and stays one until somebody approves
+it. To suggest a card for the Vanilla set, open an issue or a pull request
+with the proposal file, the picture, and where the picture comes from (the
+artist and licence, or that it is AI-generated). That credit is printed on
+the card.
+
+The card data (`data/`), the rules reader (`rules/`) and `game.ts` are
+copies: they are exported from the game this set belongs to. Accepted
+cards are added there and exported here again, so a pull request that
+edits those files directly is read as a proposal, not merged as it is.
 
 ## Where the cards come from
 
