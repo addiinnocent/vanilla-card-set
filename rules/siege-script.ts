@@ -36,7 +36,7 @@
  *                                               without a line is just a wall)
  *
  * Keywords — the whole list: flying, ranged, deadly, overrun, first strike,
- * fatigue, swarm, shifting, sanctuary, infiltrate, bodyguard,
+ * double strike, fatigue, swarm, shifting, sanctuary, infiltrate, bodyguard,
  * indestructible, uncounterable.
  * Only the ATTACKER has creatures, so every keyword is about how a
  * creature is answered (`SIEGE_KEYWORD_RULES`).
@@ -103,6 +103,7 @@ export type SiegeKeyword =
   | 'deadly'
   | 'overrun'
   | 'first strike'
+  | 'double strike'
   | 'fatigue'
   | 'swarm'
   | 'shifting'
@@ -119,6 +120,7 @@ export const SIEGE_KEYWORD_RULES: Record<SiegeKeyword, string> = {
   deadly: 'When a spell kills me, I deal my attack to the castle.',
   overrun: 'My attack cannot be reduced.',
   'first strike': 'The day I arrive, I hit the castle at once — before the defender’s turn.',
+  'double strike': 'The day I arrive, I hit the castle at once — and again at dusk.',
   fatigue: 'I do not attack the day I arrive.',
   swarm: 'I get +1/+0 for each other creature in your host.',
   shifting: 'I arrive as X/X — X is rolled, 1 to 4.',
@@ -130,7 +132,7 @@ export const SIEGE_KEYWORD_RULES: Record<SiegeKeyword, string> = {
 };
 
 /** Keywords that are for the day a creature ARRIVES — never granted. */
-const ARRIVAL_KEYWORDS: SiegeKeyword[] = ['first strike', 'fatigue'];
+const ARRIVAL_KEYWORDS: SiegeKeyword[] = ['first strike', 'double strike', 'fatigue'];
 /** Keywords that are part of a creature's print — never granted. */
 const PRINTED_KEYWORDS: SiegeKeyword[] = ['swarm', 'shifting', 'sanctuary', 'infiltrate', 'bodyguard', 'indestructible', 'uncounterable'];
 
@@ -248,7 +250,7 @@ export type SiegeCityBonus =
   | { kind: 'income'; amount: number }
   /** The wall is rebuilt a little after every dusk it survives. */
   | { kind: 'rebuild'; amount: number }
-  /** A creature does not attack the day it arrives (first strike included). */
+  /** A creature does not attack the day it arrives (first and double strike included). */
   | { kind: 'moat' }
   /** A creature that hits the castle takes damage for it — dead at 0. */
   | { kind: 'thorns'; amount: number }
@@ -273,7 +275,7 @@ export type SiegeCityBonus =
 export const SIEGE_CITY_TEMPLATES: { text: string; note: string }[] = [
   { text: 'Your city gives 1 more mana each day.', note: 'the defender\'s mana is 2 … 6 — a mana ahead of the attacker\'s' },
   { text: 'Each dusk your castle gains 1 defence.', note: 'after the day\'s hits, while the wall stands' },
-  { text: 'Creatures do not attack the day they arrive.', note: 'every creature loses its first hit; first strike does nothing here' },
+  { text: 'Creatures do not attack the day they arrive.', note: 'every creature loses its first hit; first strike does nothing here, a double striker only hits from its second day' },
   { text: 'A creature that hits your castle takes 1 damage.', note: 'at dusk, after its hit — it dies at 0 defence; wounds heal overnight' },
   { text: 'Creatures with attack 1 or less deal no damage to your castle.', note: 'reads today\'s attack — a buff gets a small creature through' },
   { text: 'At most 3 creatures hit your castle each day.', note: 'the hardest hitters get through; the rest find no room' },
@@ -281,7 +283,7 @@ export const SIEGE_CITY_TEMPLATES: { text: string; note: string }[] = [
   { text: 'Your spells deal 1 more damage.', note: '"Deal N damage to target creature" only' },
   { text: 'The first creature the attacker casts each day costs 1 more.', note: '' },
   { text: 'Your castle takes no damage on Wednesday.', note: 'from anything' },
-  { text: 'Only creatures at dusk damage your castle.', note: 'no castle strikes, no first strike on arrival, no deadly death blow' },
+  { text: 'Only creatures at dusk damage your castle.', note: 'no castle strikes, no first or double strike on arrival, no deadly death blow' },
 ];
 
 /** One city line (lowercase, no trailing period) → the bonus, or null. */
@@ -649,6 +651,35 @@ export interface SiegeScript {
 
 const cache = new Map<string, SiegeScript>();
 
+/** The sub-type of a LEGENDARY EFFECT — a spell whose effect stays in
+ *  force for its caster. A player has ONE at a time: a new one replaces it. */
+export const SIEGE_LEGENDARY = 'Legendary Effect';
+/** Its reminder, as a card face prints it. */
+export const SIEGE_LEGENDARY_RULE = 'It stays in force for the week. You have one at a time: a new one replaces it.';
+
+/** Is this card a Legendary Effect? */
+export function isSiegeLegendary(card: { types: string[]; subTypes: string[] }): boolean {
+  return card.subTypes.includes(SIEGE_LEGENDARY) && !card.types.includes('Creature') && !card.types.includes('City') && !card.types.includes('Artifact');
+}
+
+/** The lasting effects a Legendary Effect may carry (today: the ramp). */
+export const isSiegeLegendaryEffect = (effect: SiegeEffect): boolean => effect.kind === 'income';
+
+/** What is wrong with a card as a Legendary Effect, or as a spell that is
+ *  none: a lasting ramp on a spell IS a Legendary Effect, and a Legendary
+ *  Effect carries nothing else. Null — fine. */
+export function siegeLegendaryIssue(card: { types: string[]; subTypes: string[]; ruleText: string }): string | null {
+  if (card.types.includes('Creature') || card.types.includes('City') || card.types.includes('Artifact')) {
+    return card.subTypes.includes(SIEGE_LEGENDARY) ? 'only a spell is a Legendary Effect' : null;
+  }
+  const { effects } = siegeScriptOf(card);
+  const lasting = effects.filter(isSiegeLegendaryEffect);
+  if (isSiegeLegendary(card)) {
+    return effects.length > 0 && lasting.length === effects.length ? null : 'a Legendary Effect carries only lasting effects ("Your city gives N more mana each day.")';
+  }
+  return lasting.length > 0 ? 'a spell whose effect lasts is a Legendary Effect' : null;
+}
+
 /** Read a card's rules text. `types` picks the line forms that are legal. */
 export function siegeScriptOf(card: { types: string[]; ruleText: string }): SiegeScript {
   const isCity = card.types.includes('City');
@@ -717,6 +748,9 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
       const words = t.split(/\s*,\s*/);
       if (words.every((w) => (SIEGE_KEYWORDS as string[]).includes(w))) {
         for (const w of words) if (!script.keywords.includes(w as SiegeKeyword)) script.keywords.push(w as SiegeKeyword);
+        if (script.keywords.includes('first strike') && script.keywords.includes('double strike')) {
+          issue('double strike already hits on arrival — first strike adds nothing');
+        }
         continue;
       }
       issue('not a keyword line, an Arrival / Fallen / Breach line or an ability (Once / Use / Sacrifice)');
@@ -810,7 +844,7 @@ export interface SiegeTextLine {
  * rule, then the card's other lines as written. `extraKeywords` adds what
  * a creature holds beyond its print (granted on the board today).
  */
-export function siegeTextLines(card: { types: string[]; ruleText: string }, extraKeywords: string[] = []): SiegeTextLine[] {
+export function siegeTextLines(card: { types: string[]; subTypes?: string[]; ruleText: string }, extraKeywords: string[] = []): SiegeTextLine[] {
   const script = siegeScriptOf(card);
   const keywords = new Set<string>([...script.keywords, ...extraKeywords]);
   const isCreature = card.types.includes('Creature');
@@ -826,6 +860,8 @@ export function siegeTextLines(card: { types: string[]; ruleText: string }, extr
     .map((line) => line.replace(/\s+/g, ' ').trim())
     .filter((line) => line && !(isCreature && isKeywordLine(line)));
   return [
+    // a Legendary Effect says what it is before what it does
+    ...(isSiegeLegendary({ types: card.types, subTypes: card.subTypes ?? [] }) ? [{ head: SIEGE_LEGENDARY, rule: SIEGE_LEGENDARY_RULE }] : []),
     ...[...keywords].map((k) => ({
       head: k.charAt(0).toUpperCase() + k.slice(1),
       rule: SIEGE_KEYWORD_RULES[k as SiegeKeyword] ?? '',
