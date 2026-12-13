@@ -22,6 +22,7 @@ defence (or a city's wall), and the artist and licence credit.
 | `game.ts` | The game definition the pipeline reads: the set, the factions, the face, the designer's brief and the gate |
 | `proposals/` | Where new card designs land for review |
 | `docs/vanilla-table-rules.pdf` | A rule set for playing the cards at a table — a first draft |
+| `docs/vanilla-card-set.pdf` | The set on two pages: what is open, how a card is made, where it comes from |
 
 The whole `print` folder is also attached to each release as one download,
 `print.zip`.
