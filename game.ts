@@ -23,6 +23,7 @@ import {
   SIEGE_KEYWORD_RULES,
   isSiegePlayable,
   siegeScriptOf,
+  siegeLegendaryIssue,
   siegeTextLines,
   type Faction,
   type SiegeCard,
@@ -126,6 +127,8 @@ export function reviewProposal(p: Proposal): Review {
     if (p.cost > RICHEST_DAY) warnings.push(`cost ${p.cost} is past the richest day's mana (${RICHEST_DAY}) — it needs ramp; make it worth it`);
     // an artifact belongs to no faction (any mana pays for it) — and nothing else is Neutral
     if (p.faction === 'none' && p.type !== 'Artifact') errors.push('only an artifact is Neutral — give the card a faction');
+    const legendary = siegeLegendaryIssue(card);
+    if (legendary) errors.push(legendary);
     if (p.faction !== 'none' && p.type === 'Artifact') errors.push('an artifact is Neutral (faction none) — any mana pays for it');
     if (p.type === 'Creature') {
       if (p.attack == null || p.defense == null) errors.push('a creature needs attack and defense');
@@ -188,7 +191,7 @@ THE CARD SCRIPT. A card's rules text is written in a strict vocabulary and is ex
 
 Line forms by card type:
 - Creature: a keyword line ("Flying, First strike."), "Arrival: <effect>." (untargeted effects only, when it is cast). Rarely an ABILITY line, "Once: <ability>." — used from the board, free, one time (the abilities are listed below).
-- Spell, Event: "<effect>." — one line per effect. All targeted effects of one card share a single target, so never mix enemy-target and own-target effects on one card.
+- Spell, Event: "<effect>." — one line per effect. All targeted effects of one card share a single target, so never mix enemy-target and own-target effects on one card. A spell whose effect LASTS ("Your city gives N more mana each day.") is a LEGENDARY EFFECT: type Spell with the sub-type "Legendary Effect", carrying only such lines. It stays in force for the week and a player has ONE at a time — a new one replaces it — so never count on two adding up.
 - Enchantment: a card that STAYS on the creature it is cast at, for as long as that creature stands (it is gone when the creature dies or leaves). Every line is a lasting effect from the list below, written "Enchanted creature <…>." — either boons for one of the attacker's own creatures, or curses the defender puts on an enemy creature; never both on one card. An enchantment has no one-day effects.
 - Artifact: an object that STAYS on its owner's board once cast (casting does nothing else) and is used from there, on the owner's turn, for free. It has exactly ONE ability, untargeted effects only: "Use: <effect>." (usable once a day, every day) or "Sacrifice: <effect>." (usable once — the artifact is gone). Further effects of the same ability follow as plain "<effect>." lines. An artifact is always Neutral (faction none — any mana pays for it), has no attack or defense, cannot be attacked or targeted, and is the only card that may cost 0. An EQUIPMENT is an artifact whose one ability is "Equip: Bearer <…>." with further "Bearer <…>." lines — boons only, from the lasting effects below: it is cast AT one of the attacker's creatures and stays on it; when its bearer dies it stays on the board and its owner moves it onto another creature for free, once a day. It cannot be removed, so it gives a little less than an enchantment of its cost; it costs at least 1.
 - City: a wall (defense 5–15), no cost, and at most ONE line — a city bonus from the list below, in force all week for the player who DEFENDS with it. A city with a high wall (9 or more) has no line: the wall is its strength. The lower the wall, the stronger the bonus.
@@ -250,7 +253,7 @@ export default defineGame({
   out: { prints: resolve(assets, 'print'), proposals: resolve(assets, 'proposals') },
 
   // the face: every keyword with its one-line rule, then the other lines
-  textLines: (card) => siegeTextLines({ types: [card.type], ruleText: card.text }),
+  textLines: (card) => siegeTextLines({ types: [card.type], subTypes: card.subTypes, ruleText: card.text }),
   face(card): FaceParts {
     if (card.type === 'City') return { tag: 'CITY', badges: [{ label: 'WALL', value: String(card.defense ?? '–') }] };
     // a SHIFTING creature arrives as a rolled X/X — its print says X

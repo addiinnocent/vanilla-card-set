@@ -53,7 +53,9 @@
 
 import { type Faction, payCards } from './core.js';
 import {
+  SIEGE_LEGENDARY,
   isSiegeLasting,
+  isSiegeLegendary,
   siegeEffectSummary,
   siegeEffectTarget,
   siegeScriptOf,
@@ -348,6 +350,11 @@ export interface SiegeState {
    *  amount), raised by "Your city gives N more mana each day". It counts
    *  from the dawn after it was cast. */
   income: Record<string, number>;
+  /** IN FORCE — every gain of that ramp with the card it came from, in
+   *  the order it landed: what the board shows for each player. A player
+   *  holds at most ONE Legendary Effect (`via: 'legendary'`): a new one
+   *  replaces it, and its ramp goes with it. */
+  inForce: SiegeInForce[];
   /** The counterspells cast this week — waiting, sprung and lapsed. */
   counterspells: SiegeCounterspell[];
   /** Every hand card that was CAST this week (user id → card ids) — the
@@ -364,6 +371,23 @@ export interface SiegeState {
    *  an attached card. */
   lastSpell: Record<string, SiegeCard>;
   fell: boolean;
+}
+
+/** One lasting gain of a city's ramp and where it came from. */
+export interface SiegeInForce {
+  /** Whose city gives more. */
+  userId: string;
+  /** The card it came from. */
+  cardId: string;
+  name?: string;
+  /** The battle day it was gained — it counts from the next dawn. */
+  day: number;
+  amount: number;
+  /** How: a `legendary` effect (a spell that stays in force — one per
+   *  player), a plain `spell` (none in our set: a spell whose effect
+   *  lasts is a Legendary Effect), a creature's `arrival`, `fallen` or `breach` line, its
+   *  `ability`, or an `artifact`'s use. */
+  via: 'legendary' | 'spell' | 'arrival' | 'fallen' | 'breach' | 'ability' | 'artifact';
 }
 
 export interface SiegeCityInput {
@@ -399,6 +423,7 @@ export function siegeInitialCity(city: SiegeCityInput): SiegeState {
     artifacts: [],
     attachments: [],
     income: {},
+    inForce: [],
     counterspells: [],
     cast: {},
     fetched: {},
@@ -496,11 +521,17 @@ export interface SiegeDayEvent {
   slot: number;
   /** The subject — the target for bolts/buffs, the creature for joins. */
   cardId?: string;
+  /** A DUSK outcome's creature, by name (a play names its card in
+   *  `playedName`). */
+  cardName?: string;
   /** The card the play came FROM — the hand marks it cast. Undefined for
    *  dusk outcomes, which are not plays. */
   playedCardId?: string;
   /** That card's name — WHY a creature was hit: the spell that did it. */
   playedName?: string;
+  /** That card's type ("Creature", "Enchantment", … — "Legendary Effect"
+   *  for a spell that is one). */
+  playedType?: string;
   userId: string;
   kind:
     | 'fizzled'
@@ -546,6 +577,10 @@ export interface SiegeDayResult {
   returned: string[];
   /** FOG — the castle takes no damage for the rest of this day. */
   fog: boolean;
+  /** What stands over the WHOLE HOST today — the effects that point at
+   *  nobody (a sweeper's −1/−0, fog, a host-wide buff or keyword), each
+   *  with the card it came from. The board shows them until the next dawn. */
+  inEffect: SiegeInEffect[];
   /** Every standing creature as the day's plays left it — today's stats
    *  (buffs, wounds, weakenings) and keywords (grants included), before
    *  dusk heals them back to the print. Keyed by board id. */
@@ -562,6 +597,23 @@ export interface SiegeDayResult {
   colours: Record<string, Faction>;
 }
 
+/** An effect over the whole host today, and the card it came from. */
+export interface SiegeInEffect {
+  cardId: string;
+  name?: string;
+  /** Who cast it. */
+  userId: string;
+  /** The effect in script words ("attackers −1/−0"). */
+  text: string;
+}
+
+/** A card that changed a creature today, and what it did to it. */
+export interface SiegeCause {
+  cardId: string;
+  name?: string;
+  did: 'weakened' | 'wounded' | 'strengthened' | 'frozen';
+}
+
 /** A creature's stats and keywords TODAY — day effects included. */
 export interface SiegeLiveStats {
   attack: number;
@@ -572,6 +624,9 @@ export interface SiegeLiveStats {
   shield: boolean;
   /** FRENZY — it dies at this dusk. */
   doomed: boolean;
+  /** The cards that changed it today — WHY its stats are not the print's,
+   *  or why it is held. */
+  by: SiegeCause[];
 }
 
 export interface SiegeWeekResult {
@@ -677,10 +732,6 @@ export function siegeCanPay(card: SiegeCard, pool: SiegePool, extra = 0): boolea
   return siegePay(card, new Map(pool), extra);
 }
 
-/** The colour a pool is committed to: the day's colour once a faction
- *  card was cast, null while the mana is still open. */
-export type SiegeDayColour = Faction | null;
-
 /** Total mana in a pool (the UI's number). */
 export function siegeManaTotal(pool: Map<string, number>): number {
   let total = 0;
@@ -722,6 +773,9 @@ export interface SiegeDuskEntry {
   cardId: string;
   /** Its attack TODAY. */
   attack: number;
+  /** Its attack without the day's effects — a creature with none today
+   *  that has some by its print was WEAKENED to nothing. */
+  printed?: number;
   /** The day it joined the board. */
   day: number;
   /** Its printed keywords. */
@@ -739,7 +793,7 @@ export interface SiegeDuskHit {
   cardId: string;
   attack: number;
   deals: number;
-  why: null | 'frozen' | 'cursed' | 'rested' | 'arrived' | 'fatigued' | 'struck' | 'small' | 'crowded' | 'calm' | 'fog';
+  why: null | 'frozen' | 'cursed' | 'rested' | 'arrived' | 'fatigued' | 'struck' | 'weakened' | 'small' | 'crowded' | 'calm' | 'fog';
 }
 
 /**
@@ -748,6 +802,7 @@ export interface SiegeDuskHit {
  * the client's forecast share:
  *   - a frozen creature does not attack; nor one a curse holds (`bound`);
  *   - a first striker hit already on the day it arrived — unless the city
+ *     (a DOUBLE striker hit on arrival too, and attacks at dusk all the same)
  *     is WARDED (then it attacks at dusk like anyone);
  *   - MOAT: nobody attacks the day they arrive;
  *   - FATIGUE: that creature does not attack the day it arrives;
@@ -755,8 +810,10 @@ export interface SiegeDuskHit {
  *   - PASS: only the N hardest hitters get through;
  *   - CALM: nothing damages the castle on Wednesday;
  *   - FOG (a spell, `opts.fog`): nothing damages the castle today.
+ *   - WEAKENED: a creature the day's effects left with no attack deals
+ *     nothing (it is in the plan when `printed` says it has some otherwise).
  * An INFILTRATOR is not stopped by the moat, the palisade or the pass (it
- * takes no place in it). Creatures with no attack are left out.
+ * takes no place in it). Creatures with no attack by their print are left out.
  */
 export function siegeDuskPlan(
   bonuses: readonly SiegeCityBonus[],
@@ -771,7 +828,7 @@ export function siegeDuskPlan(
   const calm = !!siegeBonus(bonuses, 'calm') && day === 0;
   const infiltrators = new Set(entries.filter((c) => c.keywords.includes('infiltrate')).map((c) => c.cardId));
   const plan: SiegeDuskHit[] = entries
-    .filter((c) => c.attack > 0)
+    .filter((c) => c.attack > 0 || (c.printed ?? 0) > 0)
     .map((c) => {
       const today = c.day === day;
       const sneaks = infiltrators.has(c.cardId);
@@ -787,10 +844,12 @@ export function siegeDuskPlan(
             ? 'fatigued'
             : today && !warded && c.keywords.includes('first strike')
               ? 'struck'
+              : c.attack <= 0
+                ? 'weakened'
               : c.attack <= small && !sneaks
                 ? 'small'
                 : null;
-      return { cardId: c.cardId, attack: c.attack, deals: why ? 0 : c.attack, why };
+      return { cardId: c.cardId, attack: Math.max(0, c.attack), deals: why ? 0 : c.attack, why };
     });
   // the pass: the hardest hitters get through, the rest find no room — an
   // infiltrator slips by and takes no place
@@ -1117,17 +1176,21 @@ export function resolveSiegeDay(
     shield: boolean;
     /** FRENZY — it dies at dusk. */
     doomed: boolean;
+    /** The cards that changed it today. */
+    by: SiegeCause[];
   };
   /** Did `c` use its `Use:` ability today? Then it does not attack. */
   const rested = (c: Live): boolean => c.base.head === 'use' && c.base.usedDay === input.day;
   const board = new Map<string, Live>();
   for (const c of state.creatures) {
-    board.set(c.cardId, { base: c, attack: c.attack, defence: c.defence, dead: c.dead, frozen: false, struck: false, shield: false, doomed: false });
+    board.set(c.cardId, { base: c, attack: c.attack, defence: c.defence, dead: c.dead, frozen: false, struck: false, shield: false, doomed: false, by: [] });
   }
   /** The cards a bounce sent back to hand today. */
   const returned: string[] = [];
   /** FOG — from the cast on, nothing damages the castle today. */
   let fog = false;
+  /** What stands over the whole host today (`SiegeDayResult.inEffect`). */
+  const inEffect: SiegeInEffect[] = [];
   /** SWARM — +1 attack for each OTHER standing creature of the owner's
    *  host; kept current as creatures join (`join`) and die (`kill`). */
   const swarming = (userId: string, except: string): Live[] =>
@@ -1391,6 +1454,18 @@ export function resolveSiegeDay(
     return true;
   };
 
+  /** The card being resolved changed `c` — the board names it as the cause. */
+  const touch = (c: Live, did: SiegeCause['did']): void => {
+    const card = playing?.card;
+    if (!card || c.by.some((b) => b.cardId === card.id && b.did === did)) return;
+    c.by.push({ cardId: card.id, name: card.name, did });
+  };
+  /** The effect being resolved stands over the whole host today. */
+  const overHost = (actor: string, source: string, text: string): void => {
+    const card = playing?.card;
+    inEffect.push({ cardId: card?.id ?? source, name: card?.name ?? board.get(source)?.base.name, userId: actor, text });
+  };
+
   /** A creature shrinks for the day: its attack (unless OVERRUN — my
    *  attack cannot be reduced) and its defence. A blow that would kill a
    *  SHIELDED creature does nothing at all. */
@@ -1400,7 +1475,9 @@ export function resolveSiegeDay(
       const taken = Math.min(Math.max(0, c.attack), attack);
       c.attack = Math.max(0, c.attack - attack);
       if (marches(c)) stopped += taken;
+      if (taken > 0) touch(c, 'weakened');
     }
+    if (defence > 0) touch(c, 'wounded');
     c.defence -= defence;
     if (c.defence <= 0) {
       kill(c, emit, how);
@@ -1417,7 +1494,7 @@ export function resolveSiegeDay(
       creature.defence = x;
     }
     state.creatures.push(creature);
-    const live: Live = { base: creature, attack: creature.attack, defence: creature.defence, dead: false, frozen: false, struck: false, shield: false, doomed: false };
+    const live: Live = { base: creature, attack: creature.attack, defence: creature.defence, dead: false, frozen: false, struck: false, shield: false, doomed: false, by: [] };
     for (const b of buffs.get(creature.userId) ?? []) {
       if (matchesSubTypes(creature, b.subTypes)) {
         live.attack += b.attack;
@@ -1438,6 +1515,35 @@ export function resolveSiegeDay(
    * deterministic — (source id, a number unique within the day). An effect
    * that holds nothing for the actor's role is skipped.
    */
+  /** How a ramp was gained — read from the trigger's key and the play. */
+  const inForceVia = (key: number): SiegeInForce['via'] => {
+    if (key === FALLEN_KEY) return 'fallen';
+    if (key === BREACH_KEY) return 'breach';
+    const card = playing?.card;
+    if (card?.types.includes('Artifact')) return 'artifact';
+    if (!card?.types.includes('Creature')) return 'spell';
+    return playing?.action === 'use' ? 'ability' : 'arrival';
+  };
+  /** The LEGENDARY EFFECT that is resolving — a cast of one, or a repeat
+   *  of one: its lasting effects go into its caster's one slot. */
+  let legendary: SiegeCard | undefined;
+  /** Resolve `card`'s effects as a Legendary Effect: the one its caster
+   *  has in force leaves first, with its ramp (from the next dawn, like
+   *  the new one's). */
+  const asLegendary = (card: SiegeCard, actor: string, emit: Emit, resolve: () => void): void => {
+    const old = state.inForce.filter((f) => f.userId === actor && f.via === 'legendary');
+    if (old.length > 0) {
+      state.inForce = state.inForce.filter((f) => !old.includes(f));
+      state.income[actor] = (state.income[actor] ?? 0) - old.reduce((sum, f) => sum + f.amount, 0);
+      emit('strengthened', `replaces ${old[0]!.name ?? 'the Legendary Effect'} — a player has one Legendary Effect in force`);
+    }
+    legendary = card;
+    try {
+      resolve();
+    } finally {
+      legendary = undefined;
+    }
+  };
   const apply = (
     effect: SiegeEffect,
     actor: string,
@@ -1474,12 +1580,14 @@ export function resolveSiegeDay(
         if (shieldHolds(target, emit)) return;
         if (marches(target)) stopped += Math.max(0, target.attack);
         target.frozen = true;
+        touch(target, 'frozen');
         emit('frozen', `${nameOf(target)} is frozen — it does not attack today`, target.base.cardId);
         return;
       case 'pump':
         if (!target || target.dead) return;
         target.attack += effect.attack;
         target.defence += effect.defence;
+        touch(target, 'strengthened');
         emit('strengthened', `+${effect.attack}/+${effect.defence} — ${nameOf(target)} is ${target.attack}/${target.defence} today`, target.base.cardId);
         return;
       case 'counter':
@@ -1496,6 +1604,7 @@ export function resolveSiegeDay(
         const list = ownGrants.get(target.base.cardId) ?? [];
         list.push(effect.keyword);
         ownGrants.set(target.base.cardId, list);
+        touch(target, 'strengthened');
         emit('strengthened', `${nameOf(target)} gains ${effect.keyword} today`, target.base.cardId);
         return;
       }
@@ -1522,8 +1631,10 @@ export function resolveSiegeDay(
           if (!c.dead && c.base.userId === actor && matchesSubTypes(c.base, effect.subTypes)) {
             c.attack += effect.attack;
             c.defence += effect.defence;
+            touch(c, 'strengthened');
           }
         }
+        overHost(actor, tokenKey[0], siegeEffectSummary(effect));
         emit('strengthened', siegeEffectSummary(effect));
         return;
       }
@@ -1531,6 +1642,7 @@ export function resolveSiegeDay(
         const list = hostGrants.get(actor) ?? [];
         list.push({ keyword: effect.keyword, subTypes: effect.subTypes });
         hostGrants.set(actor, list);
+        overHost(actor, tokenKey[0], siegeEffectSummary(effect));
         emit('strengthened', siegeEffectSummary(effect));
         return;
       }
@@ -1569,11 +1681,17 @@ export function resolveSiegeDay(
       case 'income':
         // RAMP — today's pool is dealt already; it counts from the next dawn
         state.income[actor] = (state.income[actor] ?? 0) + effect.amount;
+        state.inForce.push(
+          legendary
+            ? { userId: actor, cardId: legendary.id, name: legendary.name, day: input.day, amount: effect.amount, via: 'legendary' }
+            : { userId: actor, cardId: tokenKey[0], day: input.day, amount: effect.amount, via: inForceVia(tokenKey[1]) },
+        );
         emit('strengthened', `${siegeEffectSummary(effect)} — from tomorrow`);
         return;
       case 'aura': {
         // the sweeper — every standing attacker shrinks for the day, at once
         emit('wounded', siegeEffectSummary(effect));
+        overHost(actor, tokenKey[0], siegeEffectSummary(effect));
         const how = `−${effect.attack}/−${effect.defence}`;
         for (const c of [...board.values()]) {
           if (c.dead || c.base.userId !== attackerUserId) continue;
@@ -1601,6 +1719,7 @@ export function resolveSiegeDay(
       }
       case 'fog':
         fog = true;
+        overHost(actor, tokenKey[0], 'fog — the castle takes no damage today');
         emit('walled', 'fog hides the castle — it takes no damage today');
         return;
       case 'edict': {
@@ -1780,7 +1899,7 @@ export function resolveSiegeDay(
   const ordered = [...input.plays].sort((a, b) => a.slot - b.slot);
   for (const play of ordered) {
     const push: Emit = (kind, text, cardId) => {
-      events.push({ slot: play.slot, cardId: cardId ?? play.card.id, playedCardId: play.card.id, playedName: play.card.name, userId: play.userId, kind, text });
+      events.push({ slot: play.slot, cardId: cardId ?? play.card.id, playedCardId: play.card.id, playedName: play.card.name, playedType: isSiegeLegendary(play.card) ? SIEGE_LEGENDARY : play.card.types[0], userId: play.userId, kind, text });
     };
     const defending = play.userId === defenderUserId;
     const role = siegeRoleFor(play.card, defending);
@@ -1912,7 +2031,12 @@ export function resolveSiegeDay(
         const spell = siegeRoleFor(last, defending) as Extract<SiegeRole, { effects: SiegeEffect[] }>;
         push('used', `repeats ${last.name ?? 'the last spell'} — for free`);
         const target = spell.kind === 'bolt' || spell.kind === 'buff' ? aim : undefined;
-        for (const again of spell.effects) apply(again, play.userId, target, push, [play.card.id, play.slot]);
+        const again = (): void => {
+          for (const effect of spell.effects) apply(effect, play.userId, target, push, [play.card.id, play.slot]);
+        };
+        // a Legendary Effect repeated replaces itself — nothing is gained
+        if (isSiegeLegendary(last)) asLegendary(last, play.userId, push, again);
+        else again();
       }
       // SACRIFICE — it dies for it, after its ability resolved; its
       // Fallen line follows (it may have left the board: a withdraw)
@@ -1956,23 +2080,26 @@ export function resolveSiegeDay(
       for (const effect of script.arrival) apply(effect, play.userId, undefined, push, [play.card.id, play.slot]);
       // FIRST STRIKE — the day it arrives it hits at once, before the
       // defender's turn; it does not hit again at dusk
+      // DOUBLE STRIKE — the same hit on arrival, and it attacks at dusk
+      // like anyone (it is not marked `struck`)
       // — a MOAT holds everyone the day they arrive; a WARDED city is only
       // hit at dusk, so there the first striker attacks with the rest
       // (an INFILTRATOR is not held by the moat)
       if (
-        script.keywords.includes('first strike') &&
+        (script.keywords.includes('first strike') || script.keywords.includes('double strike')) &&
         !script.keywords.includes('fatigue') &&
         live.attack > 0 &&
         (!moat || script.keywords.includes('infiltrate')) &&
         !warded
       ) {
         const dealt = hitCastle(live.attack, false);
-        live.struck = true;
+        const strike = script.keywords.includes('double strike') ? 'double strike' : 'first strike';
+        live.struck = strike === 'first strike';
         push(
           'breakthrough',
           dealt > 0
-            ? `first strike — ${dealt} hits the castle at once (the wall stands at ${Math.max(0, state.wall)})`
-            : `first strike — but ${cover()}: it deals nothing`,
+            ? `${strike} — ${dealt} hits the castle at once (the wall stands at ${Math.max(0, state.wall)})`
+            : `${strike} — but ${cover()}: it deals nothing`,
         );
       }
       continue;
@@ -2009,7 +2136,12 @@ export function resolveSiegeDay(
       enchant(play.card, play.userId, target, lasting.filter((e) => siegeEffectForRole(e, defending) == null), push);
       continue;
     }
-    for (const effect of role.effects) apply(effect, play.userId, target, push, [play.card.id, play.slot]);
+    const resolve = (): void => {
+      for (const effect of role.effects) apply(effect, play.userId, target, push, [play.card.id, play.slot]);
+    };
+    // a LEGENDARY EFFECT takes its caster's one slot
+    if (isSiegeLegendary(play.card)) asLegendary(play.card, play.userId, push, resolve);
+    else resolve();
   }
 
   // dusk — every standing, unfrozen creature of the attacker's hits the
@@ -2017,12 +2149,13 @@ export function resolveSiegeDay(
   const frozen = [...board.values()].filter((c) => !c.dead && c.frozen).map((c) => c.base.cardId);
   const live: Record<string, SiegeLiveStats> = {};
   for (const c of board.values()) {
-    if (!c.dead) live[c.base.cardId] = { attack: Math.max(0, c.attack), defence: c.defence, keywords: [...keywordsNow(c)], shield: c.shield, doomed: c.doomed };
+    if (!c.dead) live[c.base.cardId] = { attack: Math.max(0, c.attack), defence: c.defence, keywords: [...keywordsNow(c)], shield: c.shield, doomed: c.doomed, by: c.by };
   }
   playing = undefined;
   if (input.fought !== false) {
     const duskEvent = (kind: SiegeDayEvent['kind'], cardId: string | undefined, userId: string, text: string): void => {
-      events.push({ slot: Number.MAX_SAFE_INTEGER, cardId, userId, kind, text });
+      const cardName = cardId ? board.get(cardId)?.base.name : undefined;
+      events.push({ slot: Number.MAX_SAFE_INTEGER, cardId, ...(cardName ? { cardName } : {}), userId, kind, text });
     };
     // both turns are over: yesterday's counterspells of the defender (when
     // the defender cast nothing today), today's of the attacker — and on
@@ -2035,9 +2168,14 @@ export function resolveSiegeDay(
     const plan = siegeDuskPlan(
       bonuses,
       input.day,
-      host.map((c) => ({ cardId: c.base.cardId, attack: c.attack, day: c.base.day, keywords: c.base.keywords, frozen: c.frozen, bound: c.base.bound, rested: rested(c) })),
+      host.map((c) => ({ cardId: c.base.cardId, attack: c.attack, printed: c.base.attack, day: c.base.day, keywords: c.base.keywords, frozen: c.frozen, bound: c.base.bound, rested: rested(c) })),
       { fog },
     );
+    /** The cards that did `did` to `c` today — " by Throwing Mud". */
+    const byWhom = (c: Live, did: SiegeCause['did']): string => {
+      const names = c.by.filter((b) => b.did === did && b.name).map((b) => b.name);
+      return names.length > 0 ? ` by ${names.join(' and ')}` : '';
+    };
     const thorns = siegeBonus(bonuses, 'thorns')?.amount ?? 0;
     /** A dusk outcome of the attacker's own (a Breach, a Fallen line). */
     const atDusk: Emit = (kind, text, cardId) => duskEvent(kind, cardId, attackerUserId, text);
@@ -2055,6 +2193,10 @@ export function resolveSiegeDay(
         duskEvent('repelled', hit.cardId, defenderUserId, 'cursed — it cannot attack');
         continue;
       }
+      // held or left with no attack by a card of today — its credit was
+      // counted when the card resolved; the dusk says who did it
+      if (hit.why === 'frozen') duskEvent('repelled', hit.cardId, defenderUserId, `frozen${byWhom(c, 'frozen')} — it does not attack`);
+      if (hit.why === 'weakened') duskEvent('repelled', hit.cardId, defenderUserId, `weakened to 0${byWhom(c, 'weakened')} — it deals nothing`);
       if (hit.deals <= 0) continue;
       hitCastle(hit.deals, true);
       duskEvent('breakthrough', hit.cardId, attackerUserId, `${hit.deals} hits the castle`);
@@ -2098,6 +2240,7 @@ export function resolveSiegeDay(
     frozen,
     returned,
     fog,
+    inEffect,
     live,
     dayMana,
     pools: Object.fromEntries([...pools].map(([userId, pool]) => [userId, Object.fromEntries(pool)])),

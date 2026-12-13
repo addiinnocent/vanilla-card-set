@@ -6,7 +6,7 @@
  * snapshot (arcmage-cards.ts); the Arcmage rules prose is not used.
  *
  * Hand-maintained (not generated). The vocabulary is small on purpose —
- * thirteen keywords, `Arrival:` / `Fallen:` / `Breach:` lines, spell effects and — on a city — ONE
+ * fourteen keywords, `Arrival:` / `Fallen:` / `Breach:` lines, spell effects and — on a city — ONE
  * bonus for its defender (docs/feat/card-script.md): the 39 cities with a
  * wall of 8 or less carry one, no two of a faction the same; a city with
  * a wall of 9 or more is just its wall.
@@ -48,11 +48,14 @@ export interface CardText {
    *  siege can pay (an X, or more than a day's mana), or whose text is
    *  worth more than its print (a curse that holds for the week). */
   cost?: number;
-  /** A type of our own, for an Arcmage ENCHANTMENT that is not one here
-   *  (docs/feat/card-script.md — an enchantment stays on a creature):
-   *  `Artifact` — an EQUIPMENT, carried over as a Neutral artifact (no
-   *  faction, any mana pays); `Spell` — its text is a one-shot effect. */
-  type?: 'Artifact' | 'Spell';
+  /** A type of our own (docs/feat/card-script.md). For an Arcmage
+   *  ENCHANTMENT that is not one here (an enchantment stays on a
+   *  creature): `Artifact` — an EQUIPMENT, carried over as a Neutral
+   *  artifact (no faction, any mana pays); `Spell` — its text is a
+   *  one-shot effect. For any spell whose effect LASTS (the ramp):
+   *  `Legendary` — a Spell with the sub-type Legendary Effect; a player
+   *  has one in force at a time. */
+  type?: 'Artifact' | 'Spell' | 'Legendary';
 }
 
 /** Factions whose texts were written for the card script (the design
@@ -88,7 +91,7 @@ export const CARD_TEXTS: CardText[] = [
   { guid: '86d0be1d-3c1b-4aca-8e8c-fce2f448843b', name: "Flartar", text: "Overrun, uncounterable." },
   { guid: 'b9951f4e-1c63-4a03-b7b2-787e904effaa', name: "Footsoldier", text: "" },
   { guid: '373f13d5-087c-4cf5-8847-14057d49f5c4', name: "Fortuna", text: "Shifting, ranged." },
-  { guid: '6b9f5ff9-50ad-4c4c-8da6-7a493ae6fef2', name: "Heavy Infantry", text: "" },
+  { guid: '6b9f5ff9-50ad-4c4c-8da6-7a493ae6fef2', name: "Heavy Infantry", text: "Breach: Deal 1 damage to the enemy castle." },
   { guid: '28757c79-36bf-49cc-ae1d-b266c0633a07', name: "Imperial Headhunter", text: "First strike, deadly.\nOnce: Deal 2 damage to the enemy castle." },
   { guid: '95863259-1f84-4d61-acff-86ce858e9e1c', name: "Javelineer", text: "Ranged, first strike." },
   { guid: '1fd68aef-c8b3-4384-8e28-14dcdd6e5110', name: "Jessica", text: "Ranged." },
@@ -97,7 +100,7 @@ export const CARD_TEXTS: CardText[] = [
   { guid: '71ff8ec6-c36f-48b8-9713-5adda1aca5ab', name: "Light Infantry", text: "" },
   { guid: '0a7e8c68-9464-48fe-bfbc-738761e1c003', name: "Living Card", text: "" },
   { guid: '21ca8718-a631-484c-8d0e-cd5db538f988', name: "Master Perrin", text: "Arrival: Your host gets +1/+1 today.\nArrival: Gain 1 Empire mana today." },
-  { guid: 'c4ef9b38-e319-42fd-88e4-4315fb474e3b', name: "Mentor", text: "" },
+  { guid: 'c4ef9b38-e319-42fd-88e4-4315fb474e3b', name: "Mentor", text: "Arrival: Put a 1/1 Soldier token onto your board." },
   { guid: '876ad6e3-d234-40fa-b97d-42476ffdcb26', name: "Mercenary", text: "First strike." },
   { guid: '3c6ee4c3-5605-4c6d-b132-f43e6c0d4ae2', name: "Meridian Knight", text: "First strike, overrun, swarm." },
   { guid: '69782448-a955-4b2d-a5c8-c5aa36ffab49', name: "Mirmu", text: "Bodyguard.\nOnce: Target creature hits the castle now." },
@@ -157,10 +160,10 @@ export const CARD_TEXTS: CardText[] = [
   { guid: '74a3e43c-6248-4127-b51d-753de33aa9e6', name: "Bone Shooter", text: "Use: Deal 1 damage to the enemy castle." },
   { guid: '684e1ca7-0e44-4aad-8256-ed95ef8a402f', name: "Capensis Scorpion", text: "Deadly." },
   { guid: '8563e1aa-62f1-4454-962a-35609a02b804', name: "Darken Voldan", text: "Flying, sanctuary." },
-  { guid: 'ddfb1447-7582-4b6b-a331-57e3f7bfda69', name: "Darken Volk", text: "" },
+  { guid: 'ddfb1447-7582-4b6b-a331-57e3f7bfda69', name: "Darken Volk", text: "Sacrifice: Deal 3 damage to the enemy castle." },
   { guid: 'ec3222c0-4f33-4a6a-a7df-5f9298c5593c', name: "Darker Knight", text: "Deadly." },
   { guid: '2e50f6b2-5186-4fee-abec-b618b5dcd18a', name: "Death Blade", text: "Deadly." },
-  { guid: 'a8273cf7-6141-4035-bddb-4c9f54e744be', name: "Draug", text: "" },
+  { guid: 'a8273cf7-6141-4035-bddb-4c9f54e744be', name: "Draug", text: "Fallen: Put a 2/2 Draug token onto your board." },
   { guid: 'fe68f069-6e7f-4d66-9db9-c76a4338b53d', name: "Forgiving Vampire", text: "Flying." },
   { guid: 'e040f4e6-5826-4ff2-aa37-267d204b254d', name: "Foul Imps", text: "" },
   { guid: '3fbd35fd-836a-4d15-8736-7ae35fed0f1b', name: "Ghoul", text: "Sanctuary." },
@@ -184,7 +187,7 @@ export const CARD_TEXTS: CardText[] = [
   { guid: 'e2b0abdf-81d8-4c8a-aaca-942f6b276a86', name: "Naga Ringcaster", text: "Arrival: Deal 3 damage to the enemy castle.\nUse: Deal 1 damage to the enemy castle." },
   { guid: '47b9ee5f-9a93-4c4c-a4fc-2ad5a306c8c0', name: "Nightgaunt", text: "Flying." },
   { guid: '36e2e020-1c0a-43cb-98c5-8bdd3a3c5e51', name: "Reave", text: "Overrun, uncounterable." },
-  { guid: '68684593-b641-42c6-9ad8-7a69b5652450', name: "Rin'tar", text: "" },
+  { guid: '68684593-b641-42c6-9ad8-7a69b5652450', name: "Rin'tar", text: "First strike.\nArrival: Deal 1 damage to the enemy castle." },
   { guid: '1301cb08-782a-4444-b2c4-2611b08b71bd', name: "Rock Scorpion", text: "Deadly." },
   { guid: 'f65edd30-4bcd-4455-a9b7-48d5cc4bc95a', name: "Rugiceps Scorpion", text: "Deadly." },
   { guid: '88e09f8c-e7a8-49c9-baf2-f8277584823c', name: "Scapegoat", text: "Bodyguard." },
@@ -198,11 +201,11 @@ export const CARD_TEXTS: CardText[] = [
   { guid: '54e04348-0d9e-4bf9-9e40-022b281602aa', name: "Undead Knight", text: "Arrival: Put two 1/1 Skeleton tokens onto your board." },
   { guid: 'c9225319-2c57-406e-b47c-d0e3e7612592', name: "Undead Scorpion", text: "Deadly.\nSacrifice: Deal 4 damage to the enemy castle." },
   { guid: '8801e6a9-7481-46d6-9eed-29c8e2edd2a1', name: "Undead Skeleton", text: "" },
-  { guid: '04680259-9a9e-49bf-a2bb-62f0fa8c6b69', name: "Walking Mummy", text: "" },
+  { guid: '04680259-9a9e-49bf-a2bb-62f0fa8c6b69', name: "Walking Mummy", text: "Once: Put a +1/+1 counter on target creature." },
   { guid: 'b3863d07-9ee0-43e7-b60a-f4d39d0c8fe2', name: "Wight", text: "Flying, deadly." },
   { guid: 'f6343b66-ae5a-4fc9-9ce1-d0dbd21fe2f4', name: "Winged Toad", text: "Flying." },
   { guid: 'ccc274e8-5c75-444e-ab9c-49356c5d906a', name: "Crumbling Defenses", text: "Deal 4 damage to the enemy castle." },
-  { guid: '56eb3155-018f-474e-b764-1319e5ed944d', name: "Dark Mana Breather", text: "Your city gives 1 more mana each day." },
+  { guid: '56eb3155-018f-474e-b764-1319e5ed944d', name: "Dark Mana Breather", text: "Your city gives 1 more mana each day.", type: 'Legendary' },
   { guid: '158bc870-48d5-46a5-a674-5113db6ee3d3', name: "Death Warrant", text: "The attacker's weakest creature dies." },
   { guid: '4edd6fbf-673f-402f-b181-15f30ecce19c', name: "Eloh's Mantra", text: "Gain 4 Dark Legion mana today." },
   { guid: 'cb0de2b5-2b54-4a7c-beff-4dd0c2b12fd7', name: "Ferraris' Maps", text: "Gain 2 mana of any faction today." },
@@ -257,7 +260,7 @@ export const CARD_TEXTS: CardText[] = [
   { guid: '099c8e95-b2f5-4dcd-86cf-a2c5828a4099', name: "Elvish Fighter", text: "First strike, overrun." },
   { guid: 'cf36611e-22b3-4d33-8249-b85ab1c6f1b3', name: "Elvish Hero", text: "Overrun." },
   { guid: '98dd769a-605d-4346-9762-c64efd312f12', name: "Elvish Highlord", text: "Arrival: Gain 1 Gaian mana today." },
-  { guid: 'baf33cd0-246e-458f-8a53-ac1927a57b9e', name: "Elvish Scout", text: "" },
+  { guid: 'baf33cd0-246e-458f-8a53-ac1927a57b9e', name: "Elvish Scout", text: "Infiltrate, sanctuary." },
   { guid: 'c2817f5d-fe1e-452c-9d99-744239d25944', name: "Elvish Shaman", text: "Arrival: Put a 2/1 Spirit token onto your board." },
   { guid: '327c5e57-d19e-4379-a543-4a392ce6d191', name: "Elvish Sorceress", text: "Arrival: Your city gives 1 more mana each day." },
   { guid: 'ac88c304-fa49-4ba8-987d-04dbf15534de', name: "Falconer", text: "Arrival: Put a 2/1 Falcon token onto your board." },
@@ -290,11 +293,11 @@ export const CARD_TEXTS: CardText[] = [
   { guid: '7d031a38-cc52-4396-a457-b73334724b06', name: "Sulk", text: "Infiltrate." },
   { guid: '70e49db2-94a9-4417-9ad9-ae477b58a20d', name: "Vampire Bat", text: "Flying." },
   { guid: 'c74250a7-5f97-4351-a989-6ea2805b8b9f', name: "Velon", text: "Sanctuary." },
-  { guid: '99d26156-07d9-4bc3-a993-40f2c8d47340', name: "White Gorilla", text: "" },
+  { guid: '99d26156-07d9-4bc3-a993-40f2c8d47340', name: "White Gorilla", text: "First strike." },
   { guid: '0bb5bfc7-e764-4b46-a2e9-07ee5fb0f920', name: "Winter Yak", text: "Overrun." },
-  { guid: '91582611-8864-460c-bccf-830d2c305709', name: "Yeti", text: "" },
+  { guid: '91582611-8864-460c-bccf-830d2c305709', name: "Yeti", text: "Double strike." },
   { guid: 'b9516f1a-6efa-4e8d-977e-0c5220d01f93', name: "Nature's Outrage", text: "Your host gets +3/+1 today.\nYour host gains overrun today." },
-  { guid: '80b440a3-c36f-4f0f-82cc-d84b572cbe20', name: "Recycling Resources", text: "Your city gives 1 more mana each day." },
+  { guid: '80b440a3-c36f-4f0f-82cc-d84b572cbe20', name: "Recycling Resources", text: "Your city gives 1 more mana each day.", type: 'Legendary' },
   { guid: '1ec313d3-b8b6-43f4-a06f-77ee59ac30e6', name: "Ring of Aquash", text: "Gain 2 Gaian mana today." },
   { guid: 'db1b7935-0215-492c-9810-f66f7968cdd7', name: "Shapeshift", text: "Target creature gets +3/+1 today.\nTarget creature gains flying today." },
   { guid: '748181b3-64b4-485a-bacf-5bf47ccd89b2', name: "The Council's Verdict", text: "Destroy target creature with attack 2 or less." },
@@ -312,7 +315,7 @@ export const CARD_TEXTS: CardText[] = [
   { guid: '583f065b-fbc2-4646-a70b-71a713f2b755', name: "Lysa's Treasure Box", text: "Gain 3 mana of any faction today.", type: 'Spell' },
   { guid: '1b52cb65-e80a-4acd-afb6-1c4759c82577', name: "Rope Trap", text: "Enchanted creature cannot attack." },
   { guid: '5fc0e42c-f1cf-42ef-829b-8532640be8f8', name: "Satyr's Tune", text: "Enchanted creature gets +1/+2." },
-  { guid: '898db416-6934-4f11-8e08-782d969154cb', name: "Scent of Home", text: "Your city gives 1 more mana each day.", type: 'Spell' },
+  { guid: '898db416-6934-4f11-8e08-782d969154cb', name: "Scent of Home", text: "Your city gives 1 more mana each day.", type: 'Legendary' },
   { guid: 'e6a69119-be22-4ba6-94dc-d56820a12f93', name: "Silver Sparrow Armor", text: "Equip: Bearer gets +0/+1.\nBearer has flying.", type: 'Artifact' },
   { guid: '5b6a8023-001f-4c05-821a-9c4d633c75d3', name: "The Book of Leaves", text: "Your castle gains 5 defence.", type: 'Spell' },
   { guid: 'd5410325-45d7-470f-bea5-847c8cb85dfe', name: "Wild Trample", text: "Enchanted creature gets +1/+0.\nEnchanted creature has overrun." },
@@ -342,7 +345,7 @@ export const CARD_TEXTS: CardText[] = [
   { guid: '8e802eee-1e7a-4c99-98cb-08b4e52e6e67', name: "Balat's Fighter", text: "Flying, first strike." },
   { guid: '11281300-9772-49ec-8f04-d47e6a3c28f3', name: "Balat's Hunter", text: "Arrival: Put a 2/2 Merfolk token onto your board." },
   { guid: 'c979c3ad-ee9f-4edf-a404-83ea994b38f2', name: "Benevolent Baron", text: "Fallen: Your city gives 1 more mana each day." },
-  { guid: '9b9dc3f2-0898-431f-8a33-01ac7f98881d', name: "Captain Athos", text: "" },
+  { guid: '9b9dc3f2-0898-431f-8a33-01ac7f98881d', name: "Captain Athos", text: "Once: Your host gets +1/+1 today." },
   { guid: '003338dc-7bb7-460e-85f9-49480000aed6', name: "Crelanu", text: "Sacrifice: Cast the last spell you cast this week again, for free." },
   { guid: 'c6532a09-3a2e-4b95-b4b6-de8c656734fd', name: "Cylanna", text: "" },
   { guid: 'b536e5fd-8ce9-4189-9cd8-bef4af8e11e6', name: "Devyanna", text: "Flying, first strike.\nArrival: Deal 2 damage to the enemy castle." },
@@ -351,16 +354,16 @@ export const CARD_TEXTS: CardText[] = [
   { guid: 'cc32f6ce-cf79-4884-8493-2b28dfd256ca', name: "Dufus", text: "Shifting." },
   { guid: '8438730d-b5d5-4c22-894e-76981cf3a523', name: "Edmund of Gold", text: "Overrun, ranged.\nArrival: Gain 2 House of Nobles mana today." },
   { guid: '916350c4-7d0a-46c5-86d2-f1e636a2a846', name: "Ellyanna", text: "Ranged.\nArrival: Your host gains ranged today." },
-  { guid: '1cb12833-f079-4f9f-b99e-5e868feb6660', name: "Emma of White", text: "" },
+  { guid: '1cb12833-f079-4f9f-b99e-5e868feb6660', name: "Emma of White", text: "Once: Put one card from your sideboard into your hand." },
   { guid: 'b20145cd-1779-49c8-9f6c-cf96681f5deb', name: "Esteemed Councilor", text: "Arrival: Gain 2 House of Nobles mana today." },
   { guid: '248c52c1-b9e4-4b89-9b86-79c98142fe81', name: "Esteemed Duelist", text: "First strike, deadly." },
-  { guid: 'd8226916-b7aa-4039-8614-9cff654ab51b', name: "Ethan of White", text: "" },
+  { guid: 'd8226916-b7aa-4039-8614-9cff654ab51b', name: "Ethan of White", text: "Ranged, sanctuary." },
   { guid: 'd25b8ad7-5448-40d2-8ce0-c33807c3b51d', name: "First Mate", text: "Arrival: Your host gets +1/+1 today.\nUse: Target creature gets +2/+0 today." },
   { guid: 'acdf725f-fff9-48bb-aba0-031abe9362d7', name: "Gale", text: "Flying, swarm." },
   { guid: 'df2250b5-11c6-45ef-8104-1898a04135f9', name: "Gentil", text: "First strike.\nArrival: Deal 2 damage to the enemy castle." },
   { guid: '7cd0b611-58ff-4414-977d-01da3a7cd149', name: "Giant Cuttlefish", text: "Overrun, uncounterable." },
   { guid: '2458db5c-0fd7-4f4c-98e7-b15b3de092cd', name: "Gwabbo", text: "" },
-  { guid: '7bbe6aaf-ea77-4658-9dad-0499778441a5', name: "Hoplite", text: "" },
+  { guid: '7bbe6aaf-ea77-4658-9dad-0499778441a5', name: "Hoplite", text: "Arrival: Your host gains overrun today." },
   { guid: '0a492b3a-082a-491b-8c9b-f614f4c022e7', name: "Jada of Blue", text: "" },
   { guid: '70ecf3ce-92dd-41ce-b819-b8f99a99612b', name: "Jaden of Blue", text: "Arrival: Neutralise the next spell your opponent casts." },
   { guid: 'd7fe5a63-27f2-4956-b16a-5bdb4c8ef697', name: "Kai Dorellis", text: "Swarm.\nArrival: Your Merfolk get +1/+1 today." },
@@ -392,7 +395,7 @@ export const CARD_TEXTS: CardText[] = [
   { guid: 'a3ebc19a-5de8-4a62-8bb1-bb7110a6cedd', name: "Gentil's Persuasion", text: "Neutralise the next spell your opponent casts." },
   { guid: '4a18c55f-aa04-4457-8431-5376f6353b86', name: "Ink Cloud", text: "Freeze target creature with attack 2 or less." },
   { guid: 'c8268d0c-aeec-4290-be42-6da290430049', name: "Karma", text: "Freeze target creature with attack 2 or less.\nYour castle gains 1 defence." },
-  { guid: '7ade26b9-9b82-4ba8-9040-b702ed8001f4', name: "Scented Scroll", text: "Your city gives 1 more mana each day." },
+  { guid: '7ade26b9-9b82-4ba8-9040-b702ed8001f4', name: "Scented Scroll", text: "Your city gives 1 more mana each day.", type: 'Legendary' },
   { guid: '8b4a91d4-1cd8-4de5-b9fa-81fd0febd87d', name: "Sea Serpent", text: "Neutralise the next creature your opponent casts.\nGain 1 House of Nobles mana today." },
   { guid: '9f99fd52-76f5-4569-8ecc-b694ec5da1b0', name: "Touch of Genius", text: "Gain 4 House of Nobles mana today." },
   { guid: 'fe329092-e35a-4b25-bffc-4cb37beb5045', name: "Vanishing Thoughts", text: "Neutralise the next card your opponent casts.\nYour castle gains 2 defence." },
@@ -438,16 +441,16 @@ export const CARD_TEXTS: CardText[] = [
   { guid: 'b39fa186-14a4-4e09-b49d-a2a8500658e4', name: "Desert Djinn", text: "Flying.\nBreach: Put a 1/1 Djinn token onto your board." },
   { guid: '6cd8c49e-e229-4a12-b15a-49a352415bc9', name: "Dhab", text: "Ranged.\nUse: Target creature gets +3/+0 today." },
   { guid: '936dcdee-f28f-4a7c-84fb-d244ec9a5da8', name: "Django", text: "Sanctuary." },
-  { guid: '2c7eccba-5e9e-4c42-9c15-88cb34880fc7', name: "Drugur", text: "" },
+  { guid: '2c7eccba-5e9e-4c42-9c15-88cb34880fc7', name: "Drugur", text: "Arrival: Gain 1 Red Banner mana today." },
   { guid: 'd8f03310-423c-4a16-a9c0-aef501d1788e', name: "Fire Ant", text: "Sacrifice: Deal 2 damage to the enemy castle." },
   { guid: 'd63bb1c2-4a28-4337-a6d7-effd18c41185', name: "Fire Wraith", text: "Overrun.\nArrival: Deal 2 damage to the enemy castle." },
-  { guid: 'ba7f7f5f-8745-445b-93b5-13f0d184adb9', name: "Frugur", text: "" },
+  { guid: 'ba7f7f5f-8745-445b-93b5-13f0d184adb9', name: "Frugur", text: "Use: Target creature gets +2/+2 today." },
   { guid: 'a121de5a-22ac-4d3c-9d17-ac510cd0cfec', name: "Garak", text: "Arrival: Your city gives 1 more mana each day.\nOnce: Put two cards from your sideboard into your hand." },
   { guid: '6c14fc4b-257f-488d-bab8-57da1d91d33f', name: "Giant Mudcrawler", text: "Fallen: Put two 1/1 Mud tokens onto your board." },
   { guid: 'd75d0ba9-0fd9-4eef-a1b2-288a0942a853', name: "Imp Union Leader", text: "Flying.\nArrival: Put two 1/1 Imp tokens onto your board." },
   { guid: 'f563c442-146e-4c4f-9534-dc8581be0a67', name: "Kaleh, son of Garak", text: "Arrival: Gain 2 Red Banner mana today." },
-  { guid: 'b2e54fb7-b1ed-44a8-893d-8f0ae4c96a2e', name: "Krugur", text: "" },
-  { guid: 'b0d8b4b3-8b73-46b5-b88b-501833675af1', name: "Lhug", text: "" },
+  { guid: 'b2e54fb7-b1ed-44a8-893d-8f0ae4c96a2e', name: "Krugur", text: "First strike.\nOnce: Return your last fallen creature to your hand." },
+  { guid: 'b0d8b4b3-8b73-46b5-b88b-501833675af1', name: "Lhug", text: "Arrival: Put a 1/1 Orc token onto your board." },
   { guid: 'dba608c3-f47d-445b-a81c-325578baec3f', name: "Little Brother", text: "Infiltrate." },
   { guid: 'c76714eb-4caf-41f4-8607-19cfcd8a1a41', name: "Little Orc Token", text: "" },
   { guid: '18e4daf4-64b2-490e-a8ec-9aee38f25e02', name: "Little Ur", text: "Arrival: Gain 1 Red Banner mana today." },
@@ -455,7 +458,7 @@ export const CARD_TEXTS: CardText[] = [
   { guid: '515d494f-07bb-4e54-b3c7-4bea5e4c8111', name: "Lurgur", text: "Swarm, overrun." },
   { guid: '861fe424-64d7-4b3e-a471-17778ba06712', name: "Misled Orc", text: "Fallen: Your host gets +1/+0 today." },
   { guid: '30525fc9-660d-4eef-812b-22b56cf1a92e', name: "Morph", text: "Flying, Shifting.", attack: 1, defense: 1 },
-  { guid: '2f2b8d7b-6293-427e-bffd-504d7646a0a7', name: "Mrugur", text: "" },
+  { guid: '2f2b8d7b-6293-427e-bffd-504d7646a0a7', name: "Mrugur", text: "Arrival: Deal 2 damage to the enemy castle." },
   { guid: '1cb590dc-d387-48ec-8d69-5be84ebc6622', name: "Mud", text: "" },
   { guid: '01a2436d-8874-49a0-9f4d-154c61ae6651', name: "Nhuk", text: "Overrun.\nBreach: Deal 1 damage to the enemy castle." },
   { guid: '43ea643f-54a6-4663-84b4-418fa3785966', name: "Orc Drummer", text: "Swarm.\nArrival: Your host gets +1/+0 today." },
@@ -491,7 +494,7 @@ export const CARD_TEXTS: CardText[] = [
   { guid: '2493d016-fc78-473c-9f4f-e5f9589adf0d', name: "Outmaneuvered", text: "Deal 4 damage to target creature." },
   { guid: 'd6e91536-5cbe-4b7f-b5be-1c95feab71c3', name: "Rise of the Phoenix", text: "Deal 1 damage to target creature." },
   { guid: '7f842fa7-6992-441f-89a4-a33905a20050', name: "Solar Blessing", text: "Target creature gets +2/+1 today." },
-  { guid: '1ae671d7-4b13-4766-918f-f02218ba1539', name: "Sun Singer Sacrifice", text: "Your city gives 1 more mana each day." },
+  { guid: '1ae671d7-4b13-4766-918f-f02218ba1539', name: "Sun Singer Sacrifice", text: "Your city gives 1 more mana each day.", type: 'Legendary' },
   { guid: '4ee82eb2-dba2-469d-96ef-575bde972fc9', name: "Battle Frenzy", text: "Target creature gets +2/+0 today.\nTarget creature gets double attack today. It dies at dusk.", type: 'Spell' },
   { guid: '5e18ba56-5602-4f12-b4d1-d7d4c5bbf8e5', name: "Besieged City", text: "Attackers get -1/-1 today.", type: 'Spell' },
   { guid: '2b625551-0c33-4ba7-9f8c-0f6683f7fd99', name: "Helmet of the Cyclops", text: "Equip: Bearer gets +1/+1.", type: 'Artifact' },
@@ -523,6 +526,7 @@ const byGuid = new Map(CARD_TEXTS.map((entry) => [entry.guid, entry]));
 const RETYPED: Record<NonNullable<CardText['type']>, Partial<ArcmageSnapshotCard>> = {
   Artifact: { type: 'Artifact', typeLine: 'Artifact — Equipment', subType: 'Equipment', subTypes: ['Equipment'], faction: 'none', loyalty: 0 },
   Spell: { type: 'Spell', typeLine: 'Spell', subType: 'Magic', subTypes: [] },
+  Legendary: { type: 'Spell', typeLine: 'Spell — Legendary Effect', subType: 'Legendary Effect', subTypes: ['Legendary Effect'] },
 };
 
 /**
