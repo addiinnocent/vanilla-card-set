@@ -21,9 +21,23 @@ defence (or a city's wall), and the artist and licence credit.
 | `rules/` | The rules reader: the card script and the engine that says whether a card is playable |
 | `game.ts` | The game definition the pipeline reads: the set, the factions, the face, the designer's brief and the gate |
 | `proposals/` | Where new card designs land for review |
+| `docs/vanilla-table-rules.pdf` | A rule set for playing the cards at a table — a first draft |
 
 The whole `print` folder is also attached to each release as one download,
 `print.zip`.
+
+## Play at a table
+
+[`docs/vanilla-table-rules.pdf`](docs/vanilla-table-rules.pdf) is a rule set
+for two players with printed cards: each player has one city, the city is
+their life total and gives their mana — one more every turn — and creatures
+attack the other city while the other side blocks. The PDF also shows what
+changed from the official [Arcmage rules](https://arcmage.org/rules/) and
+how to read the words printed on the faces.
+
+It is **draft 0.1 and has not been playtested**: the deck size, the hand
+size and the mana cap are first guesses. If you play it, open an issue and
+say what broke.
 
 ## Make cards
 
@@ -155,6 +169,8 @@ The card faces are derivative works of Arcmage content and are shared under
 and share what you make under the same licence.
 
 The code in `rules/` and `game.ts` is MIT licensed — see `LICENSE-CODE`.
+
+The table rules in `docs/` are shared under CC BY-SA 4.0 as well.
 
 The artwork inside each face keeps its own licence, recorded per card in
 `cards.json` and credited on the face. See `ATTRIBUTION.md` for the sources.
