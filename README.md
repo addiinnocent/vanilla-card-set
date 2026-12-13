@@ -55,7 +55,7 @@ A model never draws a card and never decides what goes into the set.
 You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
-git clone https://github.com/addiinnocent/vanilla-card-set
+git clone https://github.com/fantasy-fire-siege/vanilla-card-set
 cd vanilla-card-set
 npm install
 ```
