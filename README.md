@@ -7,6 +7,8 @@ Each card is one picture, drawn by code from the card's data and its
 artwork: the name, the cost, the type line, the rules text, attack and
 defence (or a city's wall), and the artist and licence credit.
 
+<a href="docs/vanilla-card-set.pdf"><img src="docs/pages/vanilla-card-set-1.png" alt="The Vanilla card set: 462 cards, every face drawn by code, free to print, fork and extend" width="420"></a>
+
 ## What is here
 
 | Path | What it holds |
@@ -23,6 +25,7 @@ defence (or a city's wall), and the artist and licence credit.
 | `proposals/` | Where new card designs land for review |
 | `docs/vanilla-table-rules.pdf` | A rule set for playing the cards at a table — a first draft |
 | `docs/vanilla-card-set.pdf` | The set on two pages: what is open, how a card is made, where it comes from |
+| `docs/pages/` | Every page of the two PDFs as a picture (PNG, 1588×2246) |
 
 The whole `print` folder is also attached to each release as one download,
 `print.zip`.
