@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineGame, type Card, type FaceParts, type Proposal, type Review } from 'card-pipeline';
-import { DESIGNED_FACTIONS, SIEGE_CARDS, TOKEN_CARD, cardSetOf, isOwnCard, isTokenCard, type ArcmageSnapshotCard } from './data/index.js';
+import { CARD_SETS, DESIGNED_FACTIONS, SIEGE_CARDS, TOKEN_CARD, cardSetOf, isOwnCard, isTokenCard, setOfCard, type ArcmageSnapshotCard } from './data/index.js';
 import {
   SIEGE_CITY_TEMPLATES,
   SIEGE_ABILITY_TEMPLATES,
@@ -75,6 +75,7 @@ export function toPipelineCard(c: ArcmageSnapshotCard): Card {
     defense: numeric(c.defense),
     text: c.ruleText,
     art: resolve(assets, c.imageArt),
+    set: setOfCard(c.guid),
     // the artwork's licence asks for the artist, the source and the licence
     // on every copy; one of our own cards prints only what its record says
     credit: isOwnCard(c.guid)
@@ -259,8 +260,9 @@ export default defineGame({
   textLines: (card) => siegeTextLines({ types: [card.type], subTypes: card.subTypes, ruleText: card.text }),
   face(card): FaceParts {
     // every card wears its set: the symbol on the type bar, the name
-    // beside the faction's (a proposal is not in a set yet — Vanilla's)
-    const { name, icon } = cardSetOf(card.id);
+    // beside the faction's — a proposal the set its file names (`set`),
+    // and Vanilla's when it names none
+    const { name, icon } = CARD_SETS.find((set) => set.code === card.set) ?? cardSetOf(card.id);
     const mark = { name, icon };
     if (card.type === 'City') return { mark, tag: 'CITY', badges: [{ label: 'WALL', value: String(card.defense ?? '–') }] };
     // a SHIFTING creature arrives as a rolled X/X — its print says X

@@ -1,16 +1,16 @@
 # Vanilla card set — printed card faces
 
 The finished card faces of the **Vanilla** set and its first expansion,
-**Legends & Relics**: 468 cards across five factions, built on the libre
+**Power Scale**: 468 cards across five factions, built on the libre
 card game [Arcmage](https://arcmage.org).
 
 | Set | Cards | What it is |
 | --- | --- | --- |
-| Vanilla | 455 | The base set |
-| Legends & Relics | 13 | An expansion played with Vanilla: five Legendary Conquerors — creatures of two colours, whose cost needs one mana of a second faction (a *Pact*) — and the eight artifacts that give mana |
+| Vanilla | 452 | The base set |
+| Power Scale | 16 | An expansion played with Vanilla — the strong cards with a price: five Legendary Conquerors (creatures of two colours, whose cost needs one mana of a second faction — a *Pact*), the eight artifacts that give mana, and the three time spells (Faction Recall, Fast Walk, Time Wheel) |
 
 Every face carries its set: the set's symbol at the end of the type bar
-(a tower for Vanilla, a crown for Legends & Relics) and its name beside
+(a tower for Vanilla, a pair of scales for Power Scale) and its name beside
 the faction's. `cards.json` and `CARDS.md` name each card's set.
 
 Each card is one picture, drawn by code from the card's data and its

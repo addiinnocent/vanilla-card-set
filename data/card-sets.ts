@@ -2,14 +2,15 @@
  * The card sets — what a league's pool is drawn from. Two today:
  *
  *  - VANILLA, the base set: the Arcmage snapshot with our texts plus our
- *    own creature and spells — every card of `SIEGE_CARDS`
+ *    own creature and two spells — every card of `SIEGE_CARDS`
  *    that names no other set, including the cards the siege cannot play
  *    (the tokens). Those stay in the set but out of the pool: the
  *    ingest's curation (`services/card-sets.ts`) keeps them out of the
  *    cards table.
- *  - LEGENDS & RELICS, an EXPANSION (`base`): the second colour and what
+ *  - POWER SCALE, an EXPANSION (`base`): the second colour and what
  *    pays for it — the five Legendary Conquerors and our eight own
- *    artifacts, the gem chests among them (own-cards.ts, `set`). An
+ *    artifacts, the gem chests among them — and the three time spells
+ *    (Faction Recall, Fast Walk, Time Wheel; own-cards.ts, `set`). An
  *    expansion is never played alone: its pool is its own cards WITH its
  *    base set's (`poolSetsOf`).
  *
@@ -40,15 +41,15 @@ export const VANILLA: CardSet = {
   name: 'Vanilla',
   icon: 'M5 22 V10 H3 V3 H7 V6 H10 V3 H14 V6 H17 V3 H21 V10 H19 V22 H14 V16 A2 2 0 0 0 10 16 V22 Z',
 };
-/** Legends & Relics' symbol: a crown. */
-export const LEGENDS: CardSet = {
-  code: 'legends',
-  name: 'Legends & Relics',
-  icon: 'M3 20 H21 V17 H3 Z M3 15 L2 6 L7.5 10.5 L12 3 L16.5 10.5 L22 6 L21 15 Z',
+/** Power Scale's symbol: a pair of scales. */
+export const POWER_SCALE: CardSet = {
+  code: 'power-scale',
+  name: 'Power Scale',
+  icon: 'M11 2 H13 V5 H21 V7 H13 V19 H17 V21 H7 V19 H11 V7 H3 V5 H11 Z M1.5 14 L5 7 L8.5 14 A3.5 2.5 0 0 1 1.5 14 Z M15.5 14 L19 7 L22.5 14 A3.5 2.5 0 0 1 15.5 14 Z',
   base: VANILLA.code,
 };
 
-export const CARD_SETS: CardSet[] = [VANILLA, LEGENDS];
+export const CARD_SETS: CardSet[] = [VANILLA, POWER_SCALE];
 
 /** The set an own card names — every other card is Vanilla's. */
 const SET_OF = new Map(OWN_CARDS.filter((c) => c.set).map((c) => [c.guid, c.set!]));

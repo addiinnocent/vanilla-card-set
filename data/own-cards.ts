@@ -30,11 +30,11 @@ const gemChest = (guid: string, name: string, mana: string, flavorText: string):
   artifact(guid, name, 0, 'rare', `Use: Gain 1 ${mana} mana today.`, flavorText);
 
 /** An artifact of our own — Neutral, no body, its one ability as the text.
- *  The relics of the LEGENDS & RELICS set (card-sets.ts). */
+ *  The relics of the POWER SCALE set (card-sets.ts). */
 const artifact = (guid: string, name: string, cost: number, rarity: Rarity, ruleText: string, flavorText: string): OwnCard => ({
   guid,
   name,
-  set: 'legends',
+  set: 'power-scale',
   faction: 'none',
   type: 'Artifact',
   typeLine: 'Artifact',
@@ -54,10 +54,12 @@ const artifact = (guid: string, name: string, cost: number, rarity: Rarity, rule
   imageArt: `art/${guid}.webp`,
 });
 
-/** A House of Nobles event of our own — rare, its lines as the text. */
+/** A House of Nobles event of our own — rare, its lines as the text.
+ *  The three time spells: the POWER SCALE set (card-sets.ts). */
 const nobleSpell = (guid: string, name: string, cost: number, ruleText: string, flavorText: string): OwnCard => ({
   guid,
   name,
+  set: 'power-scale',
   faction: 'houseOfNobles',
   type: 'Event',
   typeLine: 'Event',
@@ -77,7 +79,7 @@ const nobleSpell = (guid: string, name: string, cost: number, ruleText: string, 
   imageArt: `art/${guid}.webp`,
 });
 
-/** A LEGENDARY CONQUEROR — the LEGENDS set: a rare creature of two colours: its text opens
+/** A LEGENDARY CONQUEROR — the POWER_SCALE set: a rare creature of two colours: its text opens
  *  with a PACT (card-script.md), the faction that must pay one mana of its
  *  cost beside its own. */
 const conqueror = (
@@ -93,7 +95,7 @@ const conqueror = (
   name,
   faction,
   type: 'Creature',
-  set: 'legends',
+  set: 'power-scale',
   typeLine: 'Creature — Conqueror',
   subType: 'Conqueror',
   subTypes: ['Conqueror'],
@@ -115,7 +117,7 @@ export const OWN_CARDS: OwnCard[] = [
   {
     guid: '6eecf39b-86b7-4312-a61b-b84f731cd25a',
     name: 'Black Tulip',
-    set: 'legends',
+    set: 'power-scale',
     faction: 'none',
     type: 'Artifact',
     typeLine: 'Artifact',

@@ -639,7 +639,7 @@
  {
   "id": "6eecf39b-86b7-4312-a61b-b84f731cd25a",
   "name": "Black Tulip",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "none",
   "type": "Artifact",
   "cost": 0,
@@ -1822,7 +1822,7 @@
  {
   "id": "b901ad5e-8e26-430b-b644-d2f95a805ebe",
   "name": "Emerald Chest",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "none",
   "type": "Artifact",
   "cost": 0,
@@ -1939,7 +1939,7 @@
  {
   "id": "568b9b1c-5836-4016-9d1f-dc1002e853b0",
   "name": "Faction Recall",
-  "set": "vanilla",
+  "set": "power-scale",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 1,
@@ -1952,7 +1952,7 @@
  {
   "id": "798c326f-a14d-48ef-acb6-08fd5535e08a",
   "name": "Faction Signet",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "none",
   "type": "Artifact",
   "cost": 2,
@@ -2004,7 +2004,7 @@
  {
   "id": "ae736b3a-1a1f-4c57-b14b-5fa98277df04",
   "name": "Fast Walk",
-  "set": "vanilla",
+  "set": "power-scale",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 2,
@@ -2745,7 +2745,7 @@
  {
   "id": "551af1a7-d89b-491b-8dad-0005ba3d2698",
   "name": "Jet Chest",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "none",
   "type": "Artifact",
   "cost": 0,
@@ -2966,7 +2966,7 @@
  {
   "id": "f78737f4-d7d4-42ef-a79e-f8a042c80cc6",
   "name": "Legendary Conqueror, Beast",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "gaian",
   "type": "Creature — Conqueror",
   "cost": 5,
@@ -2979,7 +2979,7 @@
  {
   "id": "8e912442-d3ab-4bbf-9200-20b4c08dd094",
   "name": "Legendary Conqueror, Blue",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "houseOfNobles",
   "type": "Creature — Conqueror",
   "cost": 5,
@@ -2992,7 +2992,7 @@
  {
   "id": "69b44228-b4ee-4620-a4e5-321d3beb6a9f",
   "name": "Legendary Conqueror, Red",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "redBanner",
   "type": "Creature — Conqueror",
   "cost": 5,
@@ -3005,7 +3005,7 @@
  {
   "id": "6a81eb0b-d93d-4cf5-9993-9560b02073cc",
   "name": "Legendary Conqueror, Shadow",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "darkLegion",
   "type": "Creature — Conqueror",
   "cost": 5,
@@ -3018,7 +3018,7 @@
  {
   "id": "cb1ccb46-b9c7-4719-99c0-62680ad86615",
   "name": "Legendary Conqueror, White",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "empire",
   "type": "Creature — Conqueror",
   "cost": 5,
@@ -3239,7 +3239,7 @@
  {
   "id": "267be050-5034-4240-a257-174fc509f5b1",
   "name": "Luna Ring",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "none",
   "type": "Artifact",
   "cost": 1,
@@ -4162,7 +4162,7 @@
  {
   "id": "bb1d1e9f-0d44-4ef8-8b6c-716a84ea8897",
   "name": "Pearl Chest",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "none",
   "type": "Artifact",
   "cost": 0,
@@ -4513,7 +4513,7 @@
  {
   "id": "a4aed195-d91c-40b9-93c0-6926539f82fd",
   "name": "Ruby Chest",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "none",
   "type": "Artifact",
   "cost": 0,
@@ -4617,7 +4617,7 @@
  {
   "id": "6c15341e-5a2e-4f8c-9ab3-cb465d3d322c",
   "name": "Sapphire Chest",
-  "set": "legends",
+  "set": "power-scale",
   "faction": "none",
   "type": "Artifact",
   "cost": 0,
@@ -5514,7 +5514,7 @@
  {
   "id": "384d8a93-f1f0-4abe-bede-409eaf751cd4",
   "name": "Time Wheel",
-  "set": "vanilla",
+  "set": "power-scale",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 3,
