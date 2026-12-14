@@ -2,6 +2,7 @@
  {
   "id": "6e32f1b9-6721-42c1-b8cb-9d2314e37556",
   "name": "Abduction",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Event",
   "cost": 3,
@@ -14,6 +15,7 @@
  {
   "id": "7bf6fbe5-21ef-4d49-9747-f65352c60940",
   "name": "Addax",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Addax",
   "cost": null,
@@ -26,6 +28,7 @@
  {
   "id": "58b69d19-b5d2-4b48-97a2-31c243e618fb",
   "name": "Addax Archer",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Addax Archer",
   "cost": 4,
@@ -38,6 +41,7 @@
  {
   "id": "b6c34814-f21f-4df3-803d-16e87d56d0df",
   "name": "Addax Herder",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Human Addax",
   "cost": 3,
@@ -50,6 +54,7 @@
  {
   "id": "fce77add-e875-4713-853b-7efe1eaee1b5",
   "name": "Addax Tracker",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Human Addax",
   "cost": 2,
@@ -62,6 +67,7 @@
  {
   "id": "c09387cc-3b67-4be6-b8de-727f4d2951ca",
   "name": "Addison of Red",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Keeper",
   "cost": 2,
@@ -74,6 +80,7 @@
  {
   "id": "08402e50-7267-49cd-b265-4c3e4e85af70",
   "name": "Adoline",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 2,
@@ -86,6 +93,7 @@
  {
   "id": "16d37c47-fdf6-46a1-854f-8af4b23a2342",
   "name": "Advancing the Horde",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Spell",
   "cost": 3,
@@ -98,6 +106,7 @@
  {
   "id": "5ccfbf57-ab4b-46a7-925a-f9c6a303db14",
   "name": "Aethyr",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Thug Soldier",
   "cost": 3,
@@ -110,6 +119,7 @@
  {
   "id": "1df04ab2-347b-4744-8b75-99601c2aa6c9",
   "name": "Ahrog",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 2,
@@ -122,6 +132,7 @@
  {
   "id": "57d18eb9-231c-4a94-940a-e0563bb9bb8c",
   "name": "Aiden of Red",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Keeper",
   "cost": 2,
@@ -134,6 +145,7 @@
  {
   "id": "75456d73-f0cf-4ff1-9694-bb6e1c876960",
   "name": "Aiglon",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Imp Soldier",
   "cost": 2,
@@ -146,6 +158,7 @@
  {
   "id": "7726c820-f396-4a42-936d-dd86d78ef378",
   "name": "Alchemist Apprentice",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human",
   "cost": 2,
@@ -158,6 +171,7 @@
  {
   "id": "bfb9e34b-1ddb-4fb0-bc49-c982f6ba8f6b",
   "name": "Am's Dam",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -170,6 +184,7 @@
  {
   "id": "d8538bc9-7df1-4593-9b1f-c9ac6383032f",
   "name": "Angarth",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Imp Lord",
   "cost": 5,
@@ -182,6 +197,7 @@
  {
   "id": "6e54d8e1-de4d-4af5-a452-964a29e3f38d",
   "name": "Angela, the Seer",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human Wizard",
   "cost": 2,
@@ -194,6 +210,7 @@
  {
   "id": "0fe6c164-b620-42d7-be5d-300e57850f9e",
   "name": "Annabelle of Green",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Keeper",
   "cost": 2,
@@ -206,6 +223,7 @@
  {
   "id": "1a5d6f0a-c9f8-4ef2-bc90-ce0139f10ab8",
   "name": "Anokhi",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk",
   "cost": 2,
@@ -218,6 +236,7 @@
  {
   "id": "2c89ff3e-783b-43fa-a26e-78ab5918ffc6",
   "name": "Ar An Imeall",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -230,6 +249,7 @@
  {
   "id": "2f77e471-9598-4779-b3ba-48de8ca85999",
   "name": "Ara Gossei",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Bird Parrot",
   "cost": 2,
@@ -242,6 +262,7 @@
  {
   "id": "6d4a048c-627d-4b78-b0f5-5ec64e087cb3",
   "name": "Archivist",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human",
   "cost": 3,
@@ -254,6 +275,7 @@
  {
   "id": "9c9c5c4f-3b05-4789-9860-d24daf32fca0",
   "name": "Armory",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City",
   "cost": null,
@@ -266,6 +288,7 @@
  {
   "id": "73f46ac0-6c97-4084-a7cd-96d1fde7bcf0",
   "name": "As You Command",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Spell",
   "cost": 5,
@@ -278,6 +301,7 @@
  {
   "id": "c11080ec-8f68-4cc5-bded-456ac799603d",
   "name": "Assassinate",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Event",
   "cost": null,
@@ -290,6 +314,7 @@
  {
   "id": "236d527c-c22d-460b-9ec8-684e6b8da952",
   "name": "Assemble the Army",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Spell",
   "cost": 4,
@@ -302,6 +327,7 @@
  {
   "id": "e6629f33-5f20-4629-b0c9-e74469d158f8",
   "name": "Augur",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Troll",
   "cost": 6,
@@ -314,6 +340,7 @@
  {
   "id": "90b40ad6-d45a-4375-a0c9-3b9c67f0ffd9",
   "name": "Aurora",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk Wizard",
   "cost": 4,
@@ -326,6 +353,7 @@
  {
   "id": "68b95de8-0f8e-41f0-8f54-0787316b8eb8",
   "name": "Baby Dragon",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Dragon",
   "cost": 3,
@@ -338,6 +366,7 @@
  {
   "id": "27763cb3-3adf-479d-8ec3-5f39ab819486",
   "name": "Baglur",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Imp",
   "cost": 2,
@@ -350,6 +379,7 @@
  {
   "id": "8e802eee-1e7a-4c99-98cb-08b4e52e6e67",
   "name": "Balat's Fighter",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk Soldier",
   "cost": 2,
@@ -362,6 +392,7 @@
  {
   "id": "11281300-9772-49ec-8f04-d47e6a3c28f3",
   "name": "Balat's Hunter",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk Soldier",
   "cost": 3,
@@ -374,6 +405,7 @@
  {
   "id": "c7d5d896-24f7-4f7c-b46b-f02ca5ba127f",
   "name": "Baldras",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human Thug",
   "cost": 2,
@@ -386,6 +418,7 @@
  {
   "id": "c6ab3b04-d7a0-4b0f-b625-6cdafa5c336d",
   "name": "Bane",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Skeleton",
   "cost": 3,
@@ -398,6 +431,7 @@
  {
   "id": "b5cb9237-8084-4d44-b31c-9d001928de51",
   "name": "Barracks",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City",
   "cost": null,
@@ -410,6 +444,7 @@
  {
   "id": "05e24047-1ed1-40d7-9c3b-a5769422cdd8",
   "name": "Battering Ram",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Event",
   "cost": 3,
@@ -422,6 +457,7 @@
  {
   "id": "4ee82eb2-dba2-469d-96ef-575bde972fc9",
   "name": "Battle Frenzy",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Spell",
   "cost": 4,
@@ -434,6 +470,7 @@
  {
   "id": "32367211-59ad-4594-b4a0-4b394e9df1f2",
   "name": "Battle Tortoise",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Reptile",
   "cost": 3,
@@ -446,6 +483,7 @@
  {
   "id": "d7956279-7d26-47bc-afc7-3a87af1af724",
   "name": "Bearer",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier",
   "cost": 1,
@@ -458,6 +496,7 @@
  {
   "id": "e48c62a9-6ab2-4da0-9c02-c6194f43e7d8",
   "name": "Begone",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human",
   "cost": 2,
@@ -470,6 +509,7 @@
  {
   "id": "c979c3ad-ee9f-4edf-a404-83ea994b38f2",
   "name": "Benevolent Baron",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human",
   "cost": 3,
@@ -482,6 +522,7 @@
  {
   "id": "7139d484-e0ca-4429-a69b-6afd4099e141",
   "name": "Bera Fencer",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human",
   "cost": 1,
@@ -494,6 +535,7 @@
  {
   "id": "5e18ba56-5602-4f12-b4d1-d7d4c5bbf8e5",
   "name": "Besieged City",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Spell",
   "cost": 5,
@@ -506,6 +548,7 @@
  {
   "id": "817828e5-034b-4597-afd6-b1271b1c7ba8",
   "name": "Bhak",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 3,
@@ -518,6 +561,7 @@
  {
   "id": "8ee6ddab-e044-435b-ac51-adc6feac955c",
   "name": "Bhun",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 3,
@@ -530,6 +574,7 @@
  {
   "id": "58978102-0042-487f-873f-97fab27eef67",
   "name": "Big Brother",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 2,
@@ -542,6 +587,7 @@
  {
   "id": "b228e22f-69c3-40e8-992b-45a4b08a40f3",
   "name": "Big Orc Token",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": null,
@@ -554,6 +600,7 @@
  {
   "id": "fa2faaec-1f46-4f6f-bf7e-235731202216",
   "name": "Binding Contract",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Enchantment",
   "cost": 2,
@@ -566,6 +613,7 @@
  {
   "id": "7e331b34-7448-42d0-a0c4-f9b282707ca2",
   "name": "Black Cat",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Cat",
   "cost": 2,
@@ -578,6 +626,7 @@
  {
   "id": "5e59b8ef-1997-4fb9-b573-e2cdb40210ab",
   "name": "Black Dragon",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Dragon Legend",
   "cost": 7,
@@ -590,6 +639,7 @@
  {
   "id": "6eecf39b-86b7-4312-a61b-b84f731cd25a",
   "name": "Black Tulip",
+  "set": "legends",
   "faction": "none",
   "type": "Artifact",
   "cost": 0,
@@ -602,6 +652,7 @@
  {
   "id": "ae0e6fad-deab-45f3-8da9-dff1732335bf",
   "name": "Black Water",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -614,6 +665,7 @@
  {
   "id": "0b4587bb-1d6d-45ce-8a72-ed38f7e21b14",
   "name": "Blindfolded",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Spell",
   "cost": 3,
@@ -626,6 +678,7 @@
  {
   "id": "5b79e3ee-e23a-4785-83c6-ea711b692837",
   "name": "Bogeyman",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead",
   "cost": 3,
@@ -638,6 +691,7 @@
  {
   "id": "74a3e43c-6248-4127-b51d-753de33aa9e6",
   "name": "Bone Shooter",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Skeleton",
   "cost": 2,
@@ -650,6 +704,7 @@
  {
   "id": "195de97f-43d6-4b55-961f-b8807a26c670",
   "name": "Borg's Keep",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City",
   "cost": null,
@@ -662,6 +717,7 @@
  {
   "id": "61549aad-24a1-41cf-9465-def3c9c10f4d",
   "name": "Botanic Block",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Event",
   "cost": 1,
@@ -674,6 +730,7 @@
  {
   "id": "5b61defd-a35e-4701-9c2a-ff1d59017f23",
   "name": "Botanist",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 2,
@@ -686,6 +743,7 @@
  {
   "id": "7e48586b-bbb7-43f9-8618-bc1a75df018c",
   "name": "Bottled Potion",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature",
   "cost": null,
@@ -698,6 +756,7 @@
  {
   "id": "626a283c-957b-4ce4-bc2a-1e7c21f0dbd7",
   "name": "Bouncer",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Ogre Thug",
   "cost": 4,
@@ -710,6 +769,7 @@
  {
   "id": "ec0154c1-9b9f-487a-9ed9-4db223a38c11",
   "name": "Bracer of the Octopus",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Enchantment",
   "cost": 2,
@@ -722,6 +782,7 @@
  {
   "id": "ec38ff9c-026f-4d56-b464-199407db7c5b",
   "name": "Brave Approach",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Spell",
   "cost": 4,
@@ -734,6 +795,7 @@
  {
   "id": "57d5c7fb-9f8e-4e38-9db5-27219371b402",
   "name": "Brugur",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Troll",
   "cost": 5,
@@ -746,6 +808,7 @@
  {
   "id": "ea359438-22f9-4175-a238-ada31623843d",
   "name": "Burin",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Imp Soldier",
   "cost": 3,
@@ -758,6 +821,7 @@
  {
   "id": "da068ea6-c8d8-41b6-a0dc-e86350bfa7fe",
   "name": "Burning Arrow",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Event",
   "cost": 1,
@@ -770,6 +834,7 @@
  {
   "id": "22f56df9-24ba-4268-b0f3-542a032e7b0f",
   "name": "Cadhar Pass",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -782,6 +847,7 @@
  {
   "id": "5df799f2-8796-4d0d-abe0-dced3ece38d1",
   "name": "Call to Aid",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Event",
   "cost": 3,
@@ -794,6 +860,7 @@
  {
   "id": "aaef97fd-9bc7-4435-a13e-729e9575717e",
   "name": "Canyon of Stavine",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -806,6 +873,7 @@
  {
   "id": "684e1ca7-0e44-4aad-8256-ed95ef8a402f",
   "name": "Capensis Scorpion",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Shadow",
   "cost": 3,
@@ -818,6 +886,7 @@
  {
   "id": "9b9dc3f2-0898-431f-8a33-01ac7f98881d",
   "name": "Captain Athos",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Sailor",
   "cost": 3,
@@ -830,6 +899,7 @@
  {
   "id": "e19d9e8b-fa7c-4353-8d0e-5b66b49ebfa4",
   "name": "Card Collector",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human",
   "cost": 2,
@@ -842,6 +912,7 @@
  {
   "id": "34cc33ce-106c-4faa-bbbc-8a8b72c59717",
   "name": "Carpe Diem",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 2,
@@ -854,6 +925,7 @@
  {
   "id": "fde7125b-923d-42cf-bccd-87ec176b06ab",
   "name": "Cave of the White Tree",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City — Hidden",
   "cost": null,
@@ -866,6 +938,7 @@
  {
   "id": "853c888c-5dd8-48bc-a059-398deea0099f",
   "name": "Centaur's Bow",
+  "set": "vanilla",
   "faction": "none",
   "type": "Artifact — Equipment",
   "cost": 2,
@@ -878,6 +951,7 @@
  {
   "id": "168ee0ba-d0df-49f2-8829-10c67b9e46f2",
   "name": "Centaur's Staff",
+  "set": "vanilla",
   "faction": "none",
   "type": "Artifact — Equipment",
   "cost": 3,
@@ -890,6 +964,7 @@
  {
   "id": "afeee7b3-3e0c-474d-a265-2bb2eae62a94",
   "name": "Chamber of  the Codex",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -902,6 +977,7 @@
  {
   "id": "3f2fa3df-d997-4cf3-ac0a-b5b389dde17a",
   "name": "Champion of the Sun",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Soldier",
   "cost": 1,
@@ -914,6 +990,7 @@
  {
   "id": "b7249f63-3fd0-4ecd-b01a-15c7d7469dd4",
   "name": "Changing Winds",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Event",
   "cost": 2,
@@ -926,6 +1003,7 @@
  {
   "id": "7551e602-b8f6-43c2-8f52-2c5ea0557286",
   "name": "Charlatan",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human",
   "cost": 3,
@@ -938,6 +1016,7 @@
  {
   "id": "aacf0333-7473-4c6e-95a5-f0fdac93876e",
   "name": "Chimera",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Lion Cat",
   "cost": 2,
@@ -950,6 +1029,7 @@
  {
   "id": "44fa12c7-b20b-4ee9-92b9-0d453447bb83",
   "name": "Citadel of the Red",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -962,6 +1042,7 @@
  {
   "id": "c816fa46-fd19-4351-bcec-f9c536fdb33b",
   "name": "Conscript",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier",
   "cost": 2,
@@ -974,6 +1055,7 @@
  {
   "id": "33b537bd-7d63-49d0-a3ee-7faac37866a9",
   "name": "Coral Labyrinth",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -986,6 +1068,7 @@
  {
   "id": "b790faf7-ecf4-4a70-8968-d73df4485819",
   "name": "Corvoidea",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -998,6 +1081,7 @@
  {
   "id": "003338dc-7bb7-460e-85f9-49480000aed6",
   "name": "Crelanu",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Wizard",
   "cost": 2,
@@ -1010,6 +1094,7 @@
  {
   "id": "13a6535d-7930-4fb0-88cb-3323cdc8f6d4",
   "name": "Crop Token",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Flower",
   "cost": null,
@@ -1022,6 +1107,7 @@
  {
   "id": "c56e33a9-8341-4fba-b1be-8086c9eb2c89",
   "name": "Crown of Ash",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Spell",
   "cost": 4,
@@ -1034,6 +1120,7 @@
  {
   "id": "ccc274e8-5c75-444e-ab9c-49356c5d906a",
   "name": "Crumbling Defenses",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 4,
@@ -1046,6 +1133,7 @@
  {
   "id": "f88d1ca7-e7a8-4925-8dfd-a296bde4b118",
   "name": "Crystal Halls",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City",
   "cost": null,
@@ -1058,6 +1146,7 @@
  {
   "id": "df11b672-2449-4ca1-b4f1-a8e714429ac0",
   "name": "Cutpurse Imp",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Imp",
   "cost": 3,
@@ -1070,6 +1159,7 @@
  {
   "id": "c6532a09-3a2e-4b95-b4b6-de8c656734fd",
   "name": "Cylanna",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk",
   "cost": 1,
@@ -1082,6 +1172,7 @@
  {
   "id": "f152ea45-9b99-4a70-9441-4460f597ab2e",
   "name": "Da'Shore",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City — Ruin",
   "cost": null,
@@ -1094,6 +1185,7 @@
  {
   "id": "d3085220-a581-4f8f-b9bd-bb44900e309d",
   "name": "Dagger of Ish",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Event",
   "cost": 1,
@@ -1106,6 +1198,7 @@
  {
   "id": "ea75845e-5d43-4a91-85bc-fa862376e20d",
   "name": "Damien, the Unbelievable",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Spell",
   "cost": 2,
@@ -1118,8 +1211,9 @@
  {
   "id": "56eb3155-018f-474e-b764-1319e5ed944d",
   "name": "Dark Mana Breather",
+  "set": "vanilla",
   "faction": "darkLegion",
-  "type": "Spell — Event",
+  "type": "Spell — Legendary Effect",
   "cost": 1,
   "artist": "Santiago Iborra",
   "artworkLicensor": "wtactics.org",
@@ -1130,6 +1224,7 @@
  {
   "id": "23d68aac-807f-4e8e-baf8-695ee79fe600",
   "name": "Dark Portal",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 4,
@@ -1142,6 +1237,7 @@
  {
   "id": "8563e1aa-62f1-4454-962a-35609a02b804",
   "name": "Darken Voldan",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Human",
   "cost": 2,
@@ -1154,6 +1250,7 @@
  {
   "id": "ddfb1447-7582-4b6b-a331-57e3f7bfda69",
   "name": "Darken Volk",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Human",
   "cost": 3,
@@ -1166,6 +1263,7 @@
  {
   "id": "ec3222c0-4f33-4a6a-a7df-5f9298c5593c",
   "name": "Darker Knight",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Knight Soldier",
   "cost": 2,
@@ -1178,6 +1276,7 @@
  {
   "id": "dc64cdec-3032-47a3-a263-f93c36368385",
   "name": "Dawn Knight",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Knight Soldier",
   "cost": 3,
@@ -1190,6 +1289,7 @@
  {
   "id": "b324e835-8352-4d0b-8426-366c358d9351",
   "name": "Deadly Shock",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Event",
   "cost": 2,
@@ -1202,6 +1302,7 @@
  {
   "id": "2e50f6b2-5186-4fee-abec-b618b5dcd18a",
   "name": "Death Blade",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Skeleton",
   "cost": 4,
@@ -1214,6 +1315,7 @@
  {
   "id": "158bc870-48d5-46a5-a674-5113db6ee3d3",
   "name": "Death Warrant",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 2,
@@ -1226,6 +1328,7 @@
  {
   "id": "ae536a29-ec36-492a-942e-d1c577109891",
   "name": "Dela",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Imp Thug",
   "cost": 1,
@@ -1238,6 +1341,7 @@
  {
   "id": "17cf419b-8b4b-4553-82d1-57e5ea5759b9",
   "name": "Delfador",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human Wizard",
   "cost": 3,
@@ -1250,6 +1354,7 @@
  {
   "id": "adf93682-d239-4c64-9172-2b7b219c8d3d",
   "name": "Descending Dragon",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Dragon",
   "cost": 6,
@@ -1262,6 +1367,7 @@
  {
   "id": "b39fa186-14a4-4e09-b49d-a2a8500658e4",
   "name": "Desert Djinn",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Elemental",
   "cost": 3,
@@ -1274,6 +1380,7 @@
  {
   "id": "b536e5fd-8ce9-4189-9cd8-bef4af8e11e6",
   "name": "Devyanna",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk",
   "cost": 3,
@@ -1286,6 +1393,7 @@
  {
   "id": "6cd8c49e-e229-4a12-b15a-49a352415bc9",
   "name": "Dhab",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 3,
@@ -1298,6 +1406,7 @@
  {
   "id": "fdc5e072-f3bb-4156-992f-16d322651fd9",
   "name": "Dimensional Pocket",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Spell",
   "cost": 3,
@@ -1310,6 +1419,7 @@
  {
   "id": "936dcdee-f28f-4a7c-84fb-d244ec9a5da8",
   "name": "Django",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 4,
@@ -1322,6 +1432,7 @@
  {
   "id": "04ade3ab-2ebc-449f-902e-af1558b689c7",
   "name": "Dragon Armor",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Enchantment",
   "cost": null,
@@ -1334,6 +1445,7 @@
  {
   "id": "77c05acb-abff-4bc3-9189-3d5b77021d8f",
   "name": "Dragon Bath",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -1346,6 +1458,7 @@
  {
   "id": "1c0af744-2954-419b-bfd3-50da97f44c07",
   "name": "Dragon Cannoneer",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Imp Soldier",
   "cost": 3,
@@ -1358,6 +1471,7 @@
  {
   "id": "48c4f453-21c8-4b43-92eb-fd8c0f59160e",
   "name": "Dragon Cliffs",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -1370,6 +1484,7 @@
  {
   "id": "1d191cdf-08c1-4488-9418-e9f13d4ddede",
   "name": "Drake of Black",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Keeper",
   "cost": 2,
@@ -1382,6 +1497,7 @@
  {
   "id": "a8273cf7-6141-4035-bddb-4c9f54e744be",
   "name": "Draug",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Skeleton",
   "cost": 3,
@@ -1394,6 +1510,7 @@
  {
   "id": "a9b98948-b1f8-4cb9-a8ff-fcdbff88f8ef",
   "name": "Drew of Black",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Keeper",
   "cost": 2,
@@ -1406,6 +1523,7 @@
  {
   "id": "2c7eccba-5e9e-4c42-9c15-88cb34880fc7",
   "name": "Drugur",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Troll",
   "cost": 3,
@@ -1418,6 +1536,7 @@
  {
   "id": "cc32f6ce-cf79-4884-8493-2b28dfd256ca",
   "name": "Dufus",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk",
   "cost": 3,
@@ -1430,6 +1549,7 @@
  {
   "id": "c4605664-ab8f-4008-8377-61970b0509ad",
   "name": "Durstorn",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Imp",
   "cost": 2,
@@ -1442,6 +1562,7 @@
  {
   "id": "56fb76b4-9133-455f-9913-2ab70eea56bd",
   "name": "Dusk Knight",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Knight Soldier",
   "cost": 1,
@@ -1454,6 +1575,7 @@
  {
   "id": "55f49da3-ea6c-45bf-bfe3-3ef2d08808fc",
   "name": "Duskband",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -1466,6 +1588,7 @@
  {
   "id": "d1353b6f-9582-45d6-863f-54f3db62a5e7",
   "name": "Dwight",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Human Wizard",
   "cost": 3,
@@ -1478,6 +1601,7 @@
  {
   "id": "7a3a0a3b-b970-453c-a39c-add2bf2e5afc",
   "name": "Early Spring",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Event",
   "cost": 4,
@@ -1490,6 +1614,7 @@
  {
   "id": "eec8054e-d29c-4b42-94d7-5b00d1c0791a",
   "name": "Eden",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Human",
   "cost": 2,
@@ -1502,6 +1627,7 @@
  {
   "id": "8438730d-b5d5-4c22-894e-76981cf3a523",
   "name": "Edmund of Gold",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Legend Keeper",
   "cost": 3,
@@ -1514,6 +1640,7 @@
  {
   "id": "d8858dc3-4e11-4c7d-ba40-fe0488a14fa7",
   "name": "Eldaric",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human Lord",
   "cost": 3,
@@ -1526,6 +1653,7 @@
  {
   "id": "084cb22a-efa6-432e-bf90-a32786dcb648",
   "name": "Eldred, the Half Elf",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Human Elf",
   "cost": 2,
@@ -1538,6 +1666,7 @@
  {
   "id": "916350c4-7d0a-46c5-86d2-f1e636a2a846",
   "name": "Ellyanna",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk",
   "cost": 2,
@@ -1550,6 +1679,7 @@
  {
   "id": "4edd6fbf-673f-402f-b181-15f30ecce19c",
   "name": "Eloh's Mantra",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 3,
@@ -1562,6 +1692,7 @@
  {
   "id": "c0661241-00cc-4d76-b757-5c1ab0452da1",
   "name": "Elvish Ambush",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 3,
@@ -1574,6 +1705,7 @@
  {
   "id": "15dc642a-bbd5-4ef9-8d0e-2c6e45d20c2f",
   "name": "Elvish Archer",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 3,
@@ -1586,6 +1718,7 @@
  {
   "id": "72739101-456c-4fde-894d-95b40007cdf0",
   "name": "Elvish Cloak",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Spell",
   "cost": 2,
@@ -1598,6 +1731,7 @@
  {
   "id": "daea3438-00ad-4782-8952-30b98fd0f180",
   "name": "Elvish Enchantress",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 2,
@@ -1610,6 +1744,7 @@
  {
   "id": "099c8e95-b2f5-4dcd-86cf-a2c5828a4099",
   "name": "Elvish Fighter",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 2,
@@ -1622,6 +1757,7 @@
  {
   "id": "cf36611e-22b3-4d33-8249-b85ab1c6f1b3",
   "name": "Elvish Hero",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 3,
@@ -1634,6 +1770,7 @@
  {
   "id": "98dd769a-605d-4346-9762-c64efd312f12",
   "name": "Elvish Highlord",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 2,
@@ -1646,6 +1783,7 @@
  {
   "id": "baf33cd0-246e-458f-8a53-ac1927a57b9e",
   "name": "Elvish Scout",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 3,
@@ -1658,6 +1796,7 @@
  {
   "id": "c2817f5d-fe1e-452c-9d99-744239d25944",
   "name": "Elvish Shaman",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 2,
@@ -1670,6 +1809,7 @@
  {
   "id": "327c5e57-d19e-4379-a543-4a392ce6d191",
   "name": "Elvish Sorceress",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 3,
@@ -1682,6 +1822,7 @@
  {
   "id": "b901ad5e-8e26-430b-b644-d2f95a805ebe",
   "name": "Emerald Chest",
+  "set": "legends",
   "faction": "none",
   "type": "Artifact",
   "cost": 0,
@@ -1694,6 +1835,7 @@
  {
   "id": "1cb12833-f079-4f9f-b99e-5e868feb6660",
   "name": "Emma of White",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Keeper",
   "cost": 3,
@@ -1706,6 +1848,7 @@
  {
   "id": "b5b07238-d7d0-47f2-abe0-a1d45b028d94",
   "name": "Enchanted Forest",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -1718,6 +1861,7 @@
  {
   "id": "2d59ecf5-f8fe-48f7-aca8-8d2a692cdf30",
   "name": "Enchanted Pools",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City — Sunken",
   "cost": null,
@@ -1730,6 +1874,7 @@
  {
   "id": "48ad92f2-a02c-4133-a6e2-3f669b1f68e4",
   "name": "Entangled",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Spell",
   "cost": 3,
@@ -1742,6 +1887,7 @@
  {
   "id": "2caf29b1-9d0d-4768-9996-c0d971c57d32",
   "name": "Erode",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 2,
@@ -1754,6 +1900,7 @@
  {
   "id": "b20145cd-1779-49c8-9f6c-cf96681f5deb",
   "name": "Esteemed Councilor",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human",
   "cost": 3,
@@ -1766,6 +1913,7 @@
  {
   "id": "248c52c1-b9e4-4b89-9b86-79c98142fe81",
   "name": "Esteemed Duelist",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human",
   "cost": 2,
@@ -1778,6 +1926,7 @@
  {
   "id": "d8226916-b7aa-4039-8614-9cff654ab51b",
   "name": "Ethan of White",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Keeper",
   "cost": 3,
@@ -1790,6 +1939,7 @@
  {
   "id": "568b9b1c-5836-4016-9d1f-dc1002e853b0",
   "name": "Faction Recall",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 1,
@@ -1802,6 +1952,7 @@
  {
   "id": "798c326f-a14d-48ef-acb6-08fd5535e08a",
   "name": "Faction Signet",
+  "set": "legends",
   "faction": "none",
   "type": "Artifact",
   "cost": 2,
@@ -1814,6 +1965,7 @@
  {
   "id": "5fb6256d-1a8b-4883-ac0e-b903db15d826",
   "name": "Fading Morale",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Enchantment",
   "cost": 2,
@@ -1826,6 +1978,7 @@
  {
   "id": "ac88c304-fa49-4ba8-987d-04dbf15534de",
   "name": "Falconer",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Human",
   "cost": 3,
@@ -1838,6 +1991,7 @@
  {
   "id": "bc91e84b-f231-4997-8e94-7f9fcdddc982",
   "name": "Farmland",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -1850,6 +2004,7 @@
  {
   "id": "ae736b3a-1a1f-4c57-b14b-5fa98277df04",
   "name": "Fast Walk",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 2,
@@ -1862,6 +2017,7 @@
  {
   "id": "4e87f673-2ecf-4aa2-b384-1cfb3fa0f30d",
   "name": "Fear of the Dark",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 2,
@@ -1874,6 +2030,7 @@
  {
   "id": "1c8e33b1-7a8b-43e8-b690-f99970e9f1a0",
   "name": "Fearless Assault",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Event",
   "cost": 3,
@@ -1886,6 +2043,7 @@
  {
   "id": "cb0de2b5-2b54-4a7c-beff-4dd0c2b12fd7",
   "name": "Ferraris' Maps",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 3,
@@ -1898,6 +2056,7 @@
  {
   "id": "d8f03310-423c-4a16-a9c0-aef501d1788e",
   "name": "Fire Ant",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Insect",
   "cost": 1,
@@ -1910,6 +2069,7 @@
  {
   "id": "d63bb1c2-4a28-4337-a6d7-effd18c41185",
   "name": "Fire Wraith",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Elemental",
   "cost": 3,
@@ -1922,6 +2082,7 @@
  {
   "id": "d25b8ad7-5448-40d2-8ce0-c33807c3b51d",
   "name": "First Mate",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Sailor",
   "cost": 3,
@@ -1934,6 +2095,7 @@
  {
   "id": "86d0be1d-3c1b-4aca-8e8c-fce2f448843b",
   "name": "Flartar",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human Thug",
   "cost": 5,
@@ -1946,6 +2108,7 @@
  {
   "id": "248661ac-2eb2-41f2-9a64-8f294aabc88e",
   "name": "Flying Fortress",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -1958,6 +2121,7 @@
  {
   "id": "b9951f4e-1c63-4a03-b7b2-787e904effaa",
   "name": "Footsoldier",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier",
   "cost": 1,
@@ -1970,6 +2134,7 @@
  {
   "id": "fe68f069-6e7f-4d66-9db9-c76a4338b53d",
   "name": "Forgiving Vampire",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Vampire",
   "cost": 5,
@@ -1982,6 +2147,7 @@
  {
   "id": "373f13d5-087c-4cf5-8847-14057d49f5c4",
   "name": "Fortuna",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Legend Human",
   "cost": 3,
@@ -1994,6 +2160,7 @@
  {
   "id": "e040f4e6-5826-4ff2-aa37-267d204b254d",
   "name": "Foul Imps",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Imp",
   "cost": 1,
@@ -2006,6 +2173,7 @@
  {
   "id": "ba7f7f5f-8745-445b-93b5-13f0d184adb9",
   "name": "Frugur",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Troll",
   "cost": 3,
@@ -2018,6 +2186,7 @@
  {
   "id": "acdf725f-fff9-48bb-aba0-031abe9362d7",
   "name": "Gale",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Elemental",
   "cost": 3,
@@ -2030,6 +2199,7 @@
  {
   "id": "a121de5a-22ac-4d3c-9d17-ac510cd0cfec",
   "name": "Garak",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Elf Legend",
   "cost": 3,
@@ -2042,6 +2212,7 @@
  {
   "id": "b74ae856-4f36-4449-b115-65e04864d6a6",
   "name": "Gate to Menin",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City",
   "cost": null,
@@ -2054,6 +2225,7 @@
  {
   "id": "df2250b5-11c6-45ef-8104-1898a04135f9",
   "name": "Gentil",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Sailor",
   "cost": 4,
@@ -2066,6 +2238,7 @@
  {
   "id": "a3ebc19a-5de8-4a62-8bb1-bb7110a6cedd",
   "name": "Gentil's Persuasion",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 2,
@@ -2078,6 +2251,7 @@
  {
   "id": "dd0fa9bf-2786-4308-97bd-a6a5aaf17ab5",
   "name": "Ghazw",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -2090,6 +2264,7 @@
  {
   "id": "3fbd35fd-836a-4d15-8736-7ae35fed0f1b",
   "name": "Ghoul",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead",
   "cost": 4,
@@ -2102,6 +2277,7 @@
  {
   "id": "7cd0b611-58ff-4414-977d-01da3a7cd149",
   "name": "Giant Cuttlefish",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Sepia",
   "cost": 7,
@@ -2114,6 +2290,7 @@
  {
   "id": "6c14fc4b-257f-488d-bab8-57da1d91d33f",
   "name": "Giant Mudcrawler",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Mud",
   "cost": 4,
@@ -2126,6 +2303,7 @@
  {
   "id": "279cf042-0e06-4541-abfb-6112851fd837",
   "name": "Giant Rat",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Rodent",
   "cost": 3,
@@ -2138,6 +2316,7 @@
  {
   "id": "f1d4371e-bd60-4e83-9af7-d6cc8612e6e1",
   "name": "Giant Toad",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Reptile",
   "cost": 3,
@@ -2150,6 +2329,7 @@
  {
   "id": "345c864e-0398-48b7-991f-1bc1e6b9c279",
   "name": "Gigantic Spider",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Shadow",
   "cost": 2,
@@ -2162,6 +2342,7 @@
  {
   "id": "5b1fe76e-93ff-41f4-8374-1e1c41343d82",
   "name": "Golden Palace",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City",
   "cost": null,
@@ -2174,6 +2355,7 @@
  {
   "id": "20b2a730-837d-4a4a-9acb-3e81d6817cd7",
   "name": "Gran",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Human",
   "cost": 3,
@@ -2186,6 +2368,7 @@
  {
   "id": "8ac5e9f1-c25c-450b-8642-8d20747e43ff",
   "name": "Grassroots",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Spell",
   "cost": 2,
@@ -2198,6 +2381,7 @@
  {
   "id": "2185c36c-8472-45e5-8c80-c1aadc0e1dbe",
   "name": "Grieving Widow",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Human",
   "cost": 3,
@@ -2210,6 +2394,7 @@
  {
   "id": "ab38f88f-b6c2-4eaf-b152-cf98c5d5327b",
   "name": "Grunt",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Skeleton",
   "cost": 2,
@@ -2222,6 +2407,7 @@
  {
   "id": "66882acd-df3d-44d9-94a6-a5055027a5ab",
   "name": "Guardians Fall",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City",
   "cost": null,
@@ -2234,6 +2420,7 @@
  {
   "id": "bc00fbc3-1550-414a-8f81-66ecb29c36b5",
   "name": "Guincho",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -2246,6 +2433,7 @@
  {
   "id": "2458db5c-0fd7-4f4c-98e7-b15b3de092cd",
   "name": "Gwabbo",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk",
   "cost": 1,
@@ -2258,6 +2446,7 @@
  {
   "id": "eed4f35c-f588-465a-9c39-0a19cddafe15",
   "name": "Haunted Graveyard",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -2270,6 +2459,7 @@
  {
   "id": "6b9f5ff9-50ad-4c4c-8da6-7a493ae6fef2",
   "name": "Heavy Infantry",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier",
   "cost": 3,
@@ -2282,6 +2472,7 @@
  {
   "id": "2b625551-0c33-4ba7-9f8c-0f6683f7fd99",
   "name": "Helmet of the Cyclops",
+  "set": "vanilla",
   "faction": "none",
   "type": "Artifact — Equipment",
   "cost": 2,
@@ -2294,6 +2485,7 @@
  {
   "id": "5b7ebab9-09ce-4458-9397-4ed1d19d6b51",
   "name": "Herrera Saurus",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Reptile",
   "cost": 3,
@@ -2306,6 +2498,7 @@
  {
   "id": "096a7772-4fd7-4eac-859f-723279b81ac9",
   "name": "Hideout",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City — Ruin",
   "cost": null,
@@ -2318,6 +2511,7 @@
  {
   "id": "7bbe6aaf-ea77-4658-9dad-0499778441a5",
   "name": "Hoplite",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk Soldier",
   "cost": 3,
@@ -2330,6 +2524,7 @@
  {
   "id": "65068baa-8332-4ff9-aecc-29e4bf5fd279",
   "name": "Hydra Hatchling",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Hydra",
   "cost": 1,
@@ -2342,6 +2537,7 @@
  {
   "id": "10e27011-c906-4ce3-b48c-93382cc68606",
   "name": "Hydra Spawn",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Hydra",
   "cost": null,
@@ -2354,6 +2550,7 @@
  {
   "id": "c201b2b5-ed36-4aa2-84d7-c948b2eba30d",
   "name": "Hydra's Awakening",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 3,
@@ -2366,6 +2563,7 @@
  {
   "id": "9babf15e-101a-4d52-9c97-c0fb50a8fb88",
   "name": "Hydra's Lair",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -2378,6 +2576,7 @@
  {
   "id": "ecb9b65b-39aa-4106-973a-2ee3ec649897",
   "name": "Ice Owl",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Owl Bird",
   "cost": 3,
@@ -2390,6 +2589,7 @@
  {
   "id": "685c3639-d2db-4b9a-9311-8d04b7ae097b",
   "name": "Ice Seal",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Seal",
   "cost": 2,
@@ -2402,6 +2602,7 @@
  {
   "id": "954f4d21-6d01-48d6-a5db-c71d99cfacbf",
   "name": "Idol of Copan",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -2414,6 +2615,7 @@
  {
   "id": "d75d0ba9-0fd9-4eef-a1b2-288a0942a853",
   "name": "Imp Union Leader",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Imp Leader",
   "cost": 4,
@@ -2426,6 +2628,7 @@
  {
   "id": "28757c79-36bf-49cc-ae1d-b266c0633a07",
   "name": "Imperial Headhunter",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier Assassin",
   "cost": 3,
@@ -2438,6 +2641,7 @@
  {
   "id": "0fd80af3-b25a-4050-979e-5bc44d7dd938",
   "name": "Inferno",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Event",
   "cost": 5,
@@ -2450,6 +2654,7 @@
  {
   "id": "4a18c55f-aa04-4457-8431-5376f6353b86",
   "name": "Ink Cloud",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 1,
@@ -2462,6 +2667,7 @@
  {
   "id": "4e0feac1-68ed-4114-9a63-139f55c2f130",
   "name": "Iron Knight",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Soldier",
   "cost": 5,
@@ -2474,6 +2680,7 @@
  {
   "id": "f35f3f36-6372-4783-a665-bd3bcd929abf",
   "name": "Iron Plate Armor",
+  "set": "vanilla",
   "faction": "none",
   "type": "Artifact — Equipment",
   "cost": 2,
@@ -2486,6 +2693,7 @@
  {
   "id": "0a492b3a-082a-491b-8c9b-f614f4c022e7",
   "name": "Jada of Blue",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Keeper",
   "cost": 2,
@@ -2498,6 +2706,7 @@
  {
   "id": "70ecf3ce-92dd-41ce-b819-b8f99a99612b",
   "name": "Jaden of Blue",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Keeper",
   "cost": 3,
@@ -2510,6 +2719,7 @@
  {
   "id": "95863259-1f84-4d61-acff-86ce858e9e1c",
   "name": "Javelineer",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier",
   "cost": 3,
@@ -2522,6 +2732,7 @@
  {
   "id": "1fd68aef-c8b3-4384-8e28-14dcdd6e5110",
   "name": "Jessica",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human Thug",
   "cost": 1,
@@ -2534,6 +2745,7 @@
  {
   "id": "551af1a7-d89b-491b-8dad-0005ba3d2698",
   "name": "Jet Chest",
+  "set": "legends",
   "faction": "none",
   "type": "Artifact",
   "cost": 0,
@@ -2546,6 +2758,7 @@
  {
   "id": "0951154f-4317-4eec-ada1-ed6260bc1e58",
   "name": "Jetto",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Thug",
   "cost": 3,
@@ -2558,6 +2771,7 @@
  {
   "id": "d82feac4-f3c7-4c0b-ab97-20d983e275a0",
   "name": "Jevyan's Advice",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 4,
@@ -2570,6 +2784,7 @@
  {
   "id": "d7fe5a63-27f2-4956-b16a-5bdb4c8ef697",
   "name": "Kai Dorellis",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk",
   "cost": 2,
@@ -2582,6 +2797,7 @@
  {
   "id": "9ead45ac-4893-46e7-b048-0851442c9604",
   "name": "Kai Krellis",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk",
   "cost": 2,
@@ -2594,6 +2810,7 @@
  {
   "id": "f563c442-146e-4c4f-9534-dc8581be0a67",
   "name": "Kaleh, son of Garak",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Elf Human",
   "cost": 3,
@@ -2606,6 +2823,7 @@
  {
   "id": "14a7aee3-eb45-4082-aae4-2a9189ea2444",
   "name": "Kalenz",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 2,
@@ -2618,6 +2836,7 @@
  {
   "id": "c8268d0c-aeec-4290-be42-6da290430049",
   "name": "Karma",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 2,
@@ -2630,6 +2849,7 @@
  {
   "id": "6d2aba61-787b-4f9c-8654-d27175a655ee",
   "name": "Kaɾka Sunɔ",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City",
   "cost": null,
@@ -2642,6 +2862,7 @@
  {
   "id": "a6dd17d6-9f29-40ff-bf06-46672b0cfa5a",
   "name": "Kelp Forest",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -2654,6 +2875,7 @@
  {
   "id": "629a5adf-f9d5-44ff-b389-f640f529467a",
   "name": "Kolibri",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Bird",
   "cost": 1,
@@ -2666,6 +2888,7 @@
  {
   "id": "b2e54fb7-b1ed-44a8-893d-8f0ae4c96a2e",
   "name": "Krugur",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Troll",
   "cost": 5,
@@ -2678,6 +2901,7 @@
  {
   "id": "1c880703-c896-4340-a2fb-5becb688039a",
   "name": "Lady of the Lake",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 2,
@@ -2690,6 +2914,7 @@
  {
   "id": "ee24a3de-96e2-45c2-854c-9a27462f84db",
   "name": "Lake Rock",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -2702,6 +2927,7 @@
  {
   "id": "838861ec-84d1-4458-980f-d29966b615bb",
   "name": "Landar",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 1,
@@ -2714,6 +2940,7 @@
  {
   "id": "0be205cd-8996-42cd-969c-58a889cc5955",
   "name": "Last Port",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -2726,6 +2953,7 @@
  {
   "id": "fe36b64b-ac6e-4c88-875b-27bf4d3b01eb",
   "name": "Lava Valley",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -2736,8 +2964,74 @@
   "tile": "print/fe36b64b-ac6e-4c88-875b-27bf4d3b01eb.s.webp"
  },
  {
+  "id": "f78737f4-d7d4-42ef-a79e-f8a042c80cc6",
+  "name": "Legendary Conqueror, Beast",
+  "set": "legends",
+  "faction": "gaian",
+  "type": "Creature — Conqueror",
+  "cost": 5,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/f78737f4-d7d4-42ef-a79e-f8a042c80cc6.webp",
+  "tile": "print/f78737f4-d7d4-42ef-a79e-f8a042c80cc6.s.webp"
+ },
+ {
+  "id": "8e912442-d3ab-4bbf-9200-20b4c08dd094",
+  "name": "Legendary Conqueror, Blue",
+  "set": "legends",
+  "faction": "houseOfNobles",
+  "type": "Creature — Conqueror",
+  "cost": 5,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/8e912442-d3ab-4bbf-9200-20b4c08dd094.webp",
+  "tile": "print/8e912442-d3ab-4bbf-9200-20b4c08dd094.s.webp"
+ },
+ {
+  "id": "69b44228-b4ee-4620-a4e5-321d3beb6a9f",
+  "name": "Legendary Conqueror, Red",
+  "set": "legends",
+  "faction": "redBanner",
+  "type": "Creature — Conqueror",
+  "cost": 5,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/69b44228-b4ee-4620-a4e5-321d3beb6a9f.webp",
+  "tile": "print/69b44228-b4ee-4620-a4e5-321d3beb6a9f.s.webp"
+ },
+ {
+  "id": "6a81eb0b-d93d-4cf5-9993-9560b02073cc",
+  "name": "Legendary Conqueror, Shadow",
+  "set": "legends",
+  "faction": "darkLegion",
+  "type": "Creature — Conqueror",
+  "cost": 5,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/6a81eb0b-d93d-4cf5-9993-9560b02073cc.webp",
+  "tile": "print/6a81eb0b-d93d-4cf5-9993-9560b02073cc.s.webp"
+ },
+ {
+  "id": "cb1ccb46-b9c7-4719-99c0-62680ad86615",
+  "name": "Legendary Conqueror, White",
+  "set": "legends",
+  "faction": "empire",
+  "type": "Creature — Conqueror",
+  "cost": 5,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/cb1ccb46-b9c7-4719-99c0-62680ad86615.webp",
+  "tile": "print/cb1ccb46-b9c7-4719-99c0-62680ad86615.s.webp"
+ },
+ {
   "id": "b6687bcc-dc24-4d1d-9c03-1d51075102cc",
   "name": "Leollyn",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human Wizard",
   "cost": 3,
@@ -2750,6 +3044,7 @@
  {
   "id": "2981d937-e736-4ece-ac4a-ff4f3a946c27",
   "name": "Leonard of Green",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Keeper",
   "cost": 2,
@@ -2762,6 +3057,7 @@
  {
   "id": "b0d8b4b3-8b73-46b5-b88b-501833675af1",
   "name": "Lhug",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 3,
@@ -2774,6 +3070,7 @@
  {
   "id": "057c9a1b-b7ad-4adc-8bfe-9f3e6b62d208",
   "name": "Lich",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Skeleton Wizard",
   "cost": 4,
@@ -2786,6 +3083,7 @@
  {
   "id": "71ff8ec6-c36f-48b8-9713-5adda1aca5ab",
   "name": "Light Infantry",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier",
   "cost": 1,
@@ -2798,6 +3096,7 @@
  {
   "id": "a409174a-3ba8-4f8b-882e-d99564ec10a9",
   "name": "Lighthouse",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -2810,6 +3109,7 @@
  {
   "id": "17ed2e95-bc0c-4644-a646-3b89231541b3",
   "name": "Linaera of Gold",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Legend Keeper",
   "cost": 3,
@@ -2822,6 +3122,7 @@
  {
   "id": "dba608c3-f47d-445b-a81c-325578baec3f",
   "name": "Little Brother",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc Idiot",
   "cost": 1,
@@ -2834,6 +3135,7 @@
  {
   "id": "c76714eb-4caf-41f4-8607-19cfcd8a1a41",
   "name": "Little Orc Token",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": null,
@@ -2846,6 +3148,7 @@
  {
   "id": "18e4daf4-64b2-490e-a8ec-9aee38f25e02",
   "name": "Little Ur",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Troll",
   "cost": 1,
@@ -2858,6 +3161,7 @@
  {
   "id": "d0352c7b-a6c8-4d68-8c6b-39d964b51d93",
   "name": "Little Urgur",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Troll",
   "cost": 3,
@@ -2870,6 +3174,7 @@
  {
   "id": "0a7e8c68-9464-48fe-bfbc-738761e1c003",
   "name": "Living Card",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Card",
   "cost": null,
@@ -2882,6 +3187,7 @@
  {
   "id": "ca459abf-2452-4d92-966c-da73e55b383d",
   "name": "Lobotomized Library",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -2894,6 +3200,7 @@
  {
   "id": "ead41ddb-f874-4f9b-92f9-be914670c5bb",
   "name": "Loch Lost Bheannchair",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -2906,6 +3213,7 @@
  {
   "id": "35c3b5d3-fd01-4f5f-845a-0978d5f51314",
   "name": "Loyal Followers",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Spell",
   "cost": 3,
@@ -2918,6 +3226,7 @@
  {
   "id": "8bbcb4d7-3f52-4151-bf5c-c24df56e22d1",
   "name": "Lucky Balance",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Spell",
   "cost": 2,
@@ -2930,6 +3239,7 @@
  {
   "id": "267be050-5034-4240-a257-174fc509f5b1",
   "name": "Luna Ring",
+  "set": "legends",
   "faction": "none",
   "type": "Artifact",
   "cost": 1,
@@ -2942,6 +3252,7 @@
  {
   "id": "515d494f-07bb-4e54-b3c7-4bea5e4c8111",
   "name": "Lurgur",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Desert Troll",
   "cost": 3,
@@ -2954,6 +3265,7 @@
  {
   "id": "189c5b0b-3674-42b7-8adb-da747bad3376",
   "name": "Lynx",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Cat",
   "cost": 1,
@@ -2966,6 +3278,7 @@
  {
   "id": "c78afed5-6db0-401a-9c4a-49df9548beaa",
   "name": "Lysa",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Human",
   "cost": 1,
@@ -2978,6 +3291,7 @@
  {
   "id": "583f065b-fbc2-4646-a70b-71a713f2b755",
   "name": "Lysa's Treasure Box",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Spell",
   "cost": 4,
@@ -2990,6 +3304,7 @@
  {
   "id": "39f05d57-ef6a-4559-9af4-ec92d60907f9",
   "name": "Maestro of Dark Arts",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Human",
   "cost": 2,
@@ -3002,6 +3317,7 @@
  {
   "id": "cf7eb73d-63ef-4482-be1e-107a668ee6c2",
   "name": "Magic Coin Toss",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Event",
   "cost": 1,
@@ -3014,6 +3330,7 @@
  {
   "id": "ff363cae-02e0-47c0-865a-224991c48e7d",
   "name": "Magma Crater",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -3026,6 +3343,7 @@
  {
   "id": "770cdf48-97df-41d8-9d8f-5b6607e99feb",
   "name": "Majestic Griffin",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Lion Bird",
   "cost": 5,
@@ -3038,6 +3356,7 @@
  {
   "id": "baa81bc4-5bdb-42aa-beb0-a7324e6dedb9",
   "name": "Majestic Seal",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Lion Seal",
   "cost": 4,
@@ -3050,6 +3369,7 @@
  {
   "id": "c72a5845-7b5c-4d06-be4f-67235aa49060",
   "name": "Malin",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Human",
   "cost": 3,
@@ -3062,6 +3382,7 @@
  {
   "id": "b991d798-0a32-46ac-aaa4-bde1299441cd",
   "name": "Marching Orders",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Spell",
   "cost": 4,
@@ -3074,6 +3395,7 @@
  {
   "id": "4286a8e0-f56e-4dee-bca4-cdb23ccc28f5",
   "name": "Marshal's Order",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Event",
   "cost": 2,
@@ -3086,6 +3408,7 @@
  {
   "id": "d704bd64-05aa-42a3-ae0f-0acbe618cdb3",
   "name": "Martslock",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -3098,6 +3421,7 @@
  {
   "id": "692e3df4-ff3a-46e6-af8b-d133393ee1e6",
   "name": "Master Bowshot",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Spell",
   "cost": 3,
@@ -3110,6 +3434,7 @@
  {
   "id": "21ca8718-a631-484c-8d0e-cd5db538f988",
   "name": "Master Perrin",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human Wizard",
   "cost": 3,
@@ -3122,6 +3447,7 @@
  {
   "id": "94674c6f-818f-4f33-a7d5-cfc873889b69",
   "name": "Melusand",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk Legend",
   "cost": 4,
@@ -3134,6 +3460,7 @@
  {
   "id": "c4ef9b38-e319-42fd-88e4-4315fb474e3b",
   "name": "Mentor",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Knight Soldier",
   "cost": 3,
@@ -3146,6 +3473,7 @@
  {
   "id": "876ad6e3-d234-40fa-b97d-42476ffdcb26",
   "name": "Mercenary",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier",
   "cost": 2,
@@ -3158,6 +3486,7 @@
  {
   "id": "14d7a456-b711-4987-9419-e77f7bd0b9ae",
   "name": "Merchant Ship",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Ship",
   "cost": 3,
@@ -3170,6 +3499,7 @@
  {
   "id": "ea51926a-d5f0-46e6-8c1f-41ae111e64e6",
   "name": "Merfolk Brawler",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk",
   "cost": 2,
@@ -3182,6 +3512,7 @@
  {
   "id": "f41e6175-2ffc-4bc5-9966-171f0303979a",
   "name": "Merfolk Joyride",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Spell",
   "cost": 3,
@@ -3194,6 +3525,7 @@
  {
   "id": "13c7f454-3a6e-4f80-8960-d2a6b3bbdcd7",
   "name": "Merfolk's Last Resort",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Spell",
   "cost": 4,
@@ -3206,6 +3538,7 @@
  {
   "id": "3c6ee4c3-5605-4c6d-b132-f43e6c0d4ae2",
   "name": "Meridian Knight",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Knight Soldier",
   "cost": 3,
@@ -3218,6 +3551,7 @@
  {
   "id": "f478d3d9-ae57-44d5-a033-c6058847bacc",
   "name": "Merman Armor",
+  "set": "vanilla",
   "faction": "none",
   "type": "Artifact — Equipment",
   "cost": 3,
@@ -3230,6 +3564,7 @@
  {
   "id": "02db7dfc-f471-4dde-83b6-45b4cc1cf7da",
   "name": "Mire Manticore",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Manticore",
   "cost": 4,
@@ -3242,6 +3577,7 @@
  {
   "id": "69782448-a955-4b2d-a5c8-c5aa36ffab49",
   "name": "Mirmu",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human Priest",
   "cost": 2,
@@ -3254,6 +3590,7 @@
  {
   "id": "db03fcf8-b7f0-449e-a4f7-abb65306e897",
   "name": "Mirror token",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Mirror",
   "cost": null,
@@ -3266,6 +3603,7 @@
  {
   "id": "861fe424-64d7-4b3e-a471-17778ba06712",
   "name": "Misled Orc",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 1,
@@ -3278,6 +3616,7 @@
  {
   "id": "30525fc9-660d-4eef-812b-22b56cf1a92e",
   "name": "Morph",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Dragon",
   "cost": 4,
@@ -3290,6 +3629,7 @@
  {
   "id": "f9faec6a-2946-4841-a706-4466bd1fbdd8",
   "name": "Mountain Pass",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -3302,6 +3642,7 @@
  {
   "id": "bb5ff7d0-0e35-42a0-ac8d-1f6e0b9d7d4b",
   "name": "Mounted Eagle",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier Bird",
   "cost": 4,
@@ -3314,6 +3655,7 @@
  {
   "id": "cf316c02-dc55-4eaa-9cb3-497f4c53c9a6",
   "name": "Mr Hatter",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human Wizard",
   "cost": 2,
@@ -3326,6 +3668,7 @@
  {
   "id": "2f2b8d7b-6293-427e-bffd-504d7646a0a7",
   "name": "Mrugur",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Troll",
   "cost": 4,
@@ -3338,6 +3681,7 @@
  {
   "id": "1cb590dc-d387-48ec-8d69-5be84ebc6622",
   "name": "Mud",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Mud",
   "cost": null,
@@ -3350,6 +3694,7 @@
  {
   "id": "f31597a9-b944-4296-97af-567caaddcea9",
   "name": "Mummify",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Event",
   "cost": 1,
@@ -3362,6 +3707,7 @@
  {
   "id": "45ed5c13-1887-458e-a522-25a5729d7905",
   "name": "Naga Chakram",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 2,
@@ -3374,6 +3720,7 @@
  {
   "id": "ea918352-10da-4ccd-bac8-ffde058732fa",
   "name": "Naga Epic",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Naga",
   "cost": 3,
@@ -3386,6 +3733,7 @@
  {
   "id": "41cb6ab5-b98c-4887-ac87-1d989cd59245",
   "name": "Naga Fighter",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Naga",
   "cost": 3,
@@ -3398,6 +3746,7 @@
  {
   "id": "ed166c89-a4af-4c21-86dd-65155e7a4d87",
   "name": "Naga Guardian",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Naga",
   "cost": 2,
@@ -3410,6 +3759,7 @@
  {
   "id": "4b737e7e-4060-4252-9449-602045fd5ca1",
   "name": "Naga Hunter",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Naga",
   "cost": 2,
@@ -3422,6 +3772,7 @@
  {
   "id": "93f7fb46-5219-45fb-a100-f7e0509b3fec",
   "name": "Naga Novice",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Naga",
   "cost": 1,
@@ -3434,6 +3785,7 @@
  {
   "id": "10acaa00-d6dc-49d6-96ee-9d8e22b8a09f",
   "name": "Naga Ophidian",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Naga",
   "cost": 4,
@@ -3446,6 +3798,7 @@
  {
   "id": "e2b0abdf-81d8-4c8a-aaca-942f6b276a86",
   "name": "Naga Ringcaster",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Naga",
   "cost": 4,
@@ -3458,6 +3811,7 @@
  {
   "id": "07594173-e49a-4e5e-a521-1bc1a094e0f8",
   "name": "Naga's Evolution",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Enchantment",
   "cost": 2,
@@ -3470,6 +3824,7 @@
  {
   "id": "b9516f1a-6efa-4e8d-977e-0c5220d01f93",
   "name": "Nature's Outrage",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Spell",
   "cost": 6,
@@ -3482,6 +3837,7 @@
  {
   "id": "5635a906-16af-459b-9c32-ad13bc579f4b",
   "name": "Nest",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Sailor",
   "cost": 1,
@@ -3494,6 +3850,7 @@
  {
   "id": "01a2436d-8874-49a0-9f4d-154c61ae6651",
   "name": "Nhuk",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 2,
@@ -3506,6 +3863,7 @@
  {
   "id": "47b9ee5f-9a93-4c4c-a4fc-2ad5a306c8c0",
   "name": "Nightgaunt",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Shadow",
   "cost": 2,
@@ -3518,6 +3876,7 @@
  {
   "id": "e2985a28-ee20-4b9e-908c-dddcd2aa1493",
   "name": "Nightingale",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Bird",
   "cost": 3,
@@ -3530,6 +3889,7 @@
  {
   "id": "97f9e03b-9666-48d0-a44e-2ad59ae2e578",
   "name": "Nirvana of the Undead",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -3542,6 +3902,7 @@
  {
   "id": "44836060-f6c4-432e-8122-8442ac9ab21a",
   "name": "Nourished Flower",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Flower",
   "cost": 2,
@@ -3554,6 +3915,7 @@
  {
   "id": "29f387ff-312b-41e6-b5db-5c71262480cd",
   "name": "Nun",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human Assassin",
   "cost": 2,
@@ -3566,6 +3928,7 @@
  {
   "id": "bd213f0e-06d8-494a-af01-eeed2a62c501",
   "name": "Nym's Calling",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Spell",
   "cost": 4,
@@ -3578,6 +3941,7 @@
  {
   "id": "fb95e9a7-d69e-492d-afb7-c9b39a9c600d",
   "name": "Oasis of Reflections",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -3590,6 +3954,7 @@
  {
   "id": "f8f60cc9-a5fb-4367-84fb-59cf3e7ca64f",
   "name": "Opportune Rescue",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Event",
   "cost": 1,
@@ -3602,6 +3967,7 @@
  {
   "id": "43ea643f-54a6-4663-84b4-418fa3785966",
   "name": "Orc Drummer",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 3,
@@ -3614,6 +3980,7 @@
  {
   "id": "c3977903-fba4-44bd-acab-4c454c8dc818",
   "name": "Orc Pit",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -3626,6 +3993,7 @@
  {
   "id": "16092dd0-3ea2-4c91-ab4b-b886dc45be07",
   "name": "Orc Recruiter",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 4,
@@ -3638,6 +4006,7 @@
  {
   "id": "f2da7886-560b-4303-b857-adad1a67e75b",
   "name": "Orc Rouser",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 2,
@@ -3650,6 +4019,7 @@
  {
   "id": "d57012b2-2c8f-40df-b6ec-32cb9975752d",
   "name": "Orc Scout",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 2,
@@ -3662,6 +4032,7 @@
  {
   "id": "00274726-32a6-4167-8d37-139b5e3dd2ea",
   "name": "Orc Shield",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Event",
   "cost": 2,
@@ -3674,6 +4045,7 @@
  {
   "id": "835ed76b-f3b1-4818-8032-7fe79c349e0a",
   "name": "Orc Thug",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 1,
@@ -3686,6 +4058,7 @@
  {
   "id": "2f5d807f-ceab-4941-aae6-5c46bc9e3a06",
   "name": "Orc Tracker",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 2,
@@ -3698,6 +4071,7 @@
  {
   "id": "c08e4663-0a52-4a54-b702-4ecc19001980",
   "name": "Orc Warleader",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc Legend",
   "cost": 5,
@@ -3710,6 +4084,7 @@
  {
   "id": "186f5b30-584a-4d7e-86a1-022d153857d4",
   "name": "Ost'Gilliam",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City",
   "cost": null,
@@ -3722,6 +4097,7 @@
  {
   "id": "f0b2ad78-ea1e-4de9-b8d6-1594925bec5d",
   "name": "Out of Nowhere",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 2,
@@ -3734,6 +4110,7 @@
  {
   "id": "921b6408-3b6c-43d6-92ab-84711035d10e",
   "name": "Outburst",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 4,
@@ -3746,6 +4123,7 @@
  {
   "id": "2493d016-fc78-473c-9f4f-e5f9589adf0d",
   "name": "Outmaneuvered",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Event",
   "cost": 4,
@@ -3758,6 +4136,7 @@
  {
   "id": "57f54c2f-445a-4f46-93b5-197ff6f7543d",
   "name": "Owen",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Human",
   "cost": 2,
@@ -3770,6 +4149,7 @@
  {
   "id": "0bd497c4-93d2-413d-983f-3016d4adf677",
   "name": "Pauldron",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Spell",
   "cost": 3,
@@ -3782,6 +4162,7 @@
  {
   "id": "bb1d1e9f-0d44-4ef8-8b6c-716a84ea8897",
   "name": "Pearl Chest",
+  "set": "legends",
   "faction": "none",
   "type": "Artifact",
   "cost": 0,
@@ -3794,6 +4175,7 @@
  {
   "id": "176ca467-e64f-4cd7-ab13-070ec64e8de2",
   "name": "Penrith",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City — Port",
   "cost": null,
@@ -3806,6 +4188,7 @@
  {
   "id": "c5902c0a-56ea-4795-a5de-499b3b9fc808",
   "name": "Plated Lizard",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 3,
@@ -3818,6 +4201,7 @@
  {
   "id": "265c1f00-d267-4d0a-a041-eb96921967ba",
   "name": "Poison Ivy",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Flower",
   "cost": 2,
@@ -3830,6 +4214,7 @@
  {
   "id": "41a93a33-6b0a-4831-b611-86b22cbbfbe7",
   "name": "Prince of Thieves",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human",
   "cost": 3,
@@ -3842,6 +4227,7 @@
  {
   "id": "3f7256d6-3530-4a2a-a518-7708f4640a31",
   "name": "Pumpkin Token",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Pumpkin",
   "cost": null,
@@ -3854,6 +4240,7 @@
  {
   "id": "b98b7d62-733e-480a-9da3-93fadb43ccfb",
   "name": "Qualaris",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -3866,6 +4253,7 @@
  {
   "id": "693c8199-5eb9-405a-a99d-686618cbc140",
   "name": "Raging Fire Token",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Enchantment",
   "cost": null,
@@ -3878,6 +4266,7 @@
  {
   "id": "a1d79579-97b6-4a02-acb3-dd244cb7ea60",
   "name": "Ragnar",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -3890,6 +4279,7 @@
  {
   "id": "bcef3fd3-8f71-4327-bc5a-1c790c57859a",
   "name": "Raise the Undead",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 2,
@@ -3902,6 +4292,7 @@
  {
   "id": "faf892e4-0d26-486a-889e-8e4329459dc3",
   "name": "Ram",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Goat",
   "cost": 1,
@@ -3914,6 +4305,7 @@
  {
   "id": "ea5a1d3c-65e2-41a0-9124-bbbf3936ad78",
   "name": "Raskal",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Human",
   "cost": 1,
@@ -3926,6 +4318,7 @@
  {
   "id": "36e2e020-1c0a-43cb-98c5-8bdd3a3c5e51",
   "name": "Reave",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Skeleton",
   "cost": 5,
@@ -3938,8 +4331,9 @@
  {
   "id": "80b440a3-c36f-4f0f-82cc-d84b572cbe20",
   "name": "Recycling Resources",
+  "set": "vanilla",
   "faction": "gaian",
-  "type": "Spell",
+  "type": "Spell — Legendary Effect",
   "cost": 2,
   "artist": "Santiago Iborra",
   "artworkLicensor": "wtactics.org",
@@ -3950,6 +4344,7 @@
  {
   "id": "143a0e89-58db-4945-8302-cbe155fe4dc1",
   "name": "Reinforcements",
+  "set": "vanilla",
   "faction": "none",
   "type": "Creature",
   "cost": null,
@@ -3960,8 +4355,22 @@
   "tile": "print/143a0e89-58db-4945-8302-cbe155fe4dc1.s.webp"
  },
  {
+  "id": "e1b16d4e-b6b7-466e-a4af-9a62eb42909f",
+  "name": "Resurrection",
+  "set": "vanilla",
+  "faction": "darkLegion",
+  "type": "Spell",
+  "cost": 1,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/e1b16d4e-b6b7-466e-a4af-9a62eb42909f.webp",
+  "tile": "print/e1b16d4e-b6b7-466e-a4af-9a62eb42909f.s.webp"
+ },
+ {
   "id": "81377606-52d0-44d5-99f7-2a8e578589ba",
   "name": "Return to Nowhere",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Event",
   "cost": 2,
@@ -3974,6 +4383,7 @@
  {
   "id": "95ffdd8b-4eb4-4e58-b92a-65c1b979cab9",
   "name": "Revenge",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Spell",
   "cost": 2,
@@ -3986,6 +4396,7 @@
  {
   "id": "68684593-b641-42c6-9ad8-7a69b5652450",
   "name": "Rin'tar",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Soldier",
   "cost": 4,
@@ -3998,6 +4409,7 @@
  {
   "id": "1ec313d3-b8b6-43f4-a06f-77ee59ac30e6",
   "name": "Ring of Aquash",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Spell",
   "cost": 1,
@@ -4010,6 +4422,7 @@
  {
   "id": "d6e91536-5cbe-4b7f-b5be-1c95feab71c3",
   "name": "Rise of the Phoenix",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Event",
   "cost": 2,
@@ -4022,6 +4435,7 @@
  {
   "id": "78f9feb6-6f9d-409d-a844-4af86882e8f5",
   "name": "River Temple",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -4034,6 +4448,7 @@
  {
   "id": "1301cb08-782a-4444-b2c4-2611b08b71bd",
   "name": "Rock Scorpion",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Shadow",
   "cost": 3,
@@ -4046,6 +4461,7 @@
  {
   "id": "234d8bca-f428-4277-8e28-63e88fad7306",
   "name": "Roll of the Dice",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Spell",
   "cost": 3,
@@ -4058,6 +4474,7 @@
  {
   "id": "1b52cb65-e80a-4acd-afb6-1c4759c82577",
   "name": "Rope Trap",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Enchantment",
   "cost": 2,
@@ -4070,6 +4487,7 @@
  {
   "id": "16831947-80ee-4cb4-9953-99749dbd14d1",
   "name": "Rotten Deal",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 3,
@@ -4082,6 +4500,7 @@
  {
   "id": "4d03c39b-ed26-4750-b476-ebaa613a65d6",
   "name": "Royal Guard",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human",
   "cost": 4,
@@ -4094,6 +4513,7 @@
  {
   "id": "a4aed195-d91c-40b9-93c0-6926539f82fd",
   "name": "Ruby Chest",
+  "set": "legends",
   "faction": "none",
   "type": "Artifact",
   "cost": 0,
@@ -4106,6 +4526,7 @@
  {
   "id": "f65edd30-4bcd-4455-a9b7-48d5cc4bc95a",
   "name": "Rugiceps Scorpion",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Shadow",
   "cost": 1,
@@ -4118,6 +4539,7 @@
  {
   "id": "23e16aa8-8dbe-48e6-8e76-0dbb22d9c857",
   "name": "Rugnur",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Imp Thug",
   "cost": 2,
@@ -4130,6 +4552,7 @@
  {
   "id": "3621d69d-991a-4cd2-be3c-88e7e209c0d0",
   "name": "Sabrecat",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Cat",
   "cost": 2,
@@ -4142,6 +4565,7 @@
  {
   "id": "caae2a09-78f3-4651-ae59-bef26b9b233f",
   "name": "Sailor",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Sailor",
   "cost": 2,
@@ -4154,6 +4578,7 @@
  {
   "id": "a7229396-f9ec-4516-b83d-73e3291b5527",
   "name": "Sanctuary",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -4166,6 +4591,7 @@
  {
   "id": "93f27f7c-6bc2-4632-ba69-1898e13ab087",
   "name": "Sand Sculpture",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Spell",
   "cost": 3,
@@ -4178,6 +4604,7 @@
  {
   "id": "7a0cd6db-e585-4ebf-b23e-a43c3992427d",
   "name": "Santiago, The Painter",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human",
   "cost": 4,
@@ -4190,6 +4617,7 @@
  {
   "id": "6c15341e-5a2e-4f8c-9ab3-cb465d3d322c",
   "name": "Sapphire Chest",
+  "set": "legends",
   "faction": "none",
   "type": "Artifact",
   "cost": 0,
@@ -4202,6 +4630,7 @@
  {
   "id": "70a81b52-64ba-4b65-a10a-c5c835b5658e",
   "name": "Sapphire Halls",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -4214,6 +4643,7 @@
  {
   "id": "5fc0e42c-f1cf-42ef-829b-8532640be8f8",
   "name": "Satyr's Tune",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Enchantment",
   "cost": 2,
@@ -4226,6 +4656,7 @@
  {
   "id": "88e09f8c-e7a8-49c9-baf2-f8277584823c",
   "name": "Scapegoat",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Goat",
   "cost": 1,
@@ -4238,8 +4669,9 @@
  {
   "id": "898db416-6934-4f11-8e08-782d969154cb",
   "name": "Scent of Home",
+  "set": "vanilla",
   "faction": "gaian",
-  "type": "Spell",
+  "type": "Spell — Legendary Effect",
   "cost": 1,
   "artist": "Santiago Iborra",
   "artworkLicensor": "wtactics.org",
@@ -4250,8 +4682,9 @@
  {
   "id": "7ade26b9-9b82-4ba8-9040-b702ed8001f4",
   "name": "Scented Scroll",
+  "set": "vanilla",
   "faction": "houseOfNobles",
-  "type": "Event",
+  "type": "Spell — Legendary Effect",
   "cost": 2,
   "artist": "Liza Alyakova",
   "artworkLicensor": "wtactics.org",
@@ -4262,6 +4695,7 @@
  {
   "id": "ee1d012b-65c5-4f7f-a9a5-2b82bfc0e933",
   "name": "Scorpion's Sting",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Event",
   "cost": 2,
@@ -4274,6 +4708,7 @@
  {
   "id": "ab294350-fe2e-45b0-ba3a-7f1f24d23797",
   "name": "Scrap Gatherer",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 2,
@@ -4286,6 +4721,7 @@
  {
   "id": "8b4a91d4-1cd8-4de5-b9fa-81fd0febd87d",
   "name": "Sea Serpent",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 3,
@@ -4298,6 +4734,7 @@
  {
   "id": "cf06a10a-9c4a-4ba8-8ea9-f0350830a3e9",
   "name": "Seal",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Seal",
   "cost": 3,
@@ -4310,6 +4747,7 @@
  {
   "id": "166cc883-af72-42b4-b74c-a28ecb0a4bad",
   "name": "Seat of the Throne",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Spell",
   "cost": 5,
@@ -4322,6 +4760,7 @@
  {
   "id": "b1f86aab-92fc-4d8b-80cd-36e559d2f5ef",
   "name": "Second Sons' Army Camp",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -4334,6 +4773,7 @@
  {
   "id": "6a8bb7eb-60fb-45c3-84e4-490a12df1370",
   "name": "Seli, the Seer ",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Human",
   "cost": 3,
@@ -4346,6 +4786,7 @@
  {
   "id": "c34c925c-e6f8-481d-a4ae-445b9722bf9b",
   "name": "Sentinel Blade",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Event",
   "cost": 1,
@@ -4358,6 +4799,7 @@
  {
   "id": "77466a80-7160-40f8-a7ab-c62208728621",
   "name": "Sentinel Spearhead",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Event",
   "cost": 1,
@@ -4370,6 +4812,7 @@
  {
   "id": "09b06049-cf4f-48bd-b48c-dae06ff26bea",
   "name": "Sequoia Saplings",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Tree",
   "cost": 3,
@@ -4382,6 +4825,7 @@
  {
   "id": "a550cb03-eddd-47e7-a3d0-14143adb50ee",
   "name": "Serenity",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Event",
   "cost": 3,
@@ -4394,6 +4838,7 @@
  {
   "id": "d0ba6168-a245-4aa0-a437-923517a19314",
   "name": "Shadow in the Dark",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Shadow",
   "cost": 3,
@@ -4406,6 +4851,7 @@
  {
   "id": "f5afb7a9-2c04-4ad4-9db7-3cfeb82b5f4b",
   "name": "Shadow's Twilight",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -4418,6 +4864,7 @@
  {
   "id": "31622724-ec98-4117-97ee-725eec46d3c6",
   "name": "Shan K'har",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 3,
@@ -4430,6 +4877,7 @@
  {
   "id": "db1b7935-0215-492c-9810-f66f7968cdd7",
   "name": "Shapeshift",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Spell",
   "cost": 4,
@@ -4442,6 +4890,7 @@
  {
   "id": "bbb39454-959f-4d77-b141-fd5ee3cd6b4d",
   "name": "Shatis",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Shadow",
   "cost": 3,
@@ -4454,6 +4903,7 @@
  {
   "id": "02167a9b-62cb-436a-9049-0b80da59a090",
   "name": "Silk Market",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -4466,6 +4916,7 @@
  {
   "id": "e6a69119-be22-4ba6-94dc-d56820a12f93",
   "name": "Silver Sparrow Armor",
+  "set": "vanilla",
   "faction": "none",
   "type": "Artifact — Equipment",
   "cost": 2,
@@ -4478,6 +4929,7 @@
  {
   "id": "a9e13291-fc49-4630-b8a8-f4c3adbb544b",
   "name": "Sintel's Bunk",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City",
   "cost": null,
@@ -4490,6 +4942,7 @@
  {
   "id": "c73cb395-23fa-403f-9b20-5b978c66ce00",
   "name": "Sintel's Bunk by Night",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City",
   "cost": null,
@@ -4502,6 +4955,7 @@
  {
   "id": "ab77e0ae-8ec7-48c0-9485-69842a740b35",
   "name": "Siphon",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -4514,6 +4968,7 @@
  {
   "id": "8d70523f-fbbb-40d9-93c5-a1a3175ef8ca",
   "name": "Sl'r Bow",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 3,
@@ -4526,6 +4981,7 @@
  {
   "id": "345a2ad4-404c-463a-9af9-dd4baa5e9edd",
   "name": "Smith",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human",
   "cost": 2,
@@ -4538,6 +4994,7 @@
  {
   "id": "ff103cdf-e140-4e71-a58c-b238168da827",
   "name": "Snow Beast",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Ape",
   "cost": 5,
@@ -4550,6 +5007,7 @@
  {
   "id": "9a969f59-ab78-4bdf-b8ae-b126a03efe83",
   "name": "Snow Owl",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Owl Bird",
   "cost": 2,
@@ -4562,6 +5020,7 @@
  {
   "id": "372c0265-fc56-4711-8244-6f7aa2d90507",
   "name": "Snow Shelter",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -4574,6 +5033,7 @@
  {
   "id": "7f842fa7-6992-441f-89a4-a33905a20050",
   "name": "Solar Blessing",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Event",
   "cost": 1,
@@ -4586,6 +5046,7 @@
  {
   "id": "e7893b24-832d-471e-82af-9bddcc27b1eb",
   "name": "Soldier of the Sun",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Soldier",
   "cost": 1,
@@ -4598,6 +5059,7 @@
  {
   "id": "defca6a3-a304-482c-ba32-b62a703c76e9",
   "name": "Spearman",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier",
   "cost": 2,
@@ -4610,6 +5072,7 @@
  {
   "id": "440370a4-eb69-4cf7-adce-2d6bace69a89",
   "name": "Spirit Catcher",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Spell",
   "cost": 3,
@@ -4622,6 +5085,7 @@
  {
   "id": "a4257262-0eb9-482a-aef3-bd930760378a",
   "name": "Spirit Tree",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City — Tree",
   "cost": null,
@@ -4634,6 +5098,7 @@
  {
   "id": "ae365dad-637e-42d0-b547-24e496deebae",
   "name": "Squad Leader",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier Leader",
   "cost": 5,
@@ -4646,6 +5111,7 @@
  {
   "id": "62b5f0bd-fd23-4cdd-8f1a-7ee56247311c",
   "name": "Sting",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Rodent",
   "cost": 1,
@@ -4658,6 +5124,7 @@
  {
   "id": "7900ad79-50f0-4995-839e-be1f478ee43b",
   "name": "Stitch",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Golem",
   "cost": 5,
@@ -4670,6 +5137,7 @@
  {
   "id": "146f026e-e58a-4dd7-af4f-e9a147736f10",
   "name": "Stone Gate",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City — Gate",
   "cost": null,
@@ -4682,6 +5150,7 @@
  {
   "id": "e5a85678-17da-4011-a153-08665618b90c",
   "name": "Stone to Turn",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Spell",
   "cost": 3,
@@ -4694,6 +5163,7 @@
  {
   "id": "e446067f-0d54-4e05-b66f-3d3772ce9032",
   "name": "Strategic Defense",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Spell",
   "cost": 3,
@@ -4706,6 +5176,7 @@
  {
   "id": "071263e6-c7a0-432e-8f43-fe80249d6b78",
   "name": "Sudden Arousal",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Enchantment",
   "cost": 3,
@@ -4718,6 +5189,7 @@
  {
   "id": "7d031a38-cc52-4396-a457-b73334724b06",
   "name": "Sulk",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Human",
   "cost": 2,
@@ -4730,8 +5202,9 @@
  {
   "id": "1ae671d7-4b13-4766-918f-f02218ba1539",
   "name": "Sun Singer Sacrifice",
+  "set": "vanilla",
   "faction": "redBanner",
-  "type": "Event",
+  "type": "Spell — Legendary Effect",
   "cost": 2,
   "artist": "Emilien Rotival",
   "artworkLicensor": "Battle for Wesnoth",
@@ -4742,6 +5215,7 @@
  {
   "id": "d6c5fb2f-a4a5-436d-b043-4e7550774a30",
   "name": "Swamp Monk",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Human",
   "cost": 3,
@@ -4754,6 +5228,7 @@
  {
   "id": "b8b6c888-dbde-41e4-ad59-f256425926a9",
   "name": "Swanport",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -4766,6 +5241,7 @@
  {
   "id": "aa4655ea-fcc2-4315-a5e9-7b769e46a815",
   "name": "Swordsman Soldier Token",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier",
   "cost": null,
@@ -4778,6 +5254,7 @@
  {
   "id": "79e72abb-04d4-463d-9abd-e49d6e1474ca",
   "name": "Tame",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Desert Troll",
   "cost": 2,
@@ -4790,6 +5267,7 @@
  {
   "id": "018c2ad5-924a-4e07-b9b7-1348cbe5eec9",
   "name": "Tame Dragon",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Dragon",
   "cost": 2,
@@ -4802,6 +5280,7 @@
  {
   "id": "21f56600-be53-463d-9337-809f4fed76a2",
   "name": "Tamed Lizard",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Reptile",
   "cost": 2,
@@ -4814,6 +5293,7 @@
  {
   "id": "545a09fa-91db-486c-ab29-9038eef4bd75",
   "name": "Tapper",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Human Thug",
   "cost": 2,
@@ -4826,6 +5306,7 @@
  {
   "id": "88dbe2ff-8294-4572-a6cf-e9cd408b2a90",
   "name": "Taur's Armor",
+  "set": "vanilla",
   "faction": "none",
   "type": "Artifact — Equipment",
   "cost": 3,
@@ -4838,6 +5319,7 @@
  {
   "id": "86dd97b5-c064-4117-8834-224181ef3048",
   "name": "Taur's Banner",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Tauroch",
   "cost": 5,
@@ -4850,6 +5332,7 @@
  {
   "id": "2d6e5ec4-54c1-44a7-8573-9f8c101bc1f8",
   "name": "Taur's Sibling",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Tauroch",
   "cost": 2,
@@ -4862,6 +5345,7 @@
  {
   "id": "0eed89a2-3043-4fba-a3cd-f734ee82580c",
   "name": "Taurson",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Tauroch",
   "cost": null,
@@ -4874,6 +5358,7 @@
  {
   "id": "ace100d6-d910-4943-b977-511f8174819d",
   "name": "Temple of Aquash",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -4886,6 +5371,7 @@
  {
   "id": "b1e4cfc7-3115-4773-986d-1f2769d1171e",
   "name": "Temple of Ash",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -4898,6 +5384,7 @@
  {
   "id": "3315ea29-23c7-4ece-98d2-9dbdf340b33f",
   "name": "Temple of Ish",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -4910,6 +5397,7 @@
  {
   "id": "5b6a8023-001f-4c05-821a-9c4d633c75d3",
   "name": "The Book of Leaves",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Spell",
   "cost": 5,
@@ -4922,6 +5410,7 @@
  {
   "id": "748181b3-64b4-485a-bacf-5bf47ccd89b2",
   "name": "The Council's Verdict",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Spell",
   "cost": 3,
@@ -4934,6 +5423,7 @@
  {
   "id": "251e5e5a-30d4-4d78-9bf9-deadd9b3162b",
   "name": "The Grave",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -4946,6 +5436,7 @@
  {
   "id": "4b5cfa8e-bc47-40d9-b814-704813621fc0",
   "name": "The Oak's Purser",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Human Sailor",
   "cost": 4,
@@ -4958,6 +5449,7 @@
  {
   "id": "feb590af-f97c-447d-ac9a-5fc5247c40b3",
   "name": "The Senate's Backroom",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City",
   "cost": null,
@@ -4970,6 +5462,7 @@
  {
   "id": "a32c3e02-c80c-48fa-a76e-16ce250fdc11",
   "name": "Thirst for Knowledge",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Spell",
   "cost": 3,
@@ -4982,6 +5475,7 @@
  {
   "id": "82d48ff0-f4af-432c-afa6-b1add6c22e59",
   "name": "Throwing Mud",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Spell",
   "cost": 3,
@@ -4994,6 +5488,7 @@
  {
   "id": "bdf99975-27f9-451c-8771-613fcfbc0ec9",
   "name": "Thursagan",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Imp Thug",
   "cost": 1,
@@ -5006,6 +5501,7 @@
  {
   "id": "78410907-4984-448b-af9d-db5d2721293f",
   "name": "Tiger Dragon",
+  "set": "vanilla",
   "faction": "empire",
   "type": "City — Gate",
   "cost": null,
@@ -5018,6 +5514,7 @@
  {
   "id": "384d8a93-f1f0-4abe-bede-409eaf751cd4",
   "name": "Time Wheel",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 3,
@@ -5030,6 +5527,7 @@
  {
   "id": "9f99fd52-76f5-4569-8ecc-b694ec5da1b0",
   "name": "Touch of Genius",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 3,
@@ -5042,6 +5540,7 @@
  {
   "id": "0d9feb3b-ba79-450d-a3da-dccbd5d88d8a",
   "name": "Tower of the Condemned",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "City",
   "cost": null,
@@ -5054,6 +5553,7 @@
  {
   "id": "fccb84d1-1cae-4765-9c79-9377dc92451a",
   "name": "Towers of Knowledge",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -5066,6 +5566,7 @@
  {
   "id": "f153a72e-5980-4d59-a679-50f641f05d84",
   "name": "Training Grounds",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -5078,6 +5579,7 @@
  {
   "id": "0c3c017d-2e20-4912-b7ce-0e8b26000177",
   "name": "Tranquil Halls",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "City",
   "cost": null,
@@ -5090,6 +5592,7 @@
  {
   "id": "3f00f452-dc41-43e9-af7c-231bc4ef7b22",
   "name": "Traogur",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Troll",
   "cost": 4,
@@ -5102,6 +5605,7 @@
  {
   "id": "37cbf8bd-0bbb-4d04-891d-caf53943468e",
   "name": "Trebuchet",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Gear",
   "cost": 3,
@@ -5114,6 +5618,7 @@
  {
   "id": "0a001b85-41db-4452-b163-48cbdc3bc1e2",
   "name": "Triceratops Horridus",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Reptile",
   "cost": 4,
@@ -5126,6 +5631,7 @@
  {
   "id": "09bac5c1-8cea-4f02-86bb-b3abffdbb02f",
   "name": "Triton",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk Soldier",
   "cost": 2,
@@ -5138,6 +5644,7 @@
  {
   "id": "9a8d0186-c805-4f3d-a62d-75140ad2fb04",
   "name": "Tunnel Network",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -5150,6 +5657,7 @@
  {
   "id": "a74b2b8b-b921-4fd0-b69d-ac410b743490",
   "name": "Turn to Stone",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Spell",
   "cost": 2,
@@ -5162,6 +5670,7 @@
  {
   "id": "3ec8e5b1-b4ac-4a9e-9524-deefb177953b",
   "name": "Turncoat Recruiter",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Soldier",
   "cost": 3,
@@ -5174,6 +5683,7 @@
  {
   "id": "4f39453a-08f4-4358-abb8-0d737e156bb9",
   "name": "Two Bridges",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "City",
   "cost": null,
@@ -5186,6 +5696,7 @@
  {
   "id": "91cc3930-ae20-43fe-84d1-60f190224dce",
   "name": "Typhon",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk Legend",
   "cost": 3,
@@ -5198,6 +5709,7 @@
  {
   "id": "ae35c3bc-a5f5-4f36-8b35-6b8d8533c188",
   "name": "Ulfserker",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Thug",
   "cost": 3,
@@ -5210,6 +5722,7 @@
  {
   "id": "4ff310fc-d1b8-4243-91e9-369989bedf1f",
   "name": "Undead Archer",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Skeleton",
   "cost": 3,
@@ -5222,6 +5735,7 @@
  {
   "id": "54e04348-0d9e-4bf9-9e40-022b281602aa",
   "name": "Undead Knight",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Skeleton",
   "cost": 3,
@@ -5234,6 +5748,7 @@
  {
   "id": "c9225319-2c57-406e-b47c-d0e3e7612592",
   "name": "Undead Scorpion",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Shadow",
   "cost": 3,
@@ -5246,6 +5761,7 @@
  {
   "id": "8801e6a9-7481-46d6-9eed-29c8e2edd2a1",
   "name": "Undead Skeleton",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead Skeleton",
   "cost": null,
@@ -5258,6 +5774,7 @@
  {
   "id": "aa92598d-c527-43b3-b338-1462f8a81fa3",
   "name": "Undone",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Event",
   "cost": 1,
@@ -5270,6 +5787,7 @@
  {
   "id": "f614f670-bc62-4328-bbf7-9b2308c5808d",
   "name": "Uneasy Pact",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Spell",
   "cost": 4,
@@ -5282,6 +5800,7 @@
  {
   "id": "70e49db2-94a9-4417-9ad9-ae477b58a20d",
   "name": "Vampire Bat",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Vampire",
   "cost": 2,
@@ -5294,6 +5813,7 @@
  {
   "id": "fe329092-e35a-4b25-bffc-4cb37beb5045",
   "name": "Vanishing Thoughts",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 4,
@@ -5306,6 +5826,7 @@
  {
   "id": "c74250a7-5f97-4351-a989-6ea2805b8b9f",
   "name": "Velon",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Elf",
   "cost": 1,
@@ -5318,6 +5839,7 @@
  {
   "id": "04680259-9a9e-49bf-a2bb-62f0fa8c6b69",
   "name": "Walking Mummy",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Undead",
   "cost": 3,
@@ -5330,6 +5852,7 @@
  {
   "id": "3d9c7b22-58ab-48f2-9d57-468261683a93",
   "name": "Warren",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "City",
   "cost": null,
@@ -5342,6 +5865,7 @@
  {
   "id": "fcafd4f8-34f1-42ff-8223-667eb37b0a9c",
   "name": "Warrior of the Sun",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Soldier",
   "cost": 2,
@@ -5354,6 +5878,7 @@
  {
   "id": "a13ad9b0-6497-4022-8112-1772cd64f1d0",
   "name": "Water Wraith",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Elemental",
   "cost": 4,
@@ -5366,6 +5891,7 @@
  {
   "id": "d5a907aa-7d3d-46ec-bc36-3aa8a0e9320e",
   "name": "Whale Spotting",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Whale",
   "cost": 5,
@@ -5378,6 +5904,7 @@
  {
   "id": "60da8f2f-5368-4c2c-8e4a-a27b241a2cc7",
   "name": "Whirlwind",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Event",
   "cost": 2,
@@ -5390,6 +5917,7 @@
  {
   "id": "1a46f26d-dfdb-4893-9e23-7905a9f46314",
   "name": "White Eared Titi",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Ape",
   "cost": 3,
@@ -5402,6 +5930,7 @@
  {
   "id": "99d26156-07d9-4bc3-a993-40f2c8d47340",
   "name": "White Gorilla",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Ape",
   "cost": 4,
@@ -5414,6 +5943,7 @@
  {
   "id": "b3863d07-9ee0-43e7-b60a-f4d39d0c8fe2",
   "name": "Wight",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Shadow",
   "cost": 2,
@@ -5426,6 +5956,7 @@
  {
   "id": "d5410325-45d7-470f-bea5-847c8cb85dfe",
   "name": "Wild Trample",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Enchantment",
   "cost": 2,
@@ -5438,6 +5969,7 @@
  {
   "id": "44d030ea-99d1-41a0-92e8-b62caab5a05c",
   "name": "Wild Warg",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Warg",
   "cost": 4,
@@ -5450,6 +5982,7 @@
  {
   "id": "f6343b66-ae5a-4fc9-9ce1-d0dbd21fe2f4",
   "name": "Winged Toad",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Creature — Reptile",
   "cost": 3,
@@ -5462,6 +5995,7 @@
  {
   "id": "549870e1-f803-4ad4-975a-a33388de1cc1",
   "name": "Winged Warrior",
+  "set": "vanilla",
   "faction": "darkLegion",
   "type": "Enchantment",
   "cost": 2,
@@ -5474,6 +6008,7 @@
  {
   "id": "0bb5bfc7-e764-4b46-a2e9-07ee5fb0f920",
   "name": "Winter Yak",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Tauroch",
   "cost": 3,
@@ -5486,6 +6021,7 @@
  {
   "id": "e077af2e-97cd-491f-8e41-9f16b324f7bc",
   "name": "Witchdoctor",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 3,
@@ -5498,6 +6034,7 @@
  {
   "id": "af6b2fe4-a59f-4519-9945-9c0b965f806b",
   "name": "Wolf Rider",
+  "set": "vanilla",
   "faction": "redBanner",
   "type": "Creature — Orc",
   "cost": 2,
@@ -5510,6 +6047,7 @@
  {
   "id": "da46d563-1a3e-4a5d-a8b8-0f7914e1acd6",
   "name": "Xandra",
+  "set": "vanilla",
   "faction": "houseOfNobles",
   "type": "Creature — Merfolk",
   "cost": 3,
@@ -5522,6 +6060,7 @@
  {
   "id": "91582611-8864-460c-bccf-830d2c305709",
   "name": "Yeti",
+  "set": "vanilla",
   "faction": "gaian",
   "type": "Creature — Ape",
   "cost": 4,
@@ -5534,6 +6073,7 @@
  {
   "id": "0db34712-6606-4f45-bfe3-1da37209f57e",
   "name": "Zorlan",
+  "set": "vanilla",
   "faction": "empire",
   "type": "Creature — Thug",
   "cost": 2,

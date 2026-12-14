@@ -17,6 +17,8 @@
  *              Use: <effect>.                   once a day (it does not
  *                                               attack that day), or
  *              Sacrifice: <effect>.             by dying for it
+ *              Pact: <Faction>.                 a SECOND COLOUR — one mana of
+ *                                               its cost must be that faction's
  *   spell      <effect>.                        one line per effect (a spell
  *                                               or an event)
  *   enchantment  Enchanted creature <lasting>.  it STAYS on the creature it is
@@ -81,6 +83,8 @@
  *   Target creature hits the castle now.              (own — one creature's charge)
  *   Return target creature to your hand.              (own — it is cast again)
  *   Return your last fallen creature to your hand.    (attacker)
+ *   Return your last fallen creature to the board.    (attacker — it stands
+ *                                                      again, unpaid)
  *
  * Lasting effects — what an attached card does for as long as it stays:
  *
@@ -213,6 +217,9 @@ export type SiegeEffect =
   | { kind: 'withdraw' }
   /** My last fallen creature is in my hand again. */
   | { kind: 'raise' }
+  /** THE REVIVAL — my last fallen creature stands on the board again,
+   *  unpaid: it does not arrive a second time, it attacks at dusk. */
+  | { kind: 'revive' }
   // ── lasting effects: the card stays ATTACHED to the creature ──
   /** A boon — the creature is bigger for as long as the card is on it. */
   | { kind: 'attach'; attack: number; defence: number }
@@ -375,6 +382,7 @@ export const SIEGE_EFFECT_TEMPLATES: { text: string; target: SiegeTarget; note: 
   { text: 'Target creature hits the castle now.', target: 'own', note: 'attacker only — the charge for ONE creature: it hits at once as it would at dusk, and again at dusk. Strong on a big body: an ability used once, or a dear spell' },
   { text: 'Return target creature to your hand.', target: 'own', note: 'attacker only — one of MY creatures comes back with its card, to be cast (and paid) again: its Arrival once more, or out of a sweeper\'s way. Counters and attached enchantments are lost' },
   { text: 'Return your last fallen creature to your hand.', target: 'none', note: 'attacker only — the creature of mine that died last (never a token) is in hand again, to be cast and paid once more' },
+  { text: 'Return your last fallen creature to the board.', target: 'none', note: 'attacker only — the REVIVAL: the creature of mine that died last (never a token) stands again where it fell, unpaid, with its counters and healed; it does not ARRIVE again (no Arrival line, no first or double strike) and attacks at dusk. A whole creature for the price of the spell — strongest on the dearest body' },
   { text: 'Neutralise the next creature your opponent casts.', target: 'none', note: 'a COUNTERSPELL, defender only — it waits, hidden, for the attacker\'s next turn: their first creature is paid, spent and never lands. Also "the next spell" (every cast that is not a creature — both roles) and "the next card" (both roles). Not an uncounterable creature. House of Nobles; a spell line or an Arrival only' },
 ];
 
@@ -501,6 +509,7 @@ function parseEffect(t: string): SiegeEffect | null {
   if (t === 'target creature hits the castle now') return { kind: 'strike' };
   if (t === 'return target creature to your hand') return { kind: 'withdraw' };
   if (t === 'return your last fallen creature to your hand') return { kind: 'raise' };
+  if (t === 'return your last fallen creature to the board') return { kind: 'revive' };
   return null;
 }
 
@@ -605,6 +614,8 @@ export function siegeEffectSummary(effect: SiegeEffect): string {
       return 'a creature of yours returns to your hand';
     case 'raise':
       return 'your last fallen creature returns to your hand';
+    case 'revive':
+      return 'your last fallen creature stands on the board again';
     case 'attach':
       return `attached: +${effect.attack}/+${effect.defence}`;
     case 'attach keyword':
@@ -632,6 +643,9 @@ export interface SiegeScript {
    *  does not attack that day), `sacrifice` (it dies for it). */
   ability: SiegeEffect[];
   head: SiegeAbilityHead | null;
+  /** A PACT — the creature's second colour: one mana of its cost must be
+   *  this faction's, beside the one of its own (`siegePay`). */
+  pact: Faction | null;
   /** A spell's effects, in printed order — an ENCHANTMENT's are lasting
    *  ones (`isSiegeLasting`): the card stays on its target. */
   effects: SiegeEffect[];
@@ -680,6 +694,19 @@ export function siegeLegendaryIssue(card: { types: string[]; subTypes: string[];
   return lasting.length > 0 ? 'a spell whose effect lasts is a Legendary Effect' : null;
 }
 
+/** A PACT's reminder, as a card face prints it. */
+export const siegePactRule = (pact: Faction): string => `One mana of my cost must be ${FACTION_LABEL[pact] ?? pact} mana.`;
+
+/** What is wrong with a card's pact — null when it has none, or a sound
+ *  one: another faction than its own, on a cost that holds both colours. */
+export function siegePactIssue(card: { types: string[]; factions: Faction[]; cost: number; ruleText: string }): string | null {
+  const { pact } = siegeScriptOf(card);
+  if (!pact) return null;
+  if (card.factions.includes(pact)) return 'a pact names ANOTHER faction than the card\'s own';
+  if (card.cost < 2) return 'a pact card costs at least 2 — one mana of each colour';
+  return null;
+}
+
 /** Read a card's rules text. `types` picks the line forms that are legal. */
 export function siegeScriptOf(card: { types: string[]; ruleText: string }): SiegeScript {
   const isCity = card.types.includes('City');
@@ -690,7 +717,7 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
   const hit = cache.get(key);
   if (hit) return hit;
 
-  const script: SiegeScript = { keywords: [], arrival: [], fallen: [], breach: [], ability: [], head: null, effects: [], equip: [], use: [], city: [], sacrifice: false, issues: [] };
+  const script: SiegeScript = { keywords: [], arrival: [], fallen: [], breach: [], ability: [], head: null, pact: null, effects: [], equip: [], use: [], city: [], sacrifice: false, issues: [] };
   let headed = false; // an artifact's ability has had its `Use:` / `Sacrifice:` / `Equip:` line
   let equipping = false; // … and it was `Equip:` — the lines that follow are the bearer's
   const lines = card.ruleText
@@ -732,6 +759,15 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
         }
         continue;
       }
+      // a PACT line: the second colour of the cost
+      const pact = t.match(/^pact: (.+)$/);
+      if (pact) {
+        const faction = FACTION_NAMES[pact[1]!];
+        if (!faction) issue('a pact names a faction');
+        else if (script.pact) issue('a creature has one pact');
+        else script.pact = faction;
+        continue;
+      }
       const trigger = t.match(/^(arrival|fallen|breach): (.+)$/);
       if (trigger) {
         const when = trigger[1] as 'arrival' | 'fallen' | 'breach';
@@ -753,7 +789,7 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
         }
         continue;
       }
-      issue('not a keyword line, an Arrival / Fallen / Breach line or an ability (Once / Use / Sacrifice)');
+      issue('not a keyword line, an Arrival / Fallen / Breach line, an ability (Once / Use / Sacrifice) or a Pact');
       continue;
     }
 
@@ -859,13 +895,16 @@ export function siegeTextLines(card: { types: string[]; subTypes?: string[]; rul
     .split('\n')
     .map((line) => line.replace(/\s+/g, ' ').trim())
     .filter((line) => line && !(isCreature && isKeywordLine(line)));
+  const isPactLine = (line: string): boolean => isCreature && /^pact:/i.test(line);
   return [
+    // a PACT is part of the cost — it is read first, with what it asks
+    ...(script.pact ? [{ head: `Pact: ${FACTION_LABEL[script.pact] ?? script.pact}`, rule: siegePactRule(script.pact) }] : []),
     // a Legendary Effect says what it is before what it does
     ...(isSiegeLegendary({ types: card.types, subTypes: card.subTypes ?? [] }) ? [{ head: SIEGE_LEGENDARY, rule: SIEGE_LEGENDARY_RULE }] : []),
     ...[...keywords].map((k) => ({
       head: k.charAt(0).toUpperCase() + k.slice(1),
       rule: SIEGE_KEYWORD_RULES[k as SiegeKeyword] ?? '',
     })),
-    ...rest.map((line) => ({ head: line, rule: '' })),
+    ...rest.filter((line) => !isPactLine(line)).map((line) => ({ head: line, rule: '' })),
   ];
 }
