@@ -2,15 +2,17 @@
  * The card sets — what a league's pool is drawn from. Two today:
  *
  *  - VANILLA, the base set: the Arcmage snapshot with our texts plus our
- *    own creature and two spells — every card of `SIEGE_CARDS`
+ *    own spell (Resurrection) — every card of `SIEGE_CARDS`
  *    that names no other set, including the cards the siege cannot play
  *    (the tokens). Those stay in the set but out of the pool: the
  *    ingest's curation (`services/card-sets.ts`) keeps them out of the
  *    cards table.
  *  - POWER SCALE, an EXPANSION (`base`): the second colour and what
- *    pays for it — the five Legendary Conquerors and our eight own
- *    artifacts, the gem chests among them — and the three time spells
- *    (Faction Recall, Fast Walk, Time Wheel; own-cards.ts, `set`). An
+ *    pays for it — the five Legendary Conquerors and our sixteen own
+ *    artifacts, the gem chests among them — the three time spells
+ *    (Faction Recall, Fast Walk, Time Wheel), our two cards under
+ *    the curve, the Mire Manticore and the Burning Arrow, and the five
+ *    hate spells (own-cards.ts, `set`). An
  *    expansion is never played alone: its pool is its own cards WITH its
  *    base set's (`poolSetsOf`).
  *

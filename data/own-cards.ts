@@ -47,7 +47,8 @@ const gemChest = (guid: string, name: string, mana: string, flavorText: string):
   artifact(guid, name, 0, 'rare', `Use: Gain 1 ${mana} mana today.`, flavorText);
 
 /** An artifact of our own — Neutral, no body, its one ability as the text.
- *  The relics of the POWER SCALE set (card-sets.ts). */
+ *  The relics of the POWER SCALE set (card-sets.ts): the eight that give
+ *  mana, and the eight dear ones (four to six mana). */
 const artifact = (guid: string, name: string, cost: number, rarity: Rarity, ruleText: string, flavorText: string): OwnCard => ({
   guid,
   name,
@@ -87,6 +88,30 @@ const nobleSpell = (guid: string, name: string, cost: number, ruleText: string, 
   attack: null,
   defense: null,
   ruleText,
+  flavorText,
+  artist: '',
+  artworkLicensor: '',
+  ...NO_PRINT,
+  imageArt: `art/${guid}.webp`,
+});
+
+/** A HATE spell — the POWER SCALE set: three mana, uncommon, an
+ *  unconditional destroy that reads ONE faction (card-script.md). */
+const hateSpell = (guid: string, name: string, faction: string, hated: string, flavorText: string): OwnCard => ({
+  guid,
+  name,
+  set: 'power-scale',
+  faction,
+  type: 'Spell',
+  typeLine: 'Spell',
+  subType: 'Magic',
+  subTypes: [],
+  cost: 3,
+  rarity: 'uncommon',
+  loyalty: 1,
+  attack: null,
+  defense: null,
+  ruleText: `Destroy target ${hated} creature.`,
   flavorText,
   artist: '',
   artworkLicensor: '',
@@ -167,6 +192,7 @@ const OWN_CARD_LIST: OwnCard[] = [
   {
     guid: '02db7dfc-f471-4dde-83b6-45b4cc1cf7da',
     name: 'Mire Manticore',
+    set: 'power-scale',
     faction: 'gaian',
     type: 'Creature',
     typeLine: 'Creature — Manticore',
@@ -190,6 +216,7 @@ const OWN_CARD_LIST: OwnCard[] = [
   {
     guid: 'da068ea6-c8d8-41b6-a0dc-e86350bfa7fe',
     name: 'Burning Arrow',
+    set: 'power-scale',
     faction: 'redBanner',
     type: 'Event',
     typeLine: 'Event',
@@ -231,8 +258,33 @@ const OWN_CARD_LIST: OwnCard[] = [
   conqueror('f78737f4-d7d4-42ef-a79e-f8a042c80cc6', 'Legendary Conqueror, Beast', 'gaian', 5, 5, 'Pact: House of Nobles.\nOverrun, sanctuary.', 'The forest does not march. It arrives.'),
   conqueror('8e912442-d3ab-4bbf-9200-20b4c08dd094', 'Legendary Conqueror, Blue', 'houseOfNobles', 3, 4, 'Pact: Empire.\nRanged.\nArrival: Put two 2/2 Merfolk tokens onto your board.', 'Every tide is a levy, and she has never been refused.'),
   conqueror('cb1ccb46-b9c7-4719-99c0-62680ad86615', 'Legendary Conqueror, White', 'empire', 4, 4, 'Pact: Red Banner.\nFirst strike.\nArrival: Put two 1/1 Soldier tokens onto your board.', 'Where her standard is planted, the line has already held.'),
-  // RESURRECTION — a Dark Legion spell for one mana: the attacker's last
-  // fallen creature stands on the board again — unpaid, healed, with its
+  // the five HATE spells — one per faction, three mana: the set's only
+  // unconditional destroy under five (Inferno), for ONE faction's
+  // creatures. Each faction hates one of the two it has no pact with, so
+  // every faction is hated once (Red Banner → Gaian → Empire → Dark Legion
+  // → House of Nobles → Red Banner). Dead against four opponents of five:
+  // cards for the sideboard, brought in for the week that asks for them.
+  hateSpell('b0f12d18-9333-417f-9a48-ba5fb91ac421', 'Wildfire', 'redBanner', 'Gaian', 'The forest took a thousand years. The fire has the afternoon.'),
+  hateSpell('ae63b6a2-3337-4b77-b25c-3897024c421c', 'Axe and Mortar', 'gaian', 'Empire', 'Every wall is a tree that has not finished growing through it.'),
+  hateSpell('fdf76fad-252b-4312-a301-ab5628c6516e', 'Light of Day', 'empire', 'Dark Legion', 'The Legion marches at night for a reason.'),
+  hateSpell('82be25a6-88c0-4724-863f-41af097f20fe', 'Unpaid Debt', 'darkLegion', 'House of Nobles', 'A noble house forgets what it owes. The dead keep the ledger.'),
+  hateSpell('883d283d-4fbb-4c1a-b22e-632ff98882f8', 'Quenching Tide', 'houseOfNobles', 'Red Banner', 'The raiders came by sea. The sea came after them.'),
+  // the eight DEAR artifacts — four to six mana, so from the city alone
+  // they land on Saturday or Sunday: they pay when they land early, with
+  // the Luna Ring's artifact mana or a chest. Each does one thing every
+  // day (`Use:`) or one thing once (`Sacrifice:`), and none can be answered
+  // on the board — only neutralised as it is cast.
+  artifact('b386600d-bba0-4249-bc12-97cff929e0b7', 'Brass Hive', 5, 'rare', 'Use: Put a 1/1 Wasp token onto your board.', 'Nobody wound it. Nobody has found the key to stop it.'),
+  artifact('85692a46-198f-4cb8-be63-7be47629274e', 'Storm Standard', 4, 'uncommon', 'Use: Your host gains flying today.', 'Follow it, and the ground is somebody else\'s problem.'),
+  artifact('36831aef-54ca-44da-b20f-ecdd937160f1', 'Gauntlet of the Host', 5, 'rare', 'Use: Your host gets +1/+1 today.', 'One fist. Every arm behind it.'),
+  artifact('8334ab6a-bade-41a1-b9e6-915e1f60f930', 'Great Bombard', 5, 'rare', 'Use: Deal 2 damage to the enemy castle.', 'It speaks once a day. The wall has learnt to listen.'),
+  artifact('bbfd2f84-bc88-48ee-89a1-0896415568d3', 'Hourglass Vault', 5, 'rare', 'Sacrifice: Your host hits the castle now.', 'Break the glass, and the hour is yours twice.'),
+  artifact('0482174f-6bbd-44e8-a262-509e2d21c949', "Scholar's Tome", 4, 'uncommon', 'Use: Put one card from your sideboard into your hand.', 'A page a day, and never the same page.'),
+  artifact('ea4e4812-f7c9-4e35-b1eb-9001f1a09bbd', 'Frost Orb', 4, 'uncommon', "Use: Your opponent's spells cost 1 more today.", 'Words come slower in the cold.'),
+  artifact('f2ee5fa8-fca5-4637-a9c5-78d0c583584a', 'Bronze Colossus', 6, 'rare', 'Sacrifice: Put a 6/6 Colossus token onto your board.', 'It was cast lying down. It has stood up.'),
+  // RESURRECTION — a Dark Legion spell for one mana: a fallen creature of
+  // the attacker's (the one they point at — a skull on the board) stands
+  // on the board again — unpaid, healed, with its
   // counters; it does not arrive a second time. The Lich and Krugur only
   // take theirs back to HAND, to be paid again: this is the whole body
   // for a mana, and the reason to kill the dearest creature last.
@@ -249,7 +301,7 @@ const OWN_CARD_LIST: OwnCard[] = [
     loyalty: 1,
     attack: null,
     defense: null,
-    ruleText: 'Return your last fallen creature to the board.',
+    ruleText: 'Return target fallen creature to the board.',
     flavorText: 'The Legion does not bury its dead. It files them.',
     artist: '',
     artworkLicensor: '',

@@ -49,6 +49,7 @@
  *   Target creature gets -X/-Y today.                 (enemy)
  *   Destroy target creature.                          (enemy)
  *   Destroy target creature with attack|defence N or less.
+ *   Destroy target <Faction> creature.                (enemy — a hate spell)
  *   Freeze target creature.                           (enemy — it does not
  *   Freeze target creature with attack N or less.      attack today)
  *   Target creature gets +X/+Y today.                 (own)
@@ -78,12 +79,14 @@
  *   Exchange your hand with your sideboard.           (the EXCHANGE)
  *   Your host hits the castle now.                    (attacker — the CHARGE:
  *                                                      an extra hit, before dusk)
+ *   Your opponent's spells cost N more today.         (attacker — a TOLL)
  *   Cast the last spell you cast this week again, for free.   (a creature's
  *                                                      ability only — the REPEAT)
  *   Target creature hits the castle now.              (own — one creature's charge)
  *   Return target creature to your hand.              (own — it is cast again)
- *   Return your last fallen creature to your hand.    (attacker)
- *   Return your last fallen creature to the board.    (attacker — it stands
+ *   Return target fallen creature to your hand.       (fallen — one of MY
+ *                                                      dead creatures)
+ *   Return target fallen creature to the board.       (fallen — it stands
  *                                                      again, unpaid)
  *
  * Lasting effects — what an attached card does for as long as it stays:
@@ -150,7 +153,7 @@ export type SiegeEffect =
   /** An enemy creature shrinks for the day (dead at 0 defence). */
   | { kind: 'weaken'; attack: number; defence: number }
   /** An enemy creature dies — optionally only a small one. */
-  | { kind: 'destroy'; maxAttack?: number; maxDefence?: number }
+  | { kind: 'destroy'; maxAttack?: number; maxDefence?: number; faction?: Faction }
   /** An enemy creature does not attack today — optionally only a small one. */
   | { kind: 'freeze'; maxAttack?: number }
   /** One of my creatures grows for the day. */
@@ -208,6 +211,9 @@ export type SiegeEffect =
   /** THE CHARGE — my host hits the castle at once, as it would at dusk —
    *  and at dusk it hits again. */
   | { kind: 'charge' }
+  /** A TOLL — my opponent's spells cost more for the rest of today (the
+   *  attacker's: it is laid before the defender's turn). */
+  | { kind: 'toll'; amount: number }
   /** THE REPEAT — the last spell or event I cast this week resolves
    *  again, unpaid. A creature's `Once:` ability only. */
   | { kind: 'repeat' }
@@ -215,10 +221,11 @@ export type SiegeEffect =
   | { kind: 'strike' }
   /** One of my creatures goes back to my hand, to be cast again. */
   | { kind: 'withdraw' }
-  /** My last fallen creature is in my hand again. */
+  /** A fallen creature of mine (the target) is in my hand again. */
   | { kind: 'raise' }
-  /** THE REVIVAL — my last fallen creature stands on the board again,
-   *  unpaid: it does not arrive a second time, it attacks at dusk. */
+  /** THE REVIVAL — a fallen creature of mine (the target) stands on the
+   *  board again, unpaid: it does not arrive a second time, it attacks at
+   *  dusk. */
   | { kind: 'revive' }
   // ── lasting effects: the card stays ATTACHED to the creature ──
   /** A boon — the creature is bigger for as long as the card is on it. */
@@ -317,8 +324,11 @@ function parseCityBonus(t: string): SiegeCityBonus | null {
   return null;
 }
 
-/** Whom an effect needs pointed at. */
-export type SiegeTarget = 'foe' | 'own' | 'none';
+/** Whom an effect needs pointed at: an enemy creature, one of mine — both
+ *  STANDING — or `fallen`, one of my DEAD creatures (the skull on the
+ *  board; never a token, which has no card). Only an effect that says
+ *  `fallen` here can point at the dead. */
+export type SiegeTarget = 'foe' | 'own' | 'fallen' | 'none';
 
 export function siegeEffectTarget(effect: SiegeEffect): SiegeTarget {
   switch (effect.kind) {
@@ -340,6 +350,9 @@ export function siegeEffectTarget(effect: SiegeEffect): SiegeTarget {
     case 'strike':
     case 'withdraw':
       return 'own';
+    case 'raise':
+    case 'revive':
+      return 'fallen';
     default:
       return 'none';
   }
@@ -355,6 +368,7 @@ export const SIEGE_EFFECT_TEMPLATES: { text: string; target: SiegeTarget; note: 
   { text: 'Target creature gets -2/-1 today.', target: 'foe', note: 'dies at 0 defence' },
   { text: 'Destroy target creature.', target: 'foe', note: 'unconditional removal — expensive' },
   { text: 'Destroy target creature with attack 2 or less.', target: 'foe', note: 'reads printed stats; also "with defence N or less"' },
+  { text: 'Destroy target Gaian creature.', target: 'foe', note: 'a HATE spell — unconditional, but only a creature of the named faction (a token has its maker\'s; an artifact\'s token has none). Cheap for a destroy and dead against four factions of five: a sideboard card' },
   { text: 'Freeze target creature.', target: 'foe', note: 'it does not attack today — cheap, and as good as a kill on Sunday; not on a flyer' },
   { text: 'Freeze target creature with attack 2 or less.', target: 'foe', note: 'reads printed stats' },
   { text: 'Target creature gets +2/+2 today.', target: 'own', note: 'until dusk' },
@@ -379,10 +393,11 @@ export const SIEGE_EFFECT_TEMPLATES: { text: string; target: SiegeTarget; note: 
   { text: 'Put three cards from your sideboard into your hand.', target: 'none', note: 'a FETCH, both roles — the first N cards of the sideboard, as it lists them; the hand grows past seven, for this week only. Real card advantage (the free exchange only swaps one for one): rare, House of Nobles. Nothing without a sideboard' },
   { text: 'Exchange your hand with your sideboard.', target: 'none', note: 'the EXCHANGE, both roles — every card of the hand not cast yet goes to the sideboard, the whole sideboard comes to hand; for this week only. Card advantage when the hand is nearly empty. One card in the set; nothing without a sideboard' },
   { text: 'Your host hits the castle now.', target: 'none', note: 'attacker only — the CHARGE: every creature that would hit at dusk hits at once (the city\'s moat, pass, palisade, calm and ward apply), and again at dusk. No Breach, no thorns. A second dusk: rare, and never cheap for what it does' },
+  { text: 'Your opponent\'s spells cost 1 more today.', target: 'none', note: 'attacker only — a TOLL: every spell the defender casts for the rest of the day costs N more (tolls add up; never a creature or an artifact). An artifact\'s line' },
   { text: 'Target creature hits the castle now.', target: 'own', note: 'attacker only — the charge for ONE creature: it hits at once as it would at dusk, and again at dusk. Strong on a big body: an ability used once, or a dear spell' },
   { text: 'Return target creature to your hand.', target: 'own', note: 'attacker only — one of MY creatures comes back with its card, to be cast (and paid) again: its Arrival once more, or out of a sweeper\'s way. Counters and attached enchantments are lost' },
-  { text: 'Return your last fallen creature to your hand.', target: 'none', note: 'attacker only — the creature of mine that died last (never a token) is in hand again, to be cast and paid once more' },
-  { text: 'Return your last fallen creature to the board.', target: 'none', note: 'attacker only — the REVIVAL: the creature of mine that died last (never a token) stands again where it fell, unpaid, with its counters and healed; it does not ARRIVE again (no Arrival line, no first or double strike) and attacks at dusk. A whole creature for the price of the spell — strongest on the dearest body' },
+  { text: 'Return target fallen creature to your hand.', target: 'fallen', note: 'attacker only — it aims at one of MY DEAD creatures on the board (never a token): its card is in hand again, to be cast and paid once more' },
+  { text: 'Return target fallen creature to the board.', target: 'fallen', note: 'attacker only — the REVIVAL: it aims at one of MY DEAD creatures on the board (never a token), which stands again where it fell, unpaid, with its counters and healed; it does not ARRIVE again (no Arrival line, no first or double strike) and attacks at dusk. A whole creature for the price of the spell — strongest on the dearest body' },
   { text: 'Neutralise the next creature your opponent casts.', target: 'none', note: 'a COUNTERSPELL, defender only — it waits, hidden, for the attacker\'s next turn: their first creature is paid, spent and never lands. Also "the next spell" (every cast that is not a creature — both roles) and "the next card" (both roles). Not an uncounterable creature. House of Nobles; a spell line or an Arrival only' },
 ];
 
@@ -393,7 +408,7 @@ export const SIEGE_EFFECT_TEMPLATES: { text: string; target: SiegeTarget; note: 
  */
 export const SIEGE_ABILITY_TEMPLATES: { text: string; note: string }[] = [
   { text: 'Once: Cast the last spell you cast this week again, for free.', note: 'the REPEAT — an ability only; the repeated spell asks for its target again. Spells and events only. As strong as the best spell beside it — on a small body the defender can kill first' },
-  { text: 'Once: Deal 3 damage to the enemy castle.', note: 'ONE time — any attacker effect from the list above that is untargeted or aims at one of MY creatures (never an enemy creature, a counterspell, the exchange or the host\'s charge). It costs no attack' },
+  { text: 'Once: Deal 3 damage to the enemy castle.', note: 'ONE time — any attacker effect from the list above that is untargeted or aims at one of MY creatures, standing or fallen (never an enemy creature, a counterspell, the exchange or the host\'s charge). It costs no attack' },
   { text: 'Use: Target creature gets +1/+0 today.', note: 'once a DAY — and the creature that uses it does NOT attack that day (it is busy). So it belongs on a small body, or must be worth more than the creature\'s own hit' },
   { text: 'Sacrifice: Gain 1 Red Banner mana today.', note: 'the creature DIES for it (its Fallen line resolves) — one time, at any point of my turn' },
 ];
@@ -424,7 +439,7 @@ const FACTION_NAMES: Record<string, Faction> = {
   empire: 'empire',
 };
 
-const FACTION_LABEL: Partial<Record<Faction, string>> = {
+export const SIEGE_FACTION_LABEL: Partial<Record<Faction, string>> = {
   gaian: 'Gaian',
   darkLegion: 'Dark Legion',
   redBanner: 'Red Banner',
@@ -456,6 +471,9 @@ function parseEffect(t: string): SiegeEffect | null {
     if (!m[1]) return { kind: 'destroy' };
     return m[1] === 'attack' ? { kind: 'destroy', maxAttack: Number(m[2]) } : { kind: 'destroy', maxDefence: Number(m[2]) };
   }
+  // a HATE spell — the destroy that reads the creature's faction
+  m = t.match(new RegExp(`^destroy target (${Object.keys(FACTION_NAMES).join('|')}) creature$`));
+  if (m) return { kind: 'destroy', faction: FACTION_NAMES[m[1]!]! };
   m = t.match(/^freeze target creature(?: with attack (\d+) or less)?$/);
   if (m) return m[1] ? { kind: 'freeze', maxAttack: Number(m[1]) } : { kind: 'freeze' };
   m = t.match(/^target creature gets \+(\d+)\/\+(\d+) today$/);
@@ -505,11 +523,13 @@ function parseEffect(t: string): SiegeEffect | null {
   if (m) return { kind: 'fetch', count: num(m[1]!) };
   if (t === 'exchange your hand with your sideboard') return { kind: 'exchange' };
   if (t === 'your host hits the castle now') return { kind: 'charge' };
+  m = t.match(/^your opponent['’]s spells cost (\d+) more today$/);
+  if (m) return { kind: 'toll', amount: Number(m[1]) };
   if (t === 'cast the last spell you cast this week again, for free') return { kind: 'repeat' };
   if (t === 'target creature hits the castle now') return { kind: 'strike' };
   if (t === 'return target creature to your hand') return { kind: 'withdraw' };
-  if (t === 'return your last fallen creature to your hand') return { kind: 'raise' };
-  if (t === 'return your last fallen creature to the board') return { kind: 'revive' };
+  if (t === 'return target fallen creature to your hand') return { kind: 'raise' };
+  if (t === 'return target fallen creature to the board') return { kind: 'revive' };
   return null;
 }
 
@@ -539,6 +559,9 @@ function effectIssue(effect: SiegeEffect): string | null {
  *  no hand that refills itself). */
 const isSpellOnly = (effect: SiegeEffect): boolean => effect.kind === 'fetch' || effect.kind === 'exchange' || effect.kind === 'charge';
 const SPELL_ONLY = 'a fetch, the exchange and the charge are cast — a spell line only';
+/** An ARTIFACT may hold a fetch (a card a day is its whole use) and — by
+ *  `Sacrifice:` alone — the charge: one extra hit, never one every day. */
+const CHARGE_ONCE = 'an artifact charges once — the charge is a "Sacrifice:" line, never a "Use:"';
 
 const REPEAT_ONLY = 'the repeat is a creature\'s ability — a "Once:", "Use:" or "Sacrifice:" line only';
 
@@ -555,7 +578,9 @@ export function siegeEffectSummary(effect: SiegeEffect): string {
     case 'weaken':
       return `a creature gets −${effect.attack}/−${effect.defence} today`;
     case 'destroy':
-      return effect.maxAttack != null
+      return effect.faction
+        ? `destroy a ${SIEGE_FACTION_LABEL[effect.faction] ?? effect.faction} creature`
+        : effect.maxAttack != null
         ? `destroy a creature with attack ${effect.maxAttack} or less`
         : effect.maxDefence != null
           ? `destroy a creature with defence ${effect.maxDefence} or less`
@@ -581,7 +606,7 @@ export function siegeEffectSummary(effect: SiegeEffect): string {
     case 'mana':
       return effect.faction === 'none'
         ? `+${effect.amount} mana of any faction today`
-        : `+${effect.amount} ${FACTION_LABEL[effect.faction] ?? effect.faction} mana today`;
+        : `+${effect.amount} ${SIEGE_FACTION_LABEL[effect.faction] ?? effect.faction} mana today`;
     case 'artifact mana':
       return `+${effect.amount} artifact mana today`;
     case 'income':
@@ -606,6 +631,8 @@ export function siegeEffectSummary(effect: SiegeEffect): string {
       return 'your hand and your sideboard change places';
     case 'charge':
       return 'your host hits the castle now';
+    case 'toll':
+      return `the opponent's spells cost ${effect.amount} more today`;
     case 'repeat':
       return 'the last spell you cast is cast again, for free';
     case 'strike':
@@ -613,9 +640,9 @@ export function siegeEffectSummary(effect: SiegeEffect): string {
     case 'withdraw':
       return 'a creature of yours returns to your hand';
     case 'raise':
-      return 'your last fallen creature returns to your hand';
+      return 'a fallen creature of yours returns to your hand';
     case 'revive':
-      return 'your last fallen creature stands on the board again';
+      return 'a fallen creature of yours stands on the board again';
     case 'attach':
       return `attached: +${effect.attack}/+${effect.defence}`;
     case 'attach keyword':
@@ -695,7 +722,7 @@ export function siegeLegendaryIssue(card: { types: string[]; subTypes: string[];
 }
 
 /** A PACT's reminder, as a card face prints it. */
-export const siegePactRule = (pact: Faction): string => `One mana of my cost must be ${FACTION_LABEL[pact] ?? pact} mana.`;
+export const siegePactRule = (pact: Faction): string => `One mana of my cost must be ${SIEGE_FACTION_LABEL[pact] ?? pact} mana.`;
 
 /** What is wrong with a card's pact — null when it has none, or a sound
  *  one: another faction than its own, on a cost that holds both colours. */
@@ -824,7 +851,8 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
       else if (effectIssue(effect)) issue(effectIssue(effect)!);
       else if (siegeEffectTarget(effect) !== 'none') issue('an artifact cannot target');
       else if (effect.kind === 'neutralise') issue('a counterspell is cast — a spell line or an Arrival');
-      else if (isSpellOnly(effect)) issue(SPELL_ONLY);
+      else if (effect.kind === 'exchange') issue(SPELL_ONLY);
+      else if (effect.kind === 'charge' && !script.sacrifice) issue(CHARGE_ONCE);
       else if (effect.kind === 'repeat') issue(REPEAT_ONLY);
       else script.use.push(effect);
       continue;
@@ -860,6 +888,10 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
     const targets = new Set(script.effects.map(siegeEffectTarget));
     if (targets.has('foe') && targets.has('own')) {
       script.issues.push(isEnchantment ? 'an enchantment is a boon or a curse — not both' : 'a spell cannot target both sides');
+    }
+    // one target a card: a fallen creature is not a standing one
+    if (targets.has('fallen') && (targets.has('foe') || targets.has('own'))) {
+      script.issues.push('a spell cannot target a fallen creature and a standing one');
     }
   }
   cache.set(key, script);
@@ -898,7 +930,7 @@ export function siegeTextLines(card: { types: string[]; subTypes?: string[]; rul
   const isPactLine = (line: string): boolean => isCreature && /^pact:/i.test(line);
   return [
     // a PACT is part of the cost — it is read first, with what it asks
-    ...(script.pact ? [{ head: `Pact: ${FACTION_LABEL[script.pact] ?? script.pact}`, rule: siegePactRule(script.pact) }] : []),
+    ...(script.pact ? [{ head: `Pact: ${SIEGE_FACTION_LABEL[script.pact] ?? script.pact}`, rule: siegePactRule(script.pact) }] : []),
     // a Legendary Effect says what it is before what it does
     ...(isSiegeLegendary({ types: card.types, subTypes: card.subTypes ?? [] }) ? [{ head: SIEGE_LEGENDARY, rule: SIEGE_LEGENDARY_RULE }] : []),
     ...[...keywords].map((k) => ({
