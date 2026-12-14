@@ -401,11 +401,21 @@ export interface SiegeInForce {
   /** The battle day it was gained — it counts from the next dawn. */
   day: number;
   amount: number;
+  /** WHAT lasts: absent — the city gives `amount` more mana each day (the
+   *  ramp); `forge` — its owner's artifacts cost `amount` less. */
+  what?: 'forge';
   /** How: a `legendary` effect (a spell that stays in force — one per
    *  player), a plain `spell` (none in our set: a spell whose effect
    *  lasts is a Legendary Effect), a creature's `arrival`, `fallen` or `breach` line, its
    *  `ability`, or an `artifact`'s use. */
   via: 'legendary' | 'spell' | 'arrival' | 'fallen' | 'breach' | 'ability' | 'artifact';
+}
+
+/** What `userId`'s artifacts (and equipment) cost LESS to cast right now —
+ *  the forges in force for them (a Legendary Effect: one at a time). The
+ *  engine, the pilot and the read models all price an artifact with it. */
+export function siegeArtifactDiscount(state: Pick<SiegeState, 'inForce'>, userId: string): number {
+  return state.inForce.reduce((sum, f) => sum + (f.userId === userId && f.what === 'forge' ? f.amount : 0), 0);
 }
 
 export interface SiegeCityInput {
@@ -990,6 +1000,9 @@ export function siegeEffectForRole(effect: SiegeEffect, defending: boolean): str
       // it is laid before the opponent's turn of the SAME day — the
       // defender's turn is the day's last
       return defending ? 'the attacker casts nothing more today' : null;
+    case 'forge':
+    case 'rewind':
+      return defending ? SIEGE_NO_ARTIFACT : null;
   }
 }
 
@@ -1002,6 +1015,9 @@ export interface SiegeBoardNow {
    *  count) — a fetch and the exchange need one; not given, they are not
    *  judged. */
   sideboards?: Record<string, number>;
+  /** How many artifacts of each side were USED today and still stand
+   *  (user id → count) — a rewind needs one; not given, it is not judged. */
+  artifactsUsed?: Record<string, number>;
 }
 
 /**
@@ -1037,6 +1053,8 @@ export function siegeEffectRefusal(
     if ((effect.kind === 'fetch' || effect.kind === 'exchange') && board?.sideboards && !(board.sideboards[actorId]! > 0)) return 'your sideboard is empty';
     // the charge needs a host
     if (effect.kind === 'charge' && board && !board.host.some((c) => !c.dead && c.userId === actorId)) return 'no host to charge';
+    // a rewind needs an artifact that was used today
+    if (effect.kind === 'rewind' && board?.artifactsUsed && !(board.artifactsUsed[actorId]! > 0)) return 'no artifact of yours was used today';
     return null;
   }
   if (side === 'fallen') {
@@ -1325,6 +1343,9 @@ export function resolveSiegeDay(
     day: input.day,
     host: [...board.values()].map((c) => c.base),
     sideboards: Object.fromEntries([attackerUserId, defenderUserId].map((id) => [id, siegeHandNow(state, id, input.rosters?.[id]).sideboard.length])),
+    artifactsUsed: Object.fromEntries(
+      [attackerUserId, defenderUserId].map((id) => [id, state.artifacts.filter((a) => a.userId === id && !a.gone && a.usedDay === input.day).length]),
+    ),
   });
 
   /** A hand card was cast (paid) — the exchange leaves it where it is. */
@@ -1589,7 +1610,8 @@ export function resolveSiegeDay(
     const old = state.inForce.filter((f) => f.userId === actor && f.via === 'legendary');
     if (old.length > 0) {
       state.inForce = state.inForce.filter((f) => !old.includes(f));
-      state.income[actor] = (state.income[actor] ?? 0) - old.reduce((sum, f) => sum + f.amount, 0);
+      // a ramp is taken back from the city; a forge simply is no longer in force
+      state.income[actor] = (state.income[actor] ?? 0) - old.reduce((sum, f) => sum + (f.what ? 0 : f.amount), 0);
       emit('strengthened', `replaces ${old[0]!.name ?? 'the Legendary Effect'} — a player has one Legendary Effect in force`);
     }
     legendary = card;
@@ -1746,6 +1768,22 @@ export function resolveSiegeDay(
         );
         emit('strengthened', `${siegeEffectSummary(effect)} — from tomorrow`);
         return;
+      case 'forge':
+        // CHEAPER ARTIFACTS — in force from now on, for the week
+        state.inForce.push(
+          legendary
+            ? { userId: actor, cardId: legendary.id, name: legendary.name, day: input.day, amount: effect.amount, what: 'forge', via: 'legendary' }
+            : { userId: actor, cardId: tokenKey[0], day: input.day, amount: effect.amount, what: 'forge', via: inForceVia(tokenKey[1]) },
+        );
+        emit('strengthened', siegeEffectSummary(effect));
+        return;
+      case 'rewind': {
+        // every artifact of mine that was used today is ready again
+        const used = state.artifacts.filter((a) => a.userId === actor && !a.gone && a.usedDay === input.day);
+        for (const artifact of used) artifact.usedDay = null;
+        emit('strengthened', `${used.length === 1 ? `${used[0]!.name ?? 'an artifact'} is` : `${used.length} artifacts are`} ready again`);
+        return;
+      }
       case 'aura': {
         // the sweeper — every standing attacker shrinks for the day, at once
         emit('wounded', siegeEffectSummary(effect));
@@ -2028,7 +2066,7 @@ export function resolveSiegeDay(
         push('fizzled', 'already on the board');
         continue;
       }
-      if (!pay(play.userId, play.card)) {
+      if (!pay(play.userId, play.card, -siegeArtifactDiscount(state, play.userId))) {
         push('fizzled', 'unaffordable — the mana ran dry');
         continue;
       }
@@ -2067,7 +2105,7 @@ export function resolveSiegeDay(
         push('fizzled', 'no creature of mine there — the equipment is not cast');
         continue;
       }
-      if (!pay(play.userId, play.card)) {
+      if (!pay(play.userId, play.card, -siegeArtifactDiscount(state, play.userId))) {
         push('fizzled', 'unaffordable — the mana ran dry');
         continue;
       }

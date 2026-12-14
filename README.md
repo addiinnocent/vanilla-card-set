@@ -1,13 +1,13 @@
 # Vanilla card set — printed card faces
 
 The finished card faces of the **Vanilla** set and its first expansion,
-**Power Scale**: 481 cards across five factions, built on the libre
+**Power Scale**: 497 cards across five factions, built on the libre
 card game [Arcmage](https://arcmage.org).
 
 | Set | Cards | What it is |
 | --- | --- | --- |
 | Vanilla | 450 | The base set |
-| Power Scale | 31 | An expansion played with Vanilla — the strong cards with a price: five Legendary Conquerors (creatures of two colours, whose cost needs one mana of a second faction — a *Pact*), the eight artifacts that give mana and eight dear ones at four to six mana, the three time spells (Faction Recall, Fast Walk, Time Wheel), the Mire Manticore, the Burning Arrow, and five hate spells — one per faction, each a destroy for one other faction's creatures |
+| Power Scale | 47 | An expansion played with Vanilla — the strong cards with a price: five Legendary Conquerors (creatures of two colours, whose cost needs one mana of a second faction — a *Pact*), the eight artifacts that give mana and eight dear ones at four to six mana, the three time spells (Faction Recall, Fast Walk, Time Wheel), the Mire Manticore, the Burning Arrow, five hate spells — one per faction, each a destroy for one other faction's creatures — eleven cards that play an old Magic card on a mechanic of the base set, and five that help a slow artifact land earlier or pay more |
 
 Every face carries its set: the set's symbol at the end of the type bar
 (a tower for Vanilla, a pair of scales for Power Scale) and its name beside
@@ -18,7 +18,7 @@ the faction's.
 **The finished cards are in [`print/`](print), one folder per set:**
 
 - [`print/vanilla/`](print/vanilla) — the 450 cards of the base set
-- [`print/power-scale/`](print/power-scale) — the 31 cards of the expansion
+- [`print/power-scale/`](print/power-scale) — the 47 cards of the expansion
 
 A card is two files named by its id: `<id>.webp` is the full face,
 `<id>.s.webp` the small tile. To find a card by name, look it up in

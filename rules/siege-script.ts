@@ -80,6 +80,9 @@
  *   Your host hits the castle now.                    (attacker — the CHARGE:
  *                                                      an extra hit, before dusk)
  *   Your opponent's spells cost N more today.         (attacker — a TOLL)
+ *   Your artifacts cost N less.                       (attacker — a FORGE; it
+ *                                                      lasts: a Legendary Effect)
+ *   Your artifacts can be used again today.           (attacker — a REWIND)
  *   Cast the last spell you cast this week again, for free.   (a creature's
  *                                                      ability only — the REPEAT)
  *   Target creature hits the castle now.              (own — one creature's charge)
@@ -214,6 +217,11 @@ export type SiegeEffect =
   /** A TOLL — my opponent's spells cost more for the rest of today (the
    *  attacker's: it is laid before the defender's turn). */
   | { kind: 'toll'; amount: number }
+  /** A FORGE — my artifacts cost less, for the week: a LASTING effect, so
+   *  a Legendary Effect's line (like the ramp). */
+  | { kind: 'forge'; amount: number }
+  /** A REWIND — my artifacts that were used today can be used again. */
+  | { kind: 'rewind' }
   /** THE REPEAT — the last spell or event I cast this week resolves
    *  again, unpaid. A creature's `Once:` ability only. */
   | { kind: 'repeat' }
@@ -394,6 +402,8 @@ export const SIEGE_EFFECT_TEMPLATES: { text: string; target: SiegeTarget; note: 
   { text: 'Exchange your hand with your sideboard.', target: 'none', note: 'the EXCHANGE, both roles — every card of the hand not cast yet goes to the sideboard, the whole sideboard comes to hand; for this week only. Card advantage when the hand is nearly empty. One card in the set; nothing without a sideboard' },
   { text: 'Your host hits the castle now.', target: 'none', note: 'attacker only — the CHARGE: every creature that would hit at dusk hits at once (the city\'s moat, pass, palisade, calm and ward apply), and again at dusk. No Breach, no thorns. A second dusk: rare, and never cheap for what it does' },
   { text: 'Your opponent\'s spells cost 1 more today.', target: 'none', note: 'attacker only — a TOLL: every spell the defender casts for the rest of the day costs N more (tolls add up; never a creature or an artifact). An artifact\'s line' },
+  { text: 'Your artifacts cost 1 less.', target: 'none', note: 'attacker only — a FORGE: it LASTS, so it is a Legendary Effect\'s line (the caster\'s one slot — instead of a ramp, never beside one). Every artifact and equipment I cast costs N less, from the cast on' },
+  { text: 'Your artifacts can be used again today.', target: 'none', note: 'attacker only — a REWIND: every artifact of mine that was used today is ready again (not equipment, not a creature\'s ability). One more use, once: a spell line or an artifact\'s "Sacrifice:"' },
   { text: 'Target creature hits the castle now.', target: 'own', note: 'attacker only — the charge for ONE creature: it hits at once as it would at dusk, and again at dusk. Strong on a big body: an ability used once, or a dear spell' },
   { text: 'Return target creature to your hand.', target: 'own', note: 'attacker only — one of MY creatures comes back with its card, to be cast (and paid) again: its Arrival once more, or out of a sweeper\'s way. Counters and attached enchantments are lost' },
   { text: 'Return target fallen creature to your hand.', target: 'fallen', note: 'attacker only — it aims at one of MY DEAD creatures on the board (never a token): its card is in hand again, to be cast and paid once more' },
@@ -525,6 +535,9 @@ function parseEffect(t: string): SiegeEffect | null {
   if (t === 'your host hits the castle now') return { kind: 'charge' };
   m = t.match(/^your opponent['’]s spells cost (\d+) more today$/);
   if (m) return { kind: 'toll', amount: Number(m[1]) };
+  m = t.match(/^your artifacts cost (\d+) less$/);
+  if (m) return { kind: 'forge', amount: Number(m[1]) };
+  if (t === 'your artifacts can be used again today') return { kind: 'rewind' };
   if (t === 'cast the last spell you cast this week again, for free') return { kind: 'repeat' };
   if (t === 'target creature hits the castle now') return { kind: 'strike' };
   if (t === 'return target creature to your hand') return { kind: 'withdraw' };
@@ -562,6 +575,12 @@ const SPELL_ONLY = 'a fetch, the exchange and the charge are cast — a spell li
 /** An ARTIFACT may hold a fetch (a card a day is its whole use) and — by
  *  `Sacrifice:` alone — the charge: one extra hit, never one every day. */
 const CHARGE_ONCE = 'an artifact charges once — the charge is a "Sacrifice:" line, never a "Use:"';
+/** A FORGE lasts — it is a Legendary Effect's line, never a creature's or
+ *  an artifact's. */
+const FORGE_ONLY = 'cheaper artifacts last — a Legendary Effect\'s line only';
+/** A REWIND is one more use, once: a spell's line or an artifact's
+ *  `Sacrifice:` — never a `Use:` (two uses every day) or a creature's. */
+const REWIND_ONCE = 'a rewind is one more use, once — a spell line or an artifact\'s "Sacrifice:" only';
 
 const REPEAT_ONLY = 'the repeat is a creature\'s ability — a "Once:", "Use:" or "Sacrifice:" line only';
 
@@ -633,6 +652,10 @@ export function siegeEffectSummary(effect: SiegeEffect): string {
       return 'your host hits the castle now';
     case 'toll':
       return `the opponent's spells cost ${effect.amount} more today`;
+    case 'forge':
+      return `your artifacts cost ${effect.amount} less`;
+    case 'rewind':
+      return 'your artifacts can be used again today';
     case 'repeat':
       return 'the last spell you cast is cast again, for free';
     case 'strike':
@@ -703,8 +726,9 @@ export function isSiegeLegendary(card: { types: string[]; subTypes: string[] }):
   return card.subTypes.includes(SIEGE_LEGENDARY) && !card.types.includes('Creature') && !card.types.includes('City') && !card.types.includes('Artifact');
 }
 
-/** The lasting effects a Legendary Effect may carry (today: the ramp). */
-export const isSiegeLegendaryEffect = (effect: SiegeEffect): boolean => effect.kind === 'income';
+/** The lasting effects a Legendary Effect may carry: the ramp, and the
+ *  forge (cheaper artifacts). */
+export const isSiegeLegendaryEffect = (effect: SiegeEffect): boolean => effect.kind === 'income' || effect.kind === 'forge';
 
 /** What is wrong with a card as a Legendary Effect, or as a spell that is
  *  none: a lasting ramp on a spell IS a Legendary Effect, and a Legendary
@@ -716,7 +740,7 @@ export function siegeLegendaryIssue(card: { types: string[]; subTypes: string[];
   const { effects } = siegeScriptOf(card);
   const lasting = effects.filter(isSiegeLegendaryEffect);
   if (isSiegeLegendary(card)) {
-    return effects.length > 0 && lasting.length === effects.length ? null : 'a Legendary Effect carries only lasting effects ("Your city gives N more mana each day.")';
+    return effects.length > 0 && lasting.length === effects.length ? null : 'a Legendary Effect carries only lasting effects ("Your city gives N more mana each day.", "Your artifacts cost N less.")';
   }
   return lasting.length > 0 ? 'a spell whose effect lasts is a Legendary Effect' : null;
 }
@@ -779,6 +803,8 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
         else if (siegeEffectTarget(effect) === 'foe') issue('a creature\'s ability cannot target an enemy creature — only the attacker has creatures');
         else if (effect.kind === 'neutralise') issue('a counterspell is cast — a spell line or an Arrival');
         else if (effect.kind === 'exchange' || effect.kind === 'charge') issue(SPELL_ONLY);
+        else if (effect.kind === 'forge') issue(FORGE_ONLY);
+        else if (effect.kind === 'rewind') issue(REWIND_ONCE);
         else if (script.head) issue('a creature has one ability');
         else {
           script.ability.push(effect);
@@ -804,6 +830,8 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
         else if (siegeEffectTarget(effect) !== 'none') issue(when === 'arrival' ? 'an arrival cannot target' : `a ${when} line cannot target`);
         else if (effect.kind === 'neutralise' && when !== 'arrival') issue('a counterspell is cast — a spell line or an Arrival');
         else if (isSpellOnly(effect)) issue(SPELL_ONLY);
+        else if (effect.kind === 'forge') issue(FORGE_ONLY);
+        else if (effect.kind === 'rewind') issue(REWIND_ONCE);
         else if (effect.kind === 'repeat') issue(REPEAT_ONLY);
         else script[when].push(effect);
         continue;
@@ -853,6 +881,8 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
       else if (effect.kind === 'neutralise') issue('a counterspell is cast — a spell line or an Arrival');
       else if (effect.kind === 'exchange') issue(SPELL_ONLY);
       else if (effect.kind === 'charge' && !script.sacrifice) issue(CHARGE_ONCE);
+      else if (effect.kind === 'forge') issue(FORGE_ONLY);
+      else if (effect.kind === 'rewind' && !script.sacrifice) issue(REWIND_ONCE);
       else if (effect.kind === 'repeat') issue(REPEAT_ONLY);
       else script.use.push(effect);
       continue;
