@@ -6,7 +6,8 @@
  *
  * Adding one: a fresh guid, the artwork as `card-assets/art/<guid>.webp`
  * (800px wide; the original beside the others in `card-assets/originals`),
- * then `pnpm --filter @mp/server card:render` — every card is in the
+ * then `pnpm --filter @mp/server card:render` — the face is printed into
+ * its set's folder (`printPaths`) — every card is in the
  * Vanilla set (card-sets.ts).
  * The credit lines are printed as given — an own artwork carries no
  * Arcmage licence.
@@ -21,6 +22,22 @@ export type OwnCard = ArcmageSnapshotCard & {
   /** The card set it belongs to (card-sets.ts) — Vanilla when it names none. */
   set?: string;
 };
+
+/** The set of a card that names none — the base set (card-sets.ts). */
+export const BASE_SET = 'vanilla';
+
+/** Where a card's printed face lies in the image store: a folder per set
+ *  (`print/<set>/<guid>.webp`, the tile `.s.webp`) — `card:render` files
+ *  the prints the same way (docs/feat/card-print.md). */
+export const printPaths = (guid: string, set: string = BASE_SET): { imageSmall: string; imageNormal: string } => ({
+  imageSmall: `print/${set}/${guid}.s.webp`,
+  imageNormal: `print/${set}/${guid}.webp`,
+});
+
+/** An own card is written without its print paths — `withPrint` adds them
+ *  from its set. */
+const NO_PRINT = { imageSmall: '', imageNormal: '' };
+const withPrint = (card: OwnCard): OwnCard => ({ ...card, ...printPaths(card.guid, card.set) });
 
 /** The gem chests — one artifact per faction, each a steady mana of its
  *  colour: used once a day, every day, it adds 1 to the day's pool. They
@@ -49,8 +66,7 @@ const artifact = (guid: string, name: string, cost: number, rarity: Rarity, rule
   flavorText,
   artist: '',
   artworkLicensor: '',
-  imageSmall: `print/${guid}.s.webp`,
-  imageNormal: `print/${guid}.webp`,
+  ...NO_PRINT,
   imageArt: `art/${guid}.webp`,
 });
 
@@ -74,8 +90,7 @@ const nobleSpell = (guid: string, name: string, cost: number, ruleText: string, 
   flavorText,
   artist: '',
   artworkLicensor: '',
-  imageSmall: `print/${guid}.s.webp`,
-  imageNormal: `print/${guid}.webp`,
+  ...NO_PRINT,
   imageArt: `art/${guid}.webp`,
 });
 
@@ -108,12 +123,11 @@ const conqueror = (
   flavorText,
   artist: '',
   artworkLicensor: '',
-  imageSmall: `print/${guid}.s.webp`,
-  imageNormal: `print/${guid}.webp`,
+  ...NO_PRINT,
   imageArt: `art/${guid}.webp`,
 });
 
-export const OWN_CARDS: OwnCard[] = [
+const OWN_CARD_LIST: OwnCard[] = [
   {
     guid: '6eecf39b-86b7-4312-a61b-b84f731cd25a',
     name: 'Black Tulip',
@@ -132,8 +146,7 @@ export const OWN_CARDS: OwnCard[] = [
     flavorText: 'It blooms for one dusk, and every banner wants it.',
     artist: '',
     artworkLicensor: '',
-      imageSmall: 'print/6eecf39b-86b7-4312-a61b-b84f731cd25a.s.webp',
-    imageNormal: 'print/6eecf39b-86b7-4312-a61b-b84f731cd25a.webp',
+  ...NO_PRINT,
     imageArt: 'art/6eecf39b-86b7-4312-a61b-b84f731cd25a.webp',
   },
   gemChest('a4aed195-d91c-40b9-93c0-6926539f82fd', 'Ruby Chest', 'Red Banner', 'Raiders count their wealth in red.'),
@@ -168,8 +181,7 @@ export const OWN_CARDS: OwnCard[] = [
     flavorText: 'The marsh grew wings before it grew a conscience.',
     artist: '',
     artworkLicensor: '',
-    imageSmall: 'print/02db7dfc-f471-4dde-83b6-45b4cc1cf7da.s.webp',
-    imageNormal: 'print/02db7dfc-f471-4dde-83b6-45b4cc1cf7da.webp',
+  ...NO_PRINT,
     imageArt: 'art/02db7dfc-f471-4dde-83b6-45b4cc1cf7da.webp',
   },
   // the first SPELL of our own — a Red Banner arrow with a line for each
@@ -192,8 +204,7 @@ export const OWN_CARDS: OwnCard[] = [
     flavorText: 'It does not ask what it lands on.',
     artist: '',
     artworkLicensor: '',
-    imageSmall: 'print/da068ea6-c8d8-41b6-a0dc-e86350bfa7fe.s.webp',
-    imageNormal: 'print/da068ea6-c8d8-41b6-a0dc-e86350bfa7fe.webp',
+  ...NO_PRINT,
     imageArt: 'art/da068ea6-c8d8-41b6-a0dc-e86350bfa7fe.webp',
   },
   // the three TIME spells — House of Nobles, rare, one, two and three mana:
@@ -242,11 +253,13 @@ export const OWN_CARDS: OwnCard[] = [
     flavorText: 'The Legion does not bury its dead. It files them.',
     artist: '',
     artworkLicensor: '',
-    imageSmall: 'print/e1b16d4e-b6b7-466e-a4af-9a62eb42909f.s.webp',
-    imageNormal: 'print/e1b16d4e-b6b7-466e-a4af-9a62eb42909f.webp',
+  ...NO_PRINT,
     imageArt: 'art/e1b16d4e-b6b7-466e-a4af-9a62eb42909f.webp',
   },
 ];
+
+/** Our own cards, each with the print of its set. */
+export const OWN_CARDS: OwnCard[] = OWN_CARD_LIST.map(withPrint);
 
 /**
  * The GENERAL token card — the card behind every token whose kind has no
@@ -254,7 +267,7 @@ export const OWN_CARDS: OwnCard[] = [
  * Falcon. It belongs to no faction and prints no body — the token's stats
  * are the board's to tell. In the set and printed, never in the pool.
  */
-export const TOKEN_CARD: OwnCard = {
+export const TOKEN_CARD: OwnCard = withPrint({
   guid: '143a0e89-58db-4945-8302-cbe155fe4dc1',
   name: 'Reinforcements',
   faction: 'none',
@@ -271,10 +284,9 @@ export const TOKEN_CARD: OwnCard = {
   flavorText: 'Nobody asked their names. They came anyway.',
   artist: '',
   artworkLicensor: '',
-  imageSmall: 'print/143a0e89-58db-4945-8302-cbe155fe4dc1.s.webp',
-  imageNormal: 'print/143a0e89-58db-4945-8302-cbe155fe4dc1.webp',
+  ...NO_PRINT,
   imageArt: 'art/143a0e89-58db-4945-8302-cbe155fe4dc1.webp',
-};
+});
 
 const OWN_BY_GUID = new Map([...OWN_CARDS, TOKEN_CARD].map((card) => [card.guid, card]));
 

@@ -11,7 +11,20 @@ card game [Arcmage](https://arcmage.org).
 
 Every face carries its set: the set's symbol at the end of the type bar
 (a tower for Vanilla, a pair of scales for Power Scale) and its name beside
-the faction's. `cards.json` and `CARDS.md` name each card's set.
+the faction's.
+
+## Find a card
+
+**The finished cards are in [`print/`](print), one folder per set:**
+
+- [`print/vanilla/`](print/vanilla) — the 452 cards of the base set
+- [`print/power-scale/`](print/power-scale) — the 16 cards of the expansion
+
+A card is two files named by its id: `<id>.webp` is the full face,
+`<id>.s.webp` the small tile. To find a card by name, look it up in
+[`CARDS.md`](CARDS.md) — every card with its set, faction, type and artist,
+and a link to its face — or in `cards.json`, which holds the same list for
+programs (`set`, `file` and `tile` give the folder and the two files).
 
 Each card is one picture, drawn by code from the card's data and its
 artwork: the name, the cost, the type line, the rules text, attack and
@@ -23,10 +36,10 @@ defence (or a city's wall), and the artist and licence credit.
 
 | Path | What it holds |
 | --- | --- |
-| `print/<id>.webp` | The full card face, 630×880 |
-| `print/<id>.s.webp` | The small tile, 252×352 |
+| `print/<set>/<id>.webp` | The full card face, 630×880 — `<set>` is `vanilla` or `power-scale` |
+| `print/<set>/<id>.s.webp` | The small tile, 252×352 |
 | `print/manifest.json` | A hash per card, used to tell which faces are out of date |
-| `cards.json`, `CARDS.md` | Every card's id, name, set, faction, type, cost, artist and artwork source |
+| `cards.json`, `CARDS.md` | The card index: every card's id, name, set, faction, type, cost, artist and artwork source, and where its face is |
 | `art/` | The artwork of each card, without the frame |
 | `backdrops/` | The parchment behind cut-out artwork, one per faction |
 | `data/` | The card data: the Arcmage snapshot, this project's rules texts, its own cards, and the sets |
@@ -37,7 +50,7 @@ defence (or a city's wall), and the artist and licence credit.
 | `docs/vanilla-card-set.pdf` | The set on two pages: what is open, how a card is made, where it comes from |
 | `docs/pages/` | Every page of the two PDFs as a picture (PNG, 1588×2246) |
 
-The whole `print` folder is also attached to each release as one download,
+The whole `print` folder — both sets — is also attached to each release as one download,
 `print.zip`.
 
 ## Play at a table
