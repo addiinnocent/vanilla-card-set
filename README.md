@@ -1,13 +1,13 @@
 # Vanilla card set — printed card faces
 
 The finished card faces of the **Vanilla** set and its first expansion,
-**Power Scale**: 468 cards across five factions, built on the libre
+**Power Scale**: 481 cards across five factions, built on the libre
 card game [Arcmage](https://arcmage.org).
 
 | Set | Cards | What it is |
 | --- | --- | --- |
-| Vanilla | 452 | The base set |
-| Power Scale | 16 | An expansion played with Vanilla — the strong cards with a price: five Legendary Conquerors (creatures of two colours, whose cost needs one mana of a second faction — a *Pact*), the eight artifacts that give mana, and the three time spells (Faction Recall, Fast Walk, Time Wheel) |
+| Vanilla | 450 | The base set |
+| Power Scale | 31 | An expansion played with Vanilla — the strong cards with a price: five Legendary Conquerors (creatures of two colours, whose cost needs one mana of a second faction — a *Pact*), the eight artifacts that give mana and eight dear ones at four to six mana, the three time spells (Faction Recall, Fast Walk, Time Wheel), the Mire Manticore, the Burning Arrow, and five hate spells — one per faction, each a destroy for one other faction's creatures |
 
 Every face carries its set: the set's symbol at the end of the type bar
 (a tower for Vanilla, a pair of scales for Power Scale) and its name beside
@@ -17,8 +17,8 @@ the faction's.
 
 **The finished cards are in [`print/`](print), one folder per set:**
 
-- [`print/vanilla/`](print/vanilla) — the 452 cards of the base set
-- [`print/power-scale/`](print/power-scale) — the 16 cards of the expansion
+- [`print/vanilla/`](print/vanilla) — the 450 cards of the base set
+- [`print/power-scale/`](print/power-scale) — the 31 cards of the expansion
 
 A card is two files named by its id: `<id>.webp` is the full face,
 `<id>.s.webp` the small tile. To find a card by name, look it up in
