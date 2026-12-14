@@ -21,7 +21,7 @@
  * (docs/feat/card-sets.md).
  */
 import { SIEGE_CARDS } from './card-texts.js';
-import { OWN_CARDS } from './own-cards.js';
+import { BASE_SET, OWN_CARDS } from './own-cards.js';
 import type { ArcmageSnapshotCard } from './arcmage-cards.js';
 
 export interface CardSet {
@@ -37,7 +37,7 @@ export interface CardSet {
 
 /** Vanilla's symbol: a tower of the wall. */
 export const VANILLA: CardSet = {
-  code: 'vanilla',
+  code: BASE_SET,
   name: 'Vanilla',
   icon: 'M5 22 V10 H3 V3 H7 V6 H10 V3 H14 V6 H17 V3 H21 V10 H19 V22 H14 V16 A2 2 0 0 0 10 16 V22 Z',
 };

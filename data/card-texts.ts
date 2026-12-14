@@ -33,7 +33,7 @@
  * ATTRIBUTIONS.md.
  */
 import { ARCMAGE_SNAPSHOT, type ArcmageSnapshotCard } from './arcmage-cards.js';
-import { OWN_CARDS, TOKEN_CARD } from './own-cards.js';
+import { OWN_CARDS, TOKEN_CARD, printPaths } from './own-cards.js';
 
 export interface CardText {
   /** Arcmage snapshot guid. */
@@ -543,8 +543,8 @@ export const SIEGE_CARDS: ArcmageSnapshotCard[] = [...ARCMAGE_SNAPSHOT.map((card
     ...card,
     ...(own?.type ? RETYPED[own.type] : {}),
     ruleText: own?.text ?? '',
-    imageSmall: `print/${card.guid}.s.webp`,
-    imageNormal: `print/${card.guid}.webp`,
+    // an Arcmage card is the base set's — its print lies in that folder
+    ...printPaths(card.guid),
     attack: own?.attack != null ? String(own.attack) : card.attack,
     defense: own?.defense != null ? String(own.defense) : card.defense,
     cost: own?.cost ?? card.cost,
