@@ -686,6 +686,8 @@ export function siegePoolAtStart(day: number, city?: Faction | null, income = 0)
  *     longest;
  *   - ARTIFACT mana pays for an artifact only, and goes before everything
  *     else there (it is the narrowest); no other card can touch it;
+ *   - a PACT card (card-script.md) needs one mana of its pact's faction
+ *     as well — two colours in one cost; wild mana stands in for either;
  *   - a card that costs 0 is free and sets nothing;
  *   - `extra` changes the print's cost for this cast: a RANGED target's
  *     surcharge, a city's discount (negative) or tax — never below 0.
@@ -699,7 +701,18 @@ export function siegePay(card: SiegeCard, pool: SiegePool, extra = 0): boolean {
     const coloured = new Map<Faction, number>();
     for (const [key, amount] of pool) if (key !== SIEGE_OPEN_MANA && key !== SIEGE_ARTIFACT_MANA) coloured.set(key, amount);
     if (open > 0) coloured.set(faction, (coloured.get(faction) ?? 0) + open);
-    if (!payCards([card], coloured)) return false;
+    // a PACT: one unit in the second colour (wild stands in), paid first —
+    // the rest is the card's own loyalty and its generic part
+    const pact = siegeScriptOf(card).pact;
+    if (pact) {
+      const from: Faction | null = (coloured.get(pact) ?? 0) > 0 ? pact : (coloured.get('none') ?? 0) > 0 ? 'none' : null;
+      if (!from) return false;
+      const rest = new Map(coloured);
+      rest.set(from, rest.get(from)! - 1);
+      if (!payCards([{ ...card, cost: card.cost - 1 }], rest)) return false;
+      coloured.clear();
+      for (const [key, amount] of rest) coloured.set(key, amount);
+    } else if (!payCards([card], coloured)) return false;
     // a faction card never draws on artifact mana — it stays as it was
     const forArtifacts = pool.get(SIEGE_ARTIFACT_MANA);
     pool.clear();
@@ -948,6 +961,7 @@ export function siegeEffectForRole(effect: SiegeEffect, defending: boolean): str
     case 'strike':
     case 'withdraw':
     case 'raise':
+    case 'revive':
       return defending ? SIEGE_NO_HOST : null;
     case 'charge':
       return defending ? SIEGE_NO_HOST : null;
@@ -995,7 +1009,7 @@ export function siegeEffectRefusal(
     // a fetch and the exchange need a sideboard with a card in it
     if ((effect.kind === 'fetch' || effect.kind === 'exchange') && board?.sideboards && !(board.sideboards[actorId]! > 0)) return 'your sideboard is empty';
     // a creature to raise: one of mine that fell (a token has no card)
-    if (effect.kind === 'raise' && board && !board.host.some((c) => c.dead && c.userId === actorId && !isSiegeTokenId(c.cardId))) {
+    if ((effect.kind === 'raise' || effect.kind === 'revive') && board && !board.host.some((c) => c.dead && c.userId === actorId && !isSiegeTokenId(c.cardId))) {
       return 'no fallen creature of yours';
     }
     // the charge needs a host
@@ -1848,6 +1862,32 @@ export function resolveSiegeDay(
         state.creatures = state.creatures.filter((c) => c !== fallen.base);
         returned.push(fallen.base.cardId);
         emit('returned', `${nameOf(fallen)} returns to its owner's hand`, fallen.base.cardId);
+        return;
+      }
+      case 'revive': {
+        // the creature of mine that fell last stands again, where it fell:
+        // its body as the board has it (counters kept), healed, free of
+        // the day's effects. It does not arrive — no Arrival, no strike.
+        const fallen = [...board.values()].filter((c) => c.dead && c.base.userId === actor && !c.base.token).at(-1);
+        if (!fallen) return;
+        fallen.dead = false;
+        fallen.base.dead = false;
+        fallen.attack = fallen.base.attack;
+        fallen.defence = fallen.base.defence;
+        fallen.frozen = false;
+        fallen.doomed = false;
+        fallen.shield = false;
+        // … as a creature that joins: the day's host buffs, and the swarm
+        for (const b of buffs.get(actor) ?? []) {
+          if (matchesSubTypes(fallen.base, b.subTypes)) {
+            fallen.attack += b.attack;
+            fallen.defence += b.defence;
+          }
+        }
+        for (const s of swarming(actor, fallen.base.cardId)) s.attack += 1;
+        if (fallen.base.keywords.includes('swarm')) fallen.attack += hostSize(actor, fallen.base.cardId);
+        touch(fallen, 'strengthened');
+        emit('strengthened', `${nameOf(fallen)} stands again — ${fallen.attack}/${fallen.defence}`, fallen.base.cardId);
         return;
       }
       case 'attach':

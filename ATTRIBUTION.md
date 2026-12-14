@@ -28,9 +28,11 @@ Arcmage's card frames (CC BY-SA 4.0, Arcmage / wtactics.org).
 
 ## This project's own cards
 
-Ten cards are not Arcmage cards: Black Tulip, Ruby Chest, Sapphire Chest,
-Emerald Chest, Pearl Chest, Jet Chest, Luna Ring, Faction Signet, Mire
-Manticore and Reinforcements. Their artwork has no artist or licence
+Twenty cards are not Arcmage cards: Black Tulip, Ruby Chest, Sapphire
+Chest, Emerald Chest, Pearl Chest, Jet Chest, Luna Ring, Faction Signet,
+Mire Manticore, Burning Arrow, Faction Recall, Fast Walk, Time Wheel,
+Resurrection, the five Legendary Conquerors (Red, Shadow, Beast, Blue,
+White) and Reinforcements. Their artwork has no artist or licence
 recorded yet. **To be completed before this repository is made public.**
 
 ## Rules texts and faces

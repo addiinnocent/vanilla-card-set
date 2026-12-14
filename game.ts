@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineGame, type Card, type FaceParts, type Proposal, type Review } from 'card-pipeline';
-import { DESIGNED_FACTIONS, SIEGE_CARDS, TOKEN_CARD, isOwnCard, isTokenCard, type ArcmageSnapshotCard } from './data/index.js';
+import { CARD_SETS, DESIGNED_FACTIONS, SIEGE_CARDS, TOKEN_CARD, cardSetOf, isOwnCard, isTokenCard, setOfCard, type ArcmageSnapshotCard } from './data/index.js';
 import {
   SIEGE_CITY_TEMPLATES,
   SIEGE_ABILITY_TEMPLATES,
@@ -24,6 +24,7 @@ import {
   isSiegePlayable,
   siegeScriptOf,
   siegeLegendaryIssue,
+  siegePactIssue,
   siegeTextLines,
   type Faction,
   type SiegeCard,
@@ -74,6 +75,7 @@ export function toPipelineCard(c: ArcmageSnapshotCard): Card {
     defense: numeric(c.defense),
     text: c.ruleText,
     art: resolve(assets, c.imageArt),
+    set: setOfCard(c.guid),
     // the artwork's licence asks for the artist, the source and the licence
     // on every copy; one of our own cards prints only what its record says
     credit: isOwnCard(c.guid)
@@ -129,6 +131,8 @@ export function reviewProposal(p: Proposal): Review {
     if (p.faction === 'none' && p.type !== 'Artifact') errors.push('only an artifact is Neutral — give the card a faction');
     const legendary = siegeLegendaryIssue(card);
     if (legendary) errors.push(legendary);
+    const pact = siegePactIssue(card);
+    if (pact) errors.push(pact);
     if (p.faction !== 'none' && p.type === 'Artifact') errors.push('an artifact is Neutral (faction none) — any mana pays for it');
     if (p.type === 'Creature') {
       if (p.attack == null || p.defense == null) errors.push('a creature needs attack and defense');
@@ -190,7 +194,7 @@ THE GAME. Two players a week: one ATTACKS, one DEFENDS a castle. Five battle day
 THE CARD SCRIPT. A card's rules text is written in a strict vocabulary and is executed literally by the game engine. One ability per line. Use ONLY the forms below, with their exact wording — change only the numbers, the keyword, the subtype, the faction and the token's stats and name. Any other sentence makes the card invalid. Do not add reminder text.
 
 Line forms by card type:
-- Creature: a keyword line ("Flying, First strike."), "Arrival: <effect>." (untargeted effects only, when it is cast). Rarely an ABILITY line, "Once: <ability>." — used from the board, free, one time (the abilities are listed below).
+- Creature: a keyword line ("Flying, First strike."), "Arrival: <effect>." (untargeted effects only, when it is cast). Rarely an ABILITY line, "Once: <ability>." — used from the board, free, one time (the abilities are listed below). Only when the request asks for a card of TWO COLOURS: a first line "Pact: <Faction>." naming ANOTHER faction than the card's own — one mana of its cost must be that faction's, which a city never gives, so the card is hard to cast and may be well past the curve for its cost (cost 2 or more).
 - Spell, Event: "<effect>." — one line per effect. All targeted effects of one card share a single target, so never mix enemy-target and own-target effects on one card. A spell whose effect LASTS ("Your city gives N more mana each day.") is a LEGENDARY EFFECT: type Spell with the sub-type "Legendary Effect", carrying only such lines. It stays in force for the week and a player has ONE at a time — a new one replaces it — so never count on two adding up.
 - Enchantment: a card that STAYS on the creature it is cast at, for as long as that creature stands (it is gone when the creature dies or leaves). Every line is a lasting effect from the list below, written "Enchanted creature <…>." — either boons for one of the attacker's own creatures, or curses the defender puts on an enemy creature; never both on one card. An enchantment has no one-day effects.
 - Artifact: an object that STAYS on its owner's board once cast (casting does nothing else) and is used from there, on the owner's turn, for free. It has exactly ONE ability, untargeted effects only: "Use: <effect>." (usable once a day, every day) or "Sacrifice: <effect>." (usable once — the artifact is gone). Further effects of the same ability follow as plain "<effect>." lines. An artifact is always Neutral (faction none — any mana pays for it), has no attack or defense, cannot be attacked or targeted, and is the only card that may cost 0. An EQUIPMENT is an artifact whose one ability is "Equip: Bearer <…>." with further "Bearer <…>." lines — boons only, from the lasting effects below: it is cast AT one of the attacker's creatures and stays on it; when its bearer dies it stays on the board and its owner moves it onto another creature for free, once a day. It cannot be removed, so it gives a little less than an enchantment of its cost; it costs at least 1.
@@ -255,10 +259,16 @@ export default defineGame({
   // the face: every keyword with its one-line rule, then the other lines
   textLines: (card) => siegeTextLines({ types: [card.type], subTypes: card.subTypes, ruleText: card.text }),
   face(card): FaceParts {
-    if (card.type === 'City') return { tag: 'CITY', badges: [{ label: 'WALL', value: String(card.defense ?? '–') }] };
+    // every card wears its set: the symbol on the type bar, the name
+    // beside the faction's — a proposal the set its file names (`set`),
+    // and Vanilla's when it names none
+    const { name, icon } = CARD_SETS.find((set) => set.code === card.set) ?? cardSetOf(card.id);
+    const mark = { name, icon };
+    if (card.type === 'City') return { mark, tag: 'CITY', badges: [{ label: 'WALL', value: String(card.defense ?? '–') }] };
     // a SHIFTING creature arrives as a rolled X/X — its print says X
     const shifting = /\bshifting\b/i.test(card.text);
     return {
+      mark,
       // a token has no cost — the pill takes the gem's place
       ...(TOKEN_IDS.has(card.id) ? { tag: 'TOKEN' } : { gem: card.cost == null ? '' : String(card.cost) }),
       // the general token card stands for a token of any body — it prints none
@@ -274,6 +284,8 @@ export default defineGame({
 
   brief: cardDesignBrief,
   review: reviewProposal,
+  // a token is made by an effect, never designed or cast — the gate is not for it
+  checkable: (card) => !TOKEN_IDS.has(card.id),
   fixedNotes(card) {
     if (card.type === 'Creature') return [`Its printed body is ${card.attack}/${card.defense}. Keep it unless the design truly needs a different body.`];
     if (card.type === 'City') return [`Its wall is ${card.defense}; attack is null. The text is one city bonus, or empty for a wall of 9 or more.`];

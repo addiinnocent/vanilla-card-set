@@ -2,3 +2,4 @@
 export * from './arcmage-cards.js';
 export * from './card-texts.js';
 export * from './own-cards.js';
+export * from './card-sets.js';

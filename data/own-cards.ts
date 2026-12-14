@@ -16,7 +16,11 @@ import type { ArcmageSnapshotCard } from './arcmage-cards.js';
 
 /** An own card names its rarity — Arcmage cards derive theirs from the
  *  cost curve (services/card-sets.ts), which says nothing about a free card. */
-export type OwnCard = ArcmageSnapshotCard & { rarity: Rarity };
+export type OwnCard = ArcmageSnapshotCard & {
+  rarity: Rarity;
+  /** The card set it belongs to (card-sets.ts) — Vanilla when it names none. */
+  set?: string;
+};
 
 /** The gem chests — one artifact per faction, each a steady mana of its
  *  colour: used once a day, every day, it adds 1 to the day's pool. They
@@ -25,10 +29,12 @@ export type OwnCard = ArcmageSnapshotCard & { rarity: Rarity };
 const gemChest = (guid: string, name: string, mana: string, flavorText: string): OwnCard =>
   artifact(guid, name, 0, 'rare', `Use: Gain 1 ${mana} mana today.`, flavorText);
 
-/** An artifact of our own — Neutral, no body, its one ability as the text. */
+/** An artifact of our own — Neutral, no body, its one ability as the text.
+ *  The relics of the POWER SCALE set (card-sets.ts). */
 const artifact = (guid: string, name: string, cost: number, rarity: Rarity, ruleText: string, flavorText: string): OwnCard => ({
   guid,
   name,
+  set: 'power-scale',
   faction: 'none',
   type: 'Artifact',
   typeLine: 'Artifact',
@@ -48,10 +54,12 @@ const artifact = (guid: string, name: string, cost: number, rarity: Rarity, rule
   imageArt: `art/${guid}.webp`,
 });
 
-/** A House of Nobles event of our own — rare, its lines as the text. */
+/** A House of Nobles event of our own — rare, its lines as the text.
+ *  The three time spells: the POWER SCALE set (card-sets.ts). */
 const nobleSpell = (guid: string, name: string, cost: number, ruleText: string, flavorText: string): OwnCard => ({
   guid,
   name,
+  set: 'power-scale',
   faction: 'houseOfNobles',
   type: 'Event',
   typeLine: 'Event',
@@ -71,10 +79,45 @@ const nobleSpell = (guid: string, name: string, cost: number, ruleText: string, 
   imageArt: `art/${guid}.webp`,
 });
 
+/** A LEGENDARY CONQUEROR — the POWER_SCALE set: a rare creature of two colours: its text opens
+ *  with a PACT (card-script.md), the faction that must pay one mana of its
+ *  cost beside its own. */
+const conqueror = (
+  guid: string,
+  name: string,
+  faction: string,
+  attack: number,
+  defense: number,
+  ruleText: string,
+  flavorText: string,
+): OwnCard => ({
+  guid,
+  name,
+  faction,
+  type: 'Creature',
+  set: 'power-scale',
+  typeLine: 'Creature — Conqueror',
+  subType: 'Conqueror',
+  subTypes: ['Conqueror'],
+  cost: 5,
+  rarity: 'rare',
+  loyalty: 1,
+  attack: String(attack),
+  defense: String(defense),
+  ruleText,
+  flavorText,
+  artist: '',
+  artworkLicensor: '',
+  imageSmall: `print/${guid}.s.webp`,
+  imageNormal: `print/${guid}.webp`,
+  imageArt: `art/${guid}.webp`,
+});
+
 export const OWN_CARDS: OwnCard[] = [
   {
     guid: '6eecf39b-86b7-4312-a61b-b84f731cd25a',
     name: 'Black Tulip',
+    set: 'power-scale',
     faction: 'none',
     type: 'Artifact',
     typeLine: 'Artifact',
@@ -165,6 +208,44 @@ export const OWN_CARDS: OwnCard[] = [
   nobleSpell('568b9b1c-5836-4016-9d1f-dc1002e853b0', 'Faction Recall', 1, 'Put three cards from your sideboard into your hand.', 'The House keeps more in reserve than it ever shows.'),
   nobleSpell('ae736b3a-1a1f-4c57-b14b-5fa98277df04', 'Fast Walk', 2, 'Your host hits the castle now.\nYour castle takes no damage today.', 'A noble is never late. The hour waits.'),
   nobleSpell('384d8a93-f1f0-4abe-bede-409eaf751cd4', 'Time Wheel', 3, 'Exchange your hand with your sideboard.', 'It takes many hands to turn back a single day.'),
+  // the five LEGENDARY CONQUERORS — one per faction, five mana each and a
+  // body well past the curve, at a price: a PACT with another faction. One
+  // mana of the cost must be the pact's colour, and a city gives only its
+  // own — so a conqueror is cast with a gem chest, the Faction Signet, the
+  // Black Tulip or a spell's wild mana beside the city. The pacts run in a
+  // ring (Red Banner → Dark Legion → Gaian → House of Nobles → Empire →
+  // Red Banner): every colour is asked for once.
+  conqueror('69b44228-b4ee-4620-a4e5-321d3beb6a9f', 'Legendary Conqueror, Red', 'redBanner', 5, 1, 'Pact: Dark Legion.\nDouble strike.', 'He lands with the storm and leaves with the harbour.'),
+  conqueror('6a81eb0b-d93d-4cf5-9993-9560b02073cc', 'Legendary Conqueror, Shadow', 'darkLegion', 5, 3, 'Pact: Gaian.\nDeadly.\nFallen: Put two 2/1 Skeleton tokens onto your board.', 'His court is buried under him. It still answers.'),
+  conqueror('f78737f4-d7d4-42ef-a79e-f8a042c80cc6', 'Legendary Conqueror, Beast', 'gaian', 5, 5, 'Pact: House of Nobles.\nOverrun, sanctuary.', 'The forest does not march. It arrives.'),
+  conqueror('8e912442-d3ab-4bbf-9200-20b4c08dd094', 'Legendary Conqueror, Blue', 'houseOfNobles', 3, 4, 'Pact: Empire.\nRanged.\nArrival: Put two 2/2 Merfolk tokens onto your board.', 'Every tide is a levy, and she has never been refused.'),
+  conqueror('cb1ccb46-b9c7-4719-99c0-62680ad86615', 'Legendary Conqueror, White', 'empire', 4, 4, 'Pact: Red Banner.\nFirst strike.\nArrival: Put two 1/1 Soldier tokens onto your board.', 'Where her standard is planted, the line has already held.'),
+  // RESURRECTION — a Dark Legion spell for one mana: the attacker's last
+  // fallen creature stands on the board again — unpaid, healed, with its
+  // counters; it does not arrive a second time. The Lich and Krugur only
+  // take theirs back to HAND, to be paid again: this is the whole body
+  // for a mana, and the reason to kill the dearest creature last.
+  {
+    guid: 'e1b16d4e-b6b7-466e-a4af-9a62eb42909f',
+    name: 'Resurrection',
+    faction: 'darkLegion',
+    type: 'Spell',
+    typeLine: 'Spell',
+    subType: 'Magic',
+    subTypes: [],
+    cost: 1,
+    rarity: 'uncommon',
+    loyalty: 1,
+    attack: null,
+    defense: null,
+    ruleText: 'Return your last fallen creature to the board.',
+    flavorText: 'The Legion does not bury its dead. It files them.',
+    artist: '',
+    artworkLicensor: '',
+    imageSmall: 'print/e1b16d4e-b6b7-466e-a4af-9a62eb42909f.s.webp',
+    imageNormal: 'print/e1b16d4e-b6b7-466e-a4af-9a62eb42909f.webp',
+    imageArt: 'art/e1b16d4e-b6b7-466e-a4af-9a62eb42909f.webp',
+  },
 ];
 
 /**
