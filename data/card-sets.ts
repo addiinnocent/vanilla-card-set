@@ -11,8 +11,9 @@
  *    pays for it — the five Legendary Conquerors and our sixteen own
  *    artifacts, the gem chests among them — the three time spells
  *    (Faction Recall, Fast Walk, Time Wheel), our two cards under
- *    the curve, the Mire Manticore and the Burning Arrow, and the five
- *    hate spells (own-cards.ts, `set`). An
+ *    the curve, the Mire Manticore and the Burning Arrow, the five
+ *    hate spells, eleven cards on Vanilla's mechanics and five that
+ *    help a slow artifact (own-cards.ts, `set`). An
  *    expansion is never played alone: its pool is its own cards WITH its
  *    base set's (`poolSetsOf`).
  *

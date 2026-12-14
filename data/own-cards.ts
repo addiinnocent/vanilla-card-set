@@ -7,8 +7,10 @@
  * Adding one: a fresh guid, the artwork as `card-assets/art/<guid>.webp`
  * (800px wide; the original beside the others in `card-assets/originals`),
  * then `pnpm --filter @mp/server card:render` — the face is printed into
- * its set's folder (`printPaths`) — every card is in the
- * Vanilla set (card-sets.ts).
+ * its set's folder (`printPaths`); a card names its set (`set`), Vanilla
+ * when it names none (card-sets.ts). A picture that arrives AFTER the
+ * face was printed does not stale it: reprint with `card-pipeline render
+ * --card <guid>` (docs/feat/card-print.md).
  * The credit lines are printed as given — an own artwork carries no
  * Arcmage licence.
  */
@@ -84,6 +86,63 @@ const nobleSpell = (guid: string, name: string, cost: number, ruleText: string, 
   subTypes: [],
   cost,
   rarity: 'rare',
+  loyalty: 1,
+  attack: null,
+  defense: null,
+  ruleText,
+  flavorText,
+  artist: '',
+  artworkLicensor: '',
+  ...NO_PRINT,
+  imageArt: `art/${guid}.webp`,
+});
+
+/** A Power Scale CREATURE of our own (card-sets.md 0.24). */
+const scaleCreature = (
+  guid: string,
+  name: string,
+  faction: string,
+  subType: string,
+  cost: number,
+  rarity: Rarity,
+  attack: number,
+  defense: number,
+  ruleText: string,
+  flavorText: string,
+): OwnCard => ({
+  guid,
+  name,
+  set: 'power-scale',
+  faction,
+  type: 'Creature',
+  typeLine: `Creature — ${subType}`,
+  subType,
+  subTypes: [subType],
+  cost,
+  rarity,
+  loyalty: 1,
+  attack: String(attack),
+  defense: String(defense),
+  ruleText,
+  flavorText,
+  artist: '',
+  artworkLicensor: '',
+  ...NO_PRINT,
+  imageArt: `art/${guid}.webp`,
+});
+
+/** A Power Scale SPELL of our own (card-sets.md 0.24). */
+const scaleSpell = (guid: string, name: string, faction: string, cost: number, rarity: Rarity, ruleText: string, flavorText: string): OwnCard => ({
+  guid,
+  name,
+  set: 'power-scale',
+  faction,
+  type: 'Spell',
+  typeLine: 'Spell',
+  subType: 'Magic',
+  subTypes: [],
+  cost,
+  rarity,
   loyalty: 1,
   attack: null,
   defense: null,
@@ -282,6 +341,70 @@ const OWN_CARD_LIST: OwnCard[] = [
   artifact('0482174f-6bbd-44e8-a262-509e2d21c949', "Scholar's Tome", 4, 'uncommon', 'Use: Put one card from your sideboard into your hand.', 'A page a day, and never the same page.'),
   artifact('ea4e4812-f7c9-4e35-b1eb-9001f1a09bbd', 'Frost Orb', 4, 'uncommon', "Use: Your opponent's spells cost 1 more today.", 'Words come slower in the cold.'),
   artifact('f2ee5fa8-fca5-4637-a9c5-78d0c583584a', 'Bronze Colossus', 6, 'rare', 'Sacrifice: Put a 6/6 Colossus token onto your board.', 'It was cast lying down. It has stood up.'),
+  // the ELEVEN of card-sets.md 0.24 — each takes an old Magic card as its
+  // model and plays it with ONE mechanic Vanilla already has (Arcmage's,
+  // or ours on Arcmage's cards): no new line in the card script. Priced
+  // at or above the Vanilla card that does the same.
+  // · Earthquake — the sweep that spares flyers, and hits the wall whoever casts it
+  scaleSpell('58f97c1d-e541-4de4-a33c-33487287d993', 'Groundshaker', 'redBanner', 3, 'uncommon', 'Attackers without flying get -1/-1 today.\nDeal 1 damage to the castle.', 'The wall felt it too. That was the price.'),
+  // · Shivan Dragon — BREACH: fire on every dusk it gets through
+  scaleCreature('f53c2cc7-9108-4fb6-9109-deb8571c8141', 'Cinder Wyrm', 'redBanner', 'Dragon', 5, 'rare', 4, 4, 'Flying.\nBreach: Deal 1 damage to the enemy castle.', 'It lands on the wall and breathes in.'),
+  // · Juzám Djinn — FATIGUE: a body past the curve that loses its first day
+  scaleCreature('64d0c59a-52c1-490a-b9c1-18eac2d4ddde', 'Pit Tyrant', 'darkLegion', 'Shadow', 4, 'rare', 5, 4, 'Fatigue.', 'It takes a day to climb out. Nobody has thought of filling the pit.'),
+  // · Plague Rats — SWARM, and a FALLEN line that keeps the swarm fed
+  scaleCreature('5d14e4ef-88bf-4d9f-bc1b-3e3ae5dce897', 'Gutter Swarm', 'darkLegion', 'Rat', 3, 'uncommon', 1, 2, 'Swarm.\nFallen: Put a 1/1 Rat token onto your board.', 'Kill one. Go on. Count again.'),
+  // · Berserk — the FRENZY, with the trample it came with
+  scaleSpell('6c6d4a14-7341-4a62-9f7f-23141a670bfc', 'Blood of the Wild', 'gaian', 3, 'uncommon', 'Target creature gets double attack today. It dies at dusk.\nTarget creature gains overrun today.', 'The forest lends its strength. It always collects by nightfall.'),
+  // · Regrowth — the RAISE as a spell: a fallen creature back to hand
+  scaleSpell('756c5298-96d3-4c40-ba40-52f74b28dda5', 'Second Spring', 'gaian', 2, 'common', 'Return target fallen creature to your hand.', 'Nothing the forest drops is lost. It is only early.'),
+  // · Clone — SHIFTING: nobody knows its size until it lands
+  scaleCreature('deaec02f-1912-4bf1-8c17-9f4f6cf30689', 'Court Mimic', 'houseOfNobles', 'Merfolk', 3, 'uncommon', 1, 1, 'Shifting, infiltrate.', 'It was announced as four different guests.'),
+  // · Lord of Atlantis — the TRIBE's buff, every day it gives up its own hit
+  scaleCreature('63a4c79a-e1f9-452a-b7b2-72067d34a109', 'Tide Regent', 'houseOfNobles', 'Merfolk', 3, 'uncommon', 2, 2, 'Use: Your Merfolk get +1/+1 today.', 'She does not fight. The sea does, when she asks.'),
+  // · Swords to Plowshares — the unconditional destroy, a mana under
+  //   Inferno. It first cost 3 with "Deal 3 damage to the castle." as the
+  //   defender's price — but that line hits the castle WHOEVER casts it, so
+  //   the attacker held a Battering Ram in the same card (measured 16.2
+  //   attacking, card-sets.md 0.25). The line is gone and it costs 4.
+  scaleSpell('085fcd43-f68e-4c3d-b5c8-9e708ab71523', 'Ploughshare Verdict', 'empire', 4, 'rare', 'Destroy target creature.', 'The court rules against the invader. There is no appeal.'),
+  // · Serra Angel — a flyer that stands guard: BODYGUARD
+  scaleCreature('dd636fbf-6c38-40c4-bcdf-3698437846ff', 'Vigil Seraph', 'empire', 'Angel', 5, 'rare', 3, 4, 'Flying, bodyguard.', 'She never looks at the wall. She watches the sky above the host.'),
+  // · Runesword — an EQUIPMENT: it stays when its bearer falls
+  {
+    // four mana since card-sets.md 0.25 (at three it measured with the best
+    // Vanilla equipment)
+    ...artifact('fb8c706c-6bd1-44b8-b8e9-19ed6e2b4948', "Executioner's Sword", 4, 'uncommon', 'Equip: Bearer gets +2/+0.\nBearer has deadly.', 'It has outlived every hand that held it.'),
+    typeLine: 'Artifact — Equipment',
+    subType: 'Equipment',
+    subTypes: ['Equipment'],
+  },
+  // the FIVE that help a slow artifact (card-sets.md 0.27) — the dear
+  // artifacts land on Saturday or Sunday off the city alone, and one that
+  // pays a little every day then pays once or twice. Three ways to give it
+  // more: land it EARLIER (artifact mana, a cheaper cast), USE it once more
+  // (the rewind), make what it made worth MORE (the Hive's Wasps).
+  // · a one-day burst, for artifacts only: net one mana
+  {
+    ...scaleSpell('c59a546e-5b69-48e0-9e59-51016fa5679f', 'Foundry Fire', 'redBanner', 2, 'uncommon', 'Gain 3 artifact mana today.', 'Everything is cheaper once the forge is hot.'),
+    type: 'Event',
+    typeLine: 'Event',
+    subType: 'Event',
+  },
+  // · a Luna Ring on a body: two a day while it does not attack — and the
+  //   defender can kill it
+  scaleCreature('abf43ea1-d53c-4364-b2c6-7542f1517c9a', 'Workshop Hand', 'empire', 'Human', 2, 'uncommon', 1, 2, 'Use: Gain 2 artifact mana today.', 'He has never seen the front. The front is full of his work.'),
+  // · a LEGENDARY EFFECT that is no ramp: every artifact a mana cheaper,
+  //   all week — it takes the one slot a ramp spell would
+  {
+    ...scaleSpell('088537b1-7c5c-47a4-baac-ca3831c4ec87', 'Guild Charter', 'houseOfNobles', 2, 'rare', 'Your artifacts cost 1 less.', 'Signed, sealed, and already paying for itself.'),
+    typeLine: 'Spell — Legendary Effect',
+    subType: 'Legendary Effect',
+    subTypes: ['Legendary Effect'],
+  },
+  // · the REWIND, once: every artifact used today is ready again
+  artifact('82cff7b3-1bda-42e0-8edc-5d2f68803dfd', 'Winding Key', 2, 'rare', 'Sacrifice: Your artifacts can be used again today.', 'One more turn. It only ever has one more turn.'),
+  // · the Wasps' tribe line — the Brass Hive's tokens hit for two
+  scaleCreature('c6a20095-9701-455a-9c75-f81e4b154006', 'Hive Keeper', 'gaian', 'Elf', 3, 'uncommon', 1, 3, 'Use: Your Wasps get +1/+1 today.', 'She does not own the hive. She has an understanding with it.'),
   // RESURRECTION — a Dark Legion spell for one mana: a fallen creature of
   // the attacker's (the one they point at — a skull on the board) stands
   // on the board again — unpaid, healed, with its

@@ -689,6 +689,19 @@
   "tile": "print/vanilla/0b4587bb-1d6d-45ce-8a72-ed38f7e21b14.s.webp"
  },
  {
+  "id": "6c6d4a14-7341-4a62-9f7f-23141a670bfc",
+  "name": "Blood of the Wild",
+  "set": "power-scale",
+  "faction": "gaian",
+  "type": "Spell",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/6c6d4a14-7341-4a62-9f7f-23141a670bfc.webp",
+  "tile": "print/power-scale/6c6d4a14-7341-4a62-9f7f-23141a670bfc.s.webp"
+ },
+ {
   "id": "5b79e3ee-e23a-4785-83c6-ea711b692837",
   "name": "Bogeyman",
   "set": "vanilla",
@@ -1066,6 +1079,19 @@
   "tile": "print/vanilla/aacf0333-7473-4c6e-95a5-f0fdac93876e.s.webp"
  },
  {
+  "id": "f53c2cc7-9108-4fb6-9109-deb8571c8141",
+  "name": "Cinder Wyrm",
+  "set": "power-scale",
+  "faction": "redBanner",
+  "type": "Creature — Dragon",
+  "cost": 5,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/f53c2cc7-9108-4fb6-9109-deb8571c8141.webp",
+  "tile": "print/power-scale/f53c2cc7-9108-4fb6-9109-deb8571c8141.s.webp"
+ },
+ {
   "id": "44fa12c7-b20b-4ee9-92b9-0d453447bb83",
   "name": "Citadel of the Red",
   "set": "vanilla",
@@ -1116,6 +1142,19 @@
   "own": false,
   "file": "print/vanilla/b790faf7-ecf4-4a70-8968-d73df4485819.webp",
   "tile": "print/vanilla/b790faf7-ecf4-4a70-8968-d73df4485819.s.webp"
+ },
+ {
+  "id": "deaec02f-1912-4bf1-8c17-9f4f6cf30689",
+  "name": "Court Mimic",
+  "set": "power-scale",
+  "faction": "houseOfNobles",
+  "type": "Creature — Merfolk",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/deaec02f-1912-4bf1-8c17-9f4f6cf30689.webp",
+  "tile": "print/power-scale/deaec02f-1912-4bf1-8c17-9f4f6cf30689.s.webp"
  },
  {
   "id": "003338dc-7bb7-460e-85f9-49480000aed6",
@@ -1976,6 +2015,19 @@
   "tile": "print/vanilla/d8226916-b7aa-4039-8614-9cff654ab51b.s.webp"
  },
  {
+  "id": "fb8c706c-6bd1-44b8-b8e9-19ed6e2b4948",
+  "name": "Executioner's Sword",
+  "set": "power-scale",
+  "faction": "none",
+  "type": "Artifact — Equipment",
+  "cost": 4,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/fb8c706c-6bd1-44b8-b8e9-19ed6e2b4948.webp",
+  "tile": "print/power-scale/fb8c706c-6bd1-44b8-b8e9-19ed6e2b4948.s.webp"
+ },
+ {
   "id": "568b9b1c-5836-4016-9d1f-dc1002e853b0",
   "name": "Faction Recall",
   "set": "power-scale",
@@ -2208,6 +2260,19 @@
   "own": false,
   "file": "print/vanilla/e040f4e6-5826-4ff2-aa37-267d204b254d.webp",
   "tile": "print/vanilla/e040f4e6-5826-4ff2-aa37-267d204b254d.s.webp"
+ },
+ {
+  "id": "c59a546e-5b69-48e0-9e59-51016fa5679f",
+  "name": "Foundry Fire",
+  "set": "power-scale",
+  "faction": "redBanner",
+  "type": "Event",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/c59a546e-5b69-48e0-9e59-51016fa5679f.webp",
+  "tile": "print/power-scale/c59a546e-5b69-48e0-9e59-51016fa5679f.s.webp"
  },
  {
   "id": "ea4e4812-f7c9-4e35-b1eb-9001f1a09bbd",
@@ -2470,6 +2535,19 @@
   "tile": "print/vanilla/2185c36c-8472-45e5-8c80-c1aadc0e1dbe.s.webp"
  },
  {
+  "id": "58f97c1d-e541-4de4-a33c-33487287d993",
+  "name": "Groundshaker",
+  "set": "power-scale",
+  "faction": "redBanner",
+  "type": "Spell",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/58f97c1d-e541-4de4-a33c-33487287d993.webp",
+  "tile": "print/power-scale/58f97c1d-e541-4de4-a33c-33487287d993.s.webp"
+ },
+ {
   "id": "ab38f88f-b6c2-4eaf-b152-cf98c5d5327b",
   "name": "Grunt",
   "set": "vanilla",
@@ -2496,6 +2574,19 @@
   "tile": "print/vanilla/66882acd-df3d-44d9-94a6-a5055027a5ab.s.webp"
  },
  {
+  "id": "088537b1-7c5c-47a4-baac-ca3831c4ec87",
+  "name": "Guild Charter",
+  "set": "power-scale",
+  "faction": "houseOfNobles",
+  "type": "Spell — Legendary Effect",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/088537b1-7c5c-47a4-baac-ca3831c4ec87.webp",
+  "tile": "print/power-scale/088537b1-7c5c-47a4-baac-ca3831c4ec87.s.webp"
+ },
+ {
   "id": "bc00fbc3-1550-414a-8f81-66ecb29c36b5",
   "name": "Guincho",
   "set": "vanilla",
@@ -2507,6 +2598,19 @@
   "own": false,
   "file": "print/vanilla/bc00fbc3-1550-414a-8f81-66ecb29c36b5.webp",
   "tile": "print/vanilla/bc00fbc3-1550-414a-8f81-66ecb29c36b5.s.webp"
+ },
+ {
+  "id": "5d14e4ef-88bf-4d9f-bc1b-3e3ae5dce897",
+  "name": "Gutter Swarm",
+  "set": "power-scale",
+  "faction": "darkLegion",
+  "type": "Creature — Rat",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/5d14e4ef-88bf-4d9f-bc1b-3e3ae5dce897.webp",
+  "tile": "print/power-scale/5d14e4ef-88bf-4d9f-bc1b-3e3ae5dce897.s.webp"
  },
  {
   "id": "2458db5c-0fd7-4f4c-98e7-b15b3de092cd",
@@ -2585,6 +2689,19 @@
   "own": false,
   "file": "print/vanilla/096a7772-4fd7-4eac-859f-723279b81ac9.webp",
   "tile": "print/vanilla/096a7772-4fd7-4eac-859f-723279b81ac9.s.webp"
+ },
+ {
+  "id": "c6a20095-9701-455a-9c75-f81e4b154006",
+  "name": "Hive Keeper",
+  "set": "power-scale",
+  "faction": "gaian",
+  "type": "Creature — Elf",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/c6a20095-9701-455a-9c75-f81e4b154006.webp",
+  "tile": "print/power-scale/c6a20095-9701-455a-9c75-f81e4b154006.s.webp"
  },
  {
   "id": "7bbe6aaf-ea77-4658-9dad-0499778441a5",
@@ -4290,6 +4407,19 @@
   "tile": "print/vanilla/176ca467-e64f-4cd7-ab13-070ec64e8de2.s.webp"
  },
  {
+  "id": "64d0c59a-52c1-490a-b9c1-18eac2d4ddde",
+  "name": "Pit Tyrant",
+  "set": "power-scale",
+  "faction": "darkLegion",
+  "type": "Creature — Shadow",
+  "cost": 4,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/64d0c59a-52c1-490a-b9c1-18eac2d4ddde.webp",
+  "tile": "print/power-scale/64d0c59a-52c1-490a-b9c1-18eac2d4ddde.s.webp"
+ },
+ {
   "id": "c5902c0a-56ea-4795-a5de-499b3b9fc808",
   "name": "Plated Lizard",
   "set": "vanilla",
@@ -4301,6 +4431,19 @@
   "own": false,
   "file": "print/vanilla/c5902c0a-56ea-4795-a5de-499b3b9fc808.webp",
   "tile": "print/vanilla/c5902c0a-56ea-4795-a5de-499b3b9fc808.s.webp"
+ },
+ {
+  "id": "085fcd43-f68e-4c3d-b5c8-9e708ab71523",
+  "name": "Ploughshare Verdict",
+  "set": "power-scale",
+  "faction": "empire",
+  "type": "Spell",
+  "cost": 4,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/085fcd43-f68e-4c3d-b5c8-9e708ab71523.webp",
+  "tile": "print/power-scale/085fcd43-f68e-4c3d-b5c8-9e708ab71523.s.webp"
  },
  {
   "id": "265c1f00-d267-4d0a-a041-eb96921967ba",
@@ -4899,6 +5042,19 @@
   "own": false,
   "file": "print/vanilla/b1f86aab-92fc-4d8b-80cd-36e559d2f5ef.webp",
   "tile": "print/vanilla/b1f86aab-92fc-4d8b-80cd-36e559d2f5ef.s.webp"
+ },
+ {
+  "id": "756c5298-96d3-4c40-ba40-52f74b28dda5",
+  "name": "Second Spring",
+  "set": "power-scale",
+  "faction": "gaian",
+  "type": "Spell",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/756c5298-96d3-4c40-ba40-52f74b28dda5.webp",
+  "tile": "print/power-scale/756c5298-96d3-4c40-ba40-52f74b28dda5.s.webp"
  },
  {
   "id": "6a8bb7eb-60fb-45c3-84e4-490a12df1370",
@@ -5642,6 +5798,19 @@
   "tile": "print/vanilla/bdf99975-27f9-451c-8771-613fcfbc0ec9.s.webp"
  },
  {
+  "id": "63a4c79a-e1f9-452a-b7b2-72067d34a109",
+  "name": "Tide Regent",
+  "set": "power-scale",
+  "faction": "houseOfNobles",
+  "type": "Creature — Merfolk",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/63a4c79a-e1f9-452a-b7b2-72067d34a109.webp",
+  "tile": "print/power-scale/63a4c79a-e1f9-452a-b7b2-72067d34a109.s.webp"
+ },
+ {
   "id": "78410907-4984-448b-af9d-db5d2721293f",
   "name": "Tiger Dragon",
   "set": "vanilla",
@@ -5993,6 +6162,19 @@
   "tile": "print/vanilla/c74250a7-5f97-4351-a989-6ea2805b8b9f.s.webp"
  },
  {
+  "id": "dd636fbf-6c38-40c4-bcdf-3698437846ff",
+  "name": "Vigil Seraph",
+  "set": "power-scale",
+  "faction": "empire",
+  "type": "Creature — Angel",
+  "cost": 5,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/dd636fbf-6c38-40c4-bcdf-3698437846ff.webp",
+  "tile": "print/power-scale/dd636fbf-6c38-40c4-bcdf-3698437846ff.s.webp"
+ },
+ {
   "id": "04680259-9a9e-49bf-a2bb-62f0fa8c6b69",
   "name": "Walking Mummy",
   "set": "vanilla",
@@ -6149,6 +6331,19 @@
   "tile": "print/power-scale/b0f12d18-9333-417f-9a48-ba5fb91ac421.s.webp"
  },
  {
+  "id": "82cff7b3-1bda-42e0-8edc-5d2f68803dfd",
+  "name": "Winding Key",
+  "set": "power-scale",
+  "faction": "none",
+  "type": "Artifact",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/82cff7b3-1bda-42e0-8edc-5d2f68803dfd.webp",
+  "tile": "print/power-scale/82cff7b3-1bda-42e0-8edc-5d2f68803dfd.s.webp"
+ },
+ {
   "id": "f6343b66-ae5a-4fc9-9ce1-d0dbd21fe2f4",
   "name": "Winged Toad",
   "set": "vanilla",
@@ -6212,6 +6407,19 @@
   "own": false,
   "file": "print/vanilla/af6b2fe4-a59f-4519-9945-9c0b965f806b.webp",
   "tile": "print/vanilla/af6b2fe4-a59f-4519-9945-9c0b965f806b.s.webp"
+ },
+ {
+  "id": "abf43ea1-d53c-4364-b2c6-7542f1517c9a",
+  "name": "Workshop Hand",
+  "set": "power-scale",
+  "faction": "empire",
+  "type": "Creature — Human",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/power-scale/abf43ea1-d53c-4364-b2c6-7542f1517c9a.webp",
+  "tile": "print/power-scale/abf43ea1-d53c-4364-b2c6-7542f1517c9a.s.webp"
  },
  {
   "id": "da46d563-1a3e-4a5d-a8b8-0f7914e1acd6",

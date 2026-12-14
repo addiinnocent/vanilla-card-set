@@ -1,6 +1,6 @@
 # Card index
 
-481 cards, sorted by name. Each has a full face (630×880) and a tile (252×352, `.s.webp`) in `print/<set>/`.
+497 cards, sorted by name. Each has a full face (630×880) and a tile (252×352, `.s.webp`) in `print/<set>/`.
 
 | Card | Set | Faction | Type | Artist | Artwork from | File |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,6 +57,7 @@
 | Black Tulip | power-scale | none | Artifact | — | this project | [face](print/power-scale/6eecf39b-86b7-4312-a61b-b84f731cd25a.webp) |
 | Black Water | vanilla | darkLegion | City | Santiago Iborra | wtactics.org | [face](print/vanilla/ae0e6fad-deab-45f3-8da9-dff1732335bf.webp) |
 | Blindfolded | vanilla | houseOfNobles | Spell | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/0b4587bb-1d6d-45ce-8a72-ed38f7e21b14.webp) |
+| Blood of the Wild | power-scale | gaian | Spell | — | this project | [face](print/power-scale/6c6d4a14-7341-4a62-9f7f-23141a670bfc.webp) |
 | Bogeyman | vanilla | darkLegion | Creature — Undead | Emilien Rotival | Battle for Wesnoth | [face](print/vanilla/5b79e3ee-e23a-4785-83c6-ea711b692837.webp) |
 | Bone Shooter | vanilla | darkLegion | Creature — Undead Skeleton | Chris Wilson | Battle for Wesnoth | [face](print/vanilla/74a3e43c-6248-4127-b51d-753de33aa9e6.webp) |
 | Borg's Keep | vanilla | empire | City | Santiago Iborra | wtactics.org | [face](print/vanilla/195de97f-43d6-4b55-961f-b8807a26c670.webp) |
@@ -86,10 +87,12 @@
 | Changing Winds | vanilla | redBanner | Event | Santiago Iborra | wtactics.org | [face](print/vanilla/b7249f63-3fd0-4ecd-b01a-15c7d7469dd4.webp) |
 | Charlatan | vanilla | empire | Creature — Human | Santiago Iborra | wtactics.org | [face](print/vanilla/7551e602-b8f6-43c2-8f52-2c5ea0557286.webp) |
 | Chimera | vanilla | gaian | Creature — Lion Cat | doofus-01 | Battle for Wesnoth addon 'Archaic Era' | [face](print/vanilla/aacf0333-7473-4c6e-95a5-f0fdac93876e.webp) |
+| Cinder Wyrm | power-scale | redBanner | Creature — Dragon | — | this project | [face](print/power-scale/f53c2cc7-9108-4fb6-9109-deb8571c8141.webp) |
 | Citadel of the Red | vanilla | houseOfNobles | City | Emilien Rotival | Battle for Wesnoth | [face](print/vanilla/44fa12c7-b20b-4ee9-92b9-0d453447bb83.webp) |
 | Conscript | vanilla | empire | Creature — Soldier | Santiago Iborra | wtactics.org | [face](print/vanilla/c816fa46-fd19-4351-bcec-f9c536fdb33b.webp) |
 | Coral Labyrinth | vanilla | houseOfNobles | City | Santiago Iborra | wtactics.org | [face](print/vanilla/33b537bd-7d63-49d0-a3ee-7faac37866a9.webp) |
 | Corvoidea | vanilla | gaian | City | Stefan Keller | Stefan Keller | [face](print/vanilla/b790faf7-ecf4-4a70-8968-d73df4485819.webp) |
+| Court Mimic | power-scale | houseOfNobles | Creature — Merfolk | — | this project | [face](print/power-scale/deaec02f-1912-4bf1-8c17-9f4f6cf30689.webp) |
 | Crelanu | vanilla | houseOfNobles | Creature — Human Wizard | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/003338dc-7bb7-460e-85f9-49480000aed6.webp) |
 | Crop Token | vanilla | gaian | Creature — Flower | Santiago Iborra | wtactics.org | [face](print/vanilla/13a6535d-7930-4fb0-88cb-3323cdc8f6d4.webp) |
 | Crown of Ash | vanilla | gaian | Spell | Liza Alyakova | wtacticts.org | [face](print/vanilla/c56e33a9-8341-4fba-b1be-8086c9eb2c89.webp) |
@@ -156,6 +159,7 @@
 | Esteemed Councilor | vanilla | houseOfNobles | Creature — Human | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/b20145cd-1779-49c8-9f6c-cf96681f5deb.webp) |
 | Esteemed Duelist | vanilla | houseOfNobles | Creature — Human | Emilien Rotival | Battle for Wesnoth | [face](print/vanilla/248c52c1-b9e4-4b89-9b86-79c98142fe81.webp) |
 | Ethan of White | vanilla | houseOfNobles | Creature — Human Keeper | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/d8226916-b7aa-4039-8614-9cff654ab51b.webp) |
+| Executioner's Sword | power-scale | none | Artifact — Equipment | — | this project | [face](print/power-scale/fb8c706c-6bd1-44b8-b8e9-19ed6e2b4948.webp) |
 | Faction Recall | power-scale | houseOfNobles | Event | — | this project | [face](print/power-scale/568b9b1c-5836-4016-9d1f-dc1002e853b0.webp) |
 | Faction Signet | power-scale | none | Artifact | — | this project | [face](print/power-scale/798c326f-a14d-48ef-acb6-08fd5535e08a.webp) |
 | Fading Morale | vanilla | empire | Enchantment | Emilien Rotival | Battle for Wesnoth | [face](print/vanilla/5fb6256d-1a8b-4883-ac0e-b903db15d826.webp) |
@@ -174,6 +178,7 @@
 | Forgiving Vampire | vanilla | darkLegion | Creature — Vampire | Santiago Iborra | wtactics.org | [face](print/vanilla/fe68f069-6e7f-4d66-9db9-c76a4338b53d.webp) |
 | Fortuna | vanilla | empire | Creature — Legend Human | Unrealsmoker (BramastaAji / mbah baji) | wtactics.org | [face](print/vanilla/373f13d5-087c-4cf5-8847-14057d49f5c4.webp) |
 | Foul Imps | vanilla | darkLegion | Creature — Imp | Santiago Iborra | wtactics.org | [face](print/vanilla/e040f4e6-5826-4ff2-aa37-267d204b254d.webp) |
+| Foundry Fire | power-scale | redBanner | Event | — | this project | [face](print/power-scale/c59a546e-5b69-48e0-9e59-51016fa5679f.webp) |
 | Frost Orb | power-scale | none | Artifact | — | this project | [face](print/power-scale/ea4e4812-f7c9-4e35-b1eb-9001f1a09bbd.webp) |
 | Frugur | vanilla | redBanner | Creature — Troll | Emilien Rotival | Battle for Wesnoth | [face](print/vanilla/ba7f7f5f-8745-445b-93b5-13f0d184adb9.webp) |
 | Gale | vanilla | houseOfNobles | Creature — Elemental | AI Generated | wtactics.org | [face](print/vanilla/acdf725f-fff9-48bb-aba0-031abe9362d7.webp) |
@@ -194,15 +199,19 @@
 | Grassroots | vanilla | gaian | Spell | Santiago Iborra | wtactics.org | [face](print/vanilla/8ac5e9f1-c25c-450b-8642-8d20747e43ff.webp) |
 | Great Bombard | power-scale | none | Artifact | — | this project | [face](print/power-scale/8334ab6a-bade-41a1-b9e6-915e1f60f930.webp) |
 | Grieving Widow | vanilla | gaian | Creature — Human | David Revoy | David Revoy (blender.org) at commons.wikimedia.org | [face](print/vanilla/2185c36c-8472-45e5-8c80-c1aadc0e1dbe.webp) |
+| Groundshaker | power-scale | redBanner | Spell | — | this project | [face](print/power-scale/58f97c1d-e541-4de4-a33c-33487287d993.webp) |
 | Grunt | vanilla | darkLegion | Creature — Undead Skeleton | Chris Wilson | Battle for Wesnoth | [face](print/vanilla/ab38f88f-b6c2-4eaf-b152-cf98c5d5327b.webp) |
 | Guardians Fall | vanilla | empire | City | Santiago Iborra | wtactics.org | [face](print/vanilla/66882acd-df3d-44d9-94a6-a5055027a5ab.webp) |
+| Guild Charter | power-scale | houseOfNobles | Spell — Legendary Effect | — | this project | [face](print/power-scale/088537b1-7c5c-47a4-baac-ca3831c4ec87.webp) |
 | Guincho | vanilla | redBanner | City | Santiago Iborra | wtactics.org | [face](print/vanilla/bc00fbc3-1550-414a-8f81-66ecb29c36b5.webp) |
+| Gutter Swarm | power-scale | darkLegion | Creature — Rat | — | this project | [face](print/power-scale/5d14e4ef-88bf-4d9f-bc1b-3e3ae5dce897.webp) |
 | Gwabbo | vanilla | houseOfNobles | Creature — Merfolk | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/2458db5c-0fd7-4f4c-98e7-b15b3de092cd.webp) |
 | Haunted Graveyard | vanilla | darkLegion | City | Santiago Iborra | wtactics.org | [face](print/vanilla/eed4f35c-f588-465a-9c39-0a19cddafe15.webp) |
 | Heavy Infantry | vanilla | empire | Creature — Soldier | Emilien Rotival | Battle for Wesnoth | [face](print/vanilla/6b9f5ff9-50ad-4c4c-8da6-7a493ae6fef2.webp) |
 | Helmet of the Cyclops | vanilla | none | Artifact — Equipment | Santiago Iborra | wtactics.org | [face](print/vanilla/2b625551-0c33-4ba7-9f8c-0f6683f7fd99.webp) |
 | Herrera Saurus | vanilla | darkLegion | Creature — Reptile | doofus-01 | Battle for Wesnoth addon 'Archaic Era' | [face](print/vanilla/5b7ebab9-09ce-4458-9397-4ed1d19d6b51.webp) |
 | Hideout | vanilla | empire | City — Ruin | Santiago Iborra | wtactics.org | [face](print/vanilla/096a7772-4fd7-4eac-859f-723279b81ac9.webp) |
+| Hive Keeper | power-scale | gaian | Creature — Elf | — | this project | [face](print/power-scale/c6a20095-9701-455a-9c75-f81e4b154006.webp) |
 | Hoplite | vanilla | houseOfNobles | Creature — Merfolk Soldier | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/7bbe6aaf-ea77-4658-9dad-0499778441a5.webp) |
 | Hourglass Vault | power-scale | none | Artifact | — | this project | [face](print/power-scale/bbfd2f84-bc88-48ee-89a1-0896415568d3.webp) |
 | Hydra Hatchling | vanilla | darkLegion | Creature — Hydra | Santiago Iborra | wtactics.org | [face](print/vanilla/65068baa-8332-4ff9-aecc-29e4bf5fd279.webp) |
@@ -334,7 +343,9 @@
 | Pauldron | vanilla | redBanner | Spell | Liza Alyakova | wtactics.org | [face](print/vanilla/0bd497c4-93d2-413d-983f-3016d4adf677.webp) |
 | Pearl Chest | power-scale | none | Artifact | — | this project | [face](print/power-scale/bb1d1e9f-0d44-4ef8-8b6c-716a84ea8897.webp) |
 | Penrith | vanilla | empire | City — Port | Stephane Wootha Richard | Stephane Wootha Richard | [face](print/vanilla/176ca467-e64f-4cd7-ab13-070ec64e8de2.webp) |
+| Pit Tyrant | power-scale | darkLegion | Creature — Shadow | — | this project | [face](print/power-scale/64d0c59a-52c1-490a-b9c1-18eac2d4ddde.webp) |
 | Plated Lizard | vanilla | darkLegion | Spell | Philip Barber | Battle for Wesnoth | [face](print/vanilla/c5902c0a-56ea-4795-a5de-499b3b9fc808.webp) |
+| Ploughshare Verdict | power-scale | empire | Spell | — | this project | [face](print/power-scale/085fcd43-f68e-4c3d-b5c8-9e708ab71523.webp) |
 | Poison Ivy | vanilla | gaian | Creature — Flower | Santiago Iborra | wtactics.org | [face](print/vanilla/265c1f00-d267-4d0a-a041-eb96921967ba.webp) |
 | Prince of Thieves | vanilla | houseOfNobles | Creature — Human | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/41a93a33-6b0a-4831-b611-86b22cbbfbe7.webp) |
 | Pumpkin Token | vanilla | gaian | Creature — Pumpkin | AI Generated | wtactics.org | [face](print/vanilla/3f7256d6-3530-4a2a-a518-7708f4640a31.webp) |
@@ -381,6 +392,7 @@
 | Seal | vanilla | gaian | Creature — Seal | doofus-01 | Battle for Wesnoth | [face](print/vanilla/cf06a10a-9c4a-4ba8-8ea9-f0350830a3e9.webp) |
 | Seat of the Throne | vanilla | empire | Spell | Santiago Iborra | wtactics.org | [face](print/vanilla/166cc883-af72-42b4-b74c-a28ecb0a4bad.webp) |
 | Second Sons' Army Camp | vanilla | redBanner | City | Santiago Iborra | wtactics.org | [face](print/vanilla/b1f86aab-92fc-4d8b-80cd-36e559d2f5ef.webp) |
+| Second Spring | power-scale | gaian | Spell | — | this project | [face](print/power-scale/756c5298-96d3-4c40-ba40-52f74b28dda5.webp) |
 | Seli, the Seer | vanilla | gaian | Creature — Human | AI Generated | wtactics.org | [face](print/vanilla/6a8bb7eb-60fb-45c3-84e4-490a12df1370.webp) |
 | Sentinel Blade | vanilla | empire | Event | David Revoy | David Revoy (blender.org) at commons.wikimedia.org | [face](print/vanilla/c34c925c-e6f8-481d-a4ae-445b9722bf9b.webp) |
 | Sentinel Spearhead | vanilla | empire | Event | David Revoy | David Revoy (blender.org) at commons.wikimedia.org | [face](print/vanilla/77466a80-7160-40f8-a7ab-c62208728621.webp) |
@@ -438,6 +450,7 @@
 | Thirst for Knowledge | vanilla | darkLegion | Spell | Emilien Rotival | Battle for Wesnoth | [face](print/vanilla/a32c3e02-c80c-48fa-a76e-16ce250fdc11.webp) |
 | Throwing Mud | vanilla | redBanner | Spell | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/82d48ff0-f4af-432c-afa6-b1add6c22e59.webp) |
 | Thursagan | vanilla | empire | Creature — Imp Thug | Emilien Rotival | Battle for Wesnoth | [face](print/vanilla/bdf99975-27f9-451c-8771-613fcfbc0ec9.webp) |
+| Tide Regent | power-scale | houseOfNobles | Creature — Merfolk | — | this project | [face](print/power-scale/63a4c79a-e1f9-452a-b7b2-72067d34a109.webp) |
 | Tiger Dragon | vanilla | empire | City — Gate | Stephane Wootha Richard | Stephane Wootha Richard | [face](print/vanilla/78410907-4984-448b-af9d-db5d2721293f.webp) |
 | Time Wheel | power-scale | houseOfNobles | Event | — | this project | [face](print/power-scale/384d8a93-f1f0-4abe-bede-409eaf751cd4.webp) |
 | Touch of Genius | vanilla | houseOfNobles | Event | Santiago Iborra | wtactics.org | [face](print/vanilla/9f99fd52-76f5-4569-8ecc-b694ec5da1b0.webp) |
@@ -465,6 +478,7 @@
 | Vampire Bat | vanilla | gaian | Creature — Vampire | doofus-01 | Battle for Wesnoth | [face](print/vanilla/70e49db2-94a9-4417-9ad9-ae477b58a20d.webp) |
 | Vanishing Thoughts | vanilla | houseOfNobles | Event | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/fe329092-e35a-4b25-bffc-4cb37beb5045.webp) |
 | Velon | vanilla | gaian | Creature — Elf | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/c74250a7-5f97-4351-a989-6ea2805b8b9f.webp) |
+| Vigil Seraph | power-scale | empire | Creature — Angel | — | this project | [face](print/power-scale/dd636fbf-6c38-40c4-bcdf-3698437846ff.webp) |
 | Walking Mummy | vanilla | darkLegion | Creature — Undead | doofus-01 | Battle for Wesnoth addon 'Archaic Era' | [face](print/vanilla/04680259-9a9e-49bf-a2bb-62f0fa8c6b69.webp) |
 | Warren | vanilla | redBanner | City | Santiago Iborra | wtactics.org | [face](print/vanilla/3d9c7b22-58ab-48f2-9d57-468261683a93.webp) |
 | Warrior of the Sun | vanilla | redBanner | Creature — Soldier | Emilien Rotival | Battle for Wesnoth | [face](print/vanilla/fcafd4f8-34f1-42ff-8223-667eb37b0a9c.webp) |
@@ -477,11 +491,13 @@
 | Wild Trample | vanilla | gaian | Enchantment | Santiago Iborra | wtactics.org | [face](print/vanilla/d5410325-45d7-470f-bea5-847c8cb85dfe.webp) |
 | Wild Warg | vanilla | redBanner | Creature — Warg | Santiago Iborra | wtactics.org | [face](print/vanilla/44d030ea-99d1-41a0-92e8-b62caab5a05c.webp) |
 | Wildfire | power-scale | redBanner | Spell | — | this project | [face](print/power-scale/b0f12d18-9333-417f-9a48-ba5fb91ac421.webp) |
+| Winding Key | power-scale | none | Artifact | — | this project | [face](print/power-scale/82cff7b3-1bda-42e0-8edc-5d2f68803dfd.webp) |
 | Winged Toad | vanilla | darkLegion | Creature — Reptile | doofus-01 | Battle for Wesnoth | [face](print/vanilla/f6343b66-ae5a-4fc9-9ce1-d0dbd21fe2f4.webp) |
 | Winged Warrior | vanilla | darkLegion | Enchantment | doofus-01 | Battle for Wesnoth addon 'Archaic Era' | [face](print/vanilla/549870e1-f803-4ad4-975a-a33388de1cc1.webp) |
 | Winter Yak | vanilla | gaian | Creature — Tauroch | doofus-01 | Battle for Wesnoth addon 'Archaic Era' | [face](print/vanilla/0bb5bfc7-e764-4b46-a2e9-07ee5fb0f920.webp) |
 | Witchdoctor | vanilla | redBanner | Creature — Orc | Santiago Iborra | wtactics.org | [face](print/vanilla/e077af2e-97cd-491f-8e41-9f16b324f7bc.webp) |
 | Wolf Rider | vanilla | redBanner | Creature — Orc | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/af6b2fe4-a59f-4519-9945-9c0b965f806b.webp) |
+| Workshop Hand | power-scale | empire | Creature — Human | — | this project | [face](print/power-scale/abf43ea1-d53c-4364-b2c6-7542f1517c9a.webp) |
 | Xandra | vanilla | houseOfNobles | Creature — Merfolk | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/da46d563-1a3e-4a5d-a8b8-0f7914e1acd6.webp) |
 | Yeti | vanilla | gaian | Creature — Ape | Emilien Rotival | Battle for Wesnoth | [face](print/vanilla/91582611-8864-460c-bccf-830d2c305709.webp) |
 | Zorlan | vanilla | empire | Creature — Thug | Kathrin Polikeit | Battle for Wesnoth | [face](print/vanilla/0db34712-6606-4f45-bfe3-1da37209f57e.webp) |
