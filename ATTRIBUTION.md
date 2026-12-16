@@ -28,12 +28,17 @@ Arcmage's card frames (CC BY-SA 4.0, Arcmage / wtactics.org).
 
 ## This project's own cards
 
-Twenty cards are not Arcmage cards: Black Tulip, Ruby Chest, Sapphire
-Chest, Emerald Chest, Pearl Chest, Jet Chest, Luna Ring, Faction Signet,
-Mire Manticore, Burning Arrow, Faction Recall, Fast Walk, Time Wheel,
-Resurrection, the five Legendary Conquerors (Red, Shadow, Beast, Blue,
-White) and Reinforcements. Their artwork has no artist or licence
-recorded yet. **To be completed before this repository is made public.**
+122 of the 570 cards are not Arcmage cards, and `cards.json` marks each
+with `"own": true`:
+
+- one in Vanilla: Reinforcements, the card every unnamed token stands on;
+- the 55 of Power Creep: the five Legendary Conquerors, the relics, the
+  three time spells, the five hate spells and more;
+- the 66 of Olive (a preview of a set still in the making).
+
+Their names and rules texts are this project's own. Their artwork was made
+for this project from written briefs and is not Arcmage content; no artist
+or separate licence is recorded for it yet.
 
 ## Rules texts and faces
 

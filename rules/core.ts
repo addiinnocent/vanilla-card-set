@@ -56,15 +56,12 @@ export function resourceTotalOf(pool: Map<Faction, number>): number {
  * Play-set payment — the loyalty rule (Arcmage §6), simplified: playing a
  * set costs each card's printed `cost`; one resource of the payment must
  * come from the card's own faction (cost ≥ 1), the rest from anywhere —
- * a factionless card pays all of it generically. WILD mana (the pool's
- * 'none' entry — "mana of any faction") stands in for any faction's
- * loyalty unit. Feasibility is exact:
+ * a factionless card pays all of it generically. Feasibility is exact:
  * Σ cost ≤ the pool, and the loyalty units must fit their factions
  * (Kuhn's augmenting paths — sets are tiny, ≤ 12 cards).
  *
  * `pool` is MUTATED on success (loyalty deducted per faction, the
- * generic part drained from the largest pools first, wild mana last),
- * untouched on
+ * generic part drained from the largest pools first), untouched on
  * failure. The siege pays one card at a time (`siegePay`).
  */
 export function payCards(cards: ScoredCard[], pool: Map<Faction, number>): boolean {
@@ -75,13 +72,10 @@ export function payCards(cards: ScoredCard[], pool: Map<Faction, number>): boole
   const capacity = (f: Faction): number => pool.get(f) ?? 0;
   // the loyalty unit: a card pays 1 of its own factions; a FACTIONLESS
   // card pays generically (any funded faction). A factioned card whose
-  // faction is drained has an empty adjacency — it cannot be paid. Wild
-  // mana pays any card's loyalty; it is tried last, so colours go first.
-  const wild: Faction[] = capacity('none') > 0 ? ['none'] : [];
+  // faction is drained has an empty adjacency — it cannot be paid.
   const adjacency = payers.map((c) => {
     const own = c.factions.filter((f) => f !== 'none');
-    const funded = (own.length === 0 ? FACTIONS : own).filter((f) => capacity(f) > 0);
-    return [...funded, ...wild];
+    return (own.length === 0 ? FACTIONS : own).filter((f) => capacity(f) > 0);
   });
 
   const load = new Map<Faction, number>(); // matched cards per faction
@@ -126,8 +120,7 @@ export function payCards(cards: ScoredCard[], pool: Map<Faction, number>): boole
   for (const [faction, count] of load) {
     if (count > 0) pool.set(faction, (pool.get(faction) ?? 0) - count);
   }
-  // the generic part (cost − 1 per card) drains the largest pools first,
-  // and wild mana only when the colours are spent
+  // the generic part (cost − 1 per card) drains the largest pools first
   let generic = costTotal - n;
   while (generic > 0) {
     let bestFaction: Faction | null = null;
@@ -138,10 +131,6 @@ export function payCards(cards: ScoredCard[], pool: Map<Faction, number>): boole
         bestLeft = left;
         bestFaction = f;
       }
-    }
-    if (!bestFaction && capacity('none') > 0) {
-      bestFaction = 'none';
-      bestLeft = capacity('none');
     }
     if (!bestFaction || bestLeft === 0) return false; // cannot happen (checked above)
     const use = Math.min(bestLeft, generic);

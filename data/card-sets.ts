@@ -1,23 +1,29 @@
 /**
- * The card sets — what a league's pool is drawn from. Two today:
+ * The card sets — what a league's pool is drawn from. Three today:
  *
- *  - VANILLA, the base set: the Arcmage snapshot with our texts plus our
- *    own spell (Resurrection) — every card of `SIEGE_CARDS`
+ *  - VANILLA, the base set: the Arcmage snapshot with our texts, each card
+ *    credited to its artist, plus the general token card — every card of `SIEGE_CARDS`
  *    that names no other set, including the cards the siege cannot play
  *    (the tokens). Those stay in the set but out of the pool: the
  *    ingest's curation (`services/card-sets.ts`) keeps them out of the
  *    cards table.
- *  - POWER SCALE, an EXPANSION (`base`): the second colour and what
+ *  - POWER CREEP, an EXPANSION (`base`): the second colour and what
  *    pays for it — the five Legendary Conquerors and our sixteen own
- *    artifacts, the gem chests among them — the three time spells
+ *    relics, the gem chests among them — the three time spells
  *    (Faction Recall, Fast Walk, Time Wheel), our two cards under
  *    the curve, the Mire Manticore and the Burning Arrow, the five
- *    hate spells, eleven cards on Vanilla's mechanics and five that
- *    help a slow artifact (own-cards.ts, `set`). An
+ *    hate spells, eleven cards on Vanilla's mechanics, five that
+ *    help a slow relic, two that break an enchantment, two of
+ *    Peace, a wipe and two that damage any target,
+ *    and Resurrection (own-cards.ts, `set`). An
  *    expansion is never played alone: its pool is its own cards WITH its
  *    base set's (`poolSetsOf`).
+ *  - OLIVE, a set that STANDS ALONE (no `base`): ancient Greece, its gods
+ *    told by epithet and never named — sixty-six cards of our
+ *    own, twelve per faction and a thirteenth Gaian one (two cities each)
+ *    and five relics. It seats six players.
  *
- * Every set has a SYMBOL, printed on its cards with its name
+ * A card's face prints its set by NAME, beside the faction's
  * (apps/server/card-game.ts, docs/feat/card-print.md).
  *
  * A card is in exactly one set. A new set is a new entry here
@@ -31,28 +37,30 @@ export interface CardSet {
   /** Slug — `cards.set_code`, a league's `cardPool.setCode`. */
   code: string;
   name: string;
-  /** The set's symbol — SVG path data in a 24 × 24 box, one colour. */
-  icon: string;
   /** An EXPANSION names the set it is played with — a league that picks
    *  it drafts from both. */
   base?: string;
 }
 
-/** Vanilla's symbol: a tower of the wall. */
+/** The base set. */
 export const VANILLA: CardSet = {
   code: BASE_SET,
   name: 'Vanilla',
-  icon: 'M5 22 V10 H3 V3 H7 V6 H10 V3 H14 V6 H17 V3 H21 V10 H19 V22 H14 V16 A2 2 0 0 0 10 16 V22 Z',
 };
-/** Power Scale's symbol: a pair of scales. */
-export const POWER_SCALE: CardSet = {
-  code: 'power-scale',
-  name: 'Power Scale',
-  icon: 'M11 2 H13 V5 H21 V7 H13 V19 H17 V21 H7 V19 H11 V7 H3 V5 H11 Z M1.5 14 L5 7 L8.5 14 A3.5 2.5 0 0 1 1.5 14 Z M15.5 14 L19 7 L22.5 14 A3.5 2.5 0 0 1 15.5 14 Z',
+/** The expansion of Vanilla — strong cards with a price. */
+export const POWER_CREEP: CardSet = {
+  code: 'power-creep',
+  name: 'Power Creep',
   base: VANILLA.code,
 };
 
-export const CARD_SETS: CardSet[] = [VANILLA, POWER_SCALE];
+/** Ancient Greece — it stands alone. */
+export const OLIVE: CardSet = {
+  code: 'olive',
+  name: 'Olive',
+};
+
+export const CARD_SETS: CardSet[] = [VANILLA, POWER_CREEP, OLIVE];
 
 /** The set an own card names — every other card is Vanilla's. */
 const SET_OF = new Map(OWN_CARDS.filter((c) => c.set).map((c) => [c.guid, c.set!]));

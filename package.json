@@ -1,11 +1,13 @@
 {
   "name": "vanilla-card-set",
   "version": "1.0.0",
-  "description": "The Vanilla card set: printed card faces, the card data and artwork behind them, and the pipeline set-up to re-print them or design new cards.",
+  "description": "The Vanilla card set, the Power Creep expansion and a preview of Olive: printed card faces, the card data and artwork behind them, and the pipeline set-up to re-print them or design new cards.",
   "private": true,
   "type": "module",
   "license": "CC-BY-SA-4.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "render": "card-pipeline render --game game.ts",
     "design": "card-pipeline design --game game.ts"

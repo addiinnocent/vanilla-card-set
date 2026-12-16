@@ -1,42 +1,59 @@
-# Vanilla card set — printed card faces
+# An open source trading card game — all cards included
 
-The finished card faces of the **Vanilla** set and its first expansion,
-**Power Scale**: 497 cards across five factions, built on the libre
-card game [Arcmage](https://arcmage.org).
+Printed card faces of the **Vanilla** set, its expansion **Power Creep**,
+and a first look at **Olive**, a set still in the making: 570 cards across
+five factions, built on the libre card game
+[Arcmage](https://arcmage.org). Everything here is free to print, to
+change and to build on.
 
 | Set | Cards | What it is |
 | --- | --- | --- |
-| Vanilla | 450 | The base set |
-| Power Scale | 47 | An expansion played with Vanilla — the strong cards with a price: five Legendary Conquerors (creatures of two colours, whose cost needs one mana of a second faction — a *Pact*), the eight artifacts that give mana and eight dear ones at four to six mana, the three time spells (Faction Recall, Fast Walk, Time Wheel), the Mire Manticore, the Burning Arrow, five hate spells — one per faction, each a destroy for one other faction's creatures — eleven cards that play an old Magic card on a mechanic of the base set, and five that help a slow artifact land earlier or pay more |
+| Vanilla | 449 | The base set: all 448 cards of Arcmage with rules texts of this project's own, and one card of its own |
+| Power Creep | 55 | An expansion played with Vanilla — the strong cards with a price: five Legendary Conquerors (creatures of two colours, whose cost needs one mana of a second faction — a *Pact*), sixteen relics, three time spells, five hate spells, and more |
+| Olive | 66 so far | **A preview.** A set of ancient Greece that stands on its own — not one Arcmage card in it. It is not finished and not released; more waves are coming |
 
-Every face carries its set: the set's symbol at the end of the type bar
-(a tower for Vanilla, a pair of scales for Power Scale) and its name beside
-the faction's.
+Every face carries the name of its set, beside its faction's.
+
+## The sets on paper
+
+| | |
+| --- | --- |
+| <a href="docs/vanilla-card-set.pdf"><img src="docs/pages/vanilla-card-set-1.png" alt="Vanilla: an open source trading card game — all 449 cards included" width="420"></a> | <a href="docs/power-creep.pdf"><img src="docs/pages/power-creep-1.png" alt="Power Creep: five Conquerors and the price of power" width="420"></a> |
+| **[Vanilla](docs/vanilla-card-set.pdf)** — two pages on what is open, how a card is made and where it comes from. | **[Power Creep](docs/power-creep.pdf)** — three pages: the Conquerors, the Pact rule, and the rest of the set. |
+
+<a href="docs/olive-preview.pdf"><img src="docs/pages/olive-preview-1.png" alt="Olive: ancient Greece, a set in the making — not yet released" width="420"></a>
+
+**[Olive — a preview](docs/olive-preview.pdf)** — three pages on a set that
+is still being written: how its cards are made, its five factions, and the
+cards that exist so far. Nothing in it is final.
+
+Every page of the three PDFs is also in [`docs/pages/`](docs/pages) as a
+picture (PNG, 1588×2246).
 
 ## Find a card
 
-**The finished cards are in [`print/`](print), one folder per set:**
+**The finished faces are in [`print/`](print), one folder per set:**
 
-- [`print/vanilla/`](print/vanilla) — the 450 cards of the base set
-- [`print/power-scale/`](print/power-scale) — the 47 cards of the expansion
+- [`print/vanilla/`](print/vanilla) — the 449 cards of the base set
+- [`print/power-creep/`](print/power-creep) — the 55 cards of the expansion
+- [`print/olive/`](print/olive) — the 66 cards designed so far (a preview)
 
 A card is two files named by its id: `<id>.webp` is the full face,
 `<id>.s.webp` the small tile. To find a card by name, look it up in
 [`CARDS.md`](CARDS.md) — every card with its set, faction, type and artist,
 and a link to its face — or in `cards.json`, which holds the same list for
-programs (`set`, `file` and `tile` give the folder and the two files).
+programs (`set`, `file` and `tile` give the folder and the two files;
+`own` says whether the card is one of this project's).
 
 Each card is one picture, drawn by code from the card's data and its
 artwork: the name, the cost, the type line, the rules text, attack and
 defence (or a city's wall), and the artist and licence credit.
 
-<a href="docs/vanilla-card-set.pdf"><img src="docs/pages/vanilla-card-set-1.png" alt="The Vanilla card set: 462 cards, every face drawn by code, free to print, fork and extend" width="420"></a>
-
 ## What is here
 
 | Path | What it holds |
 | --- | --- |
-| `print/<set>/<id>.webp` | The full card face, 630×880 — `<set>` is `vanilla` or `power-scale` |
+| `print/<set>/<id>.webp` | The full card face, 630×880 — `<set>` is `vanilla`, `power-creep` or `olive` |
 | `print/<set>/<id>.s.webp` | The small tile, 252×352 |
 | `print/manifest.json` | A hash per card, used to tell which faces are out of date |
 | `cards.json`, `CARDS.md` | The card index: every card's id, name, set, faction, type, cost, artist and artwork source, and where its face is |
@@ -47,11 +64,11 @@ defence (or a city's wall), and the artist and licence credit.
 | `game.ts` | The game definition the pipeline reads: the set, the factions, the face, the designer's brief and the gate |
 | `proposals/` | Where new card designs land for review |
 | `docs/vanilla-table-rules.pdf` | A rule set for playing the cards at a table — a first draft |
-| `docs/vanilla-card-set.pdf` | The set on two pages: what is open, how a card is made, where it comes from |
-| `docs/pages/` | Every page of the two PDFs as a picture (PNG, 1588×2246) |
+| `docs/vanilla-card-set.pdf`, `docs/power-creep.pdf`, `docs/olive-preview.pdf` | The sets on paper |
+| `docs/pages/` | Every page of the PDFs as a picture (PNG, 1588×2246) |
 
-The whole `print` folder — both sets — is also attached to each release as one download,
-`print.zip`.
+The whole `print` folder — every set — is also attached to each release as
+one download, `print.zip`.
 
 ## Play at a table
 
@@ -101,7 +118,7 @@ The agent runs the commands below, shows you the candidates as finished
 card faces, and waits for your choice. It cannot get a card past the rules
 reader, and nothing changes in the set until you say so.
 
-### By hand: three things you can do
+### By hand: four things you can do
 
 **1. Make a new card from a picture.** Any picture works: your own
 artwork, a freely licensed one, or an AI-generated image. Put the file
@@ -117,7 +134,7 @@ picture: name, type, cost, stats and rules text. The second prints each
 variant as a card face (`proposals/new-my-dragon.1.png`, `.2.png`,
 `.3.png`) so you can look at them side by side. `--faction` and `--prompt`
 are optional; without them the picture decides. The factions are `gaian`,
-`darkLegion`, `redBanner`, `houseOfNobles` and `empire`; an artifact
+`darkLegion`, `redBanner`, `houseOfNobles` and `empire`; a relic
 belongs to none.
 
 **2. Give an existing card a new rules text.**
@@ -130,7 +147,17 @@ npm run render -- --proposal mounted-eagle
 The card keeps its name, artwork and faction; only the text (and, for a
 creature, possibly its stats) is proposed anew.
 
-**3. Print the faces.**
+**3. Check a design against the rules.**
+
+```bash
+npx card-pipeline check --game game.ts --proposal mounted-eagle
+```
+
+This reads a proposal's stored text with the rules reader and prints the
+verdict — `ok`, `ok, check` or `REJECTED` — without asking a model. With
+`--card "<name>"` it checks a card of the set; with `--set` the whole set.
+
+**4. Print the faces.**
 
 ```bash
 npm run render
@@ -138,7 +165,9 @@ npm run render
 
 This draws every face that is missing or out of date from the card's data
 and artwork. Run it twice and the second run prints nothing, because
-nothing changed.
+nothing changed. A picture that arrived after its face was printed does
+not count as a change: print that card again by name,
+`npm run render -- --card "<name>"`.
 
 ### What it costs, and how to try it for free
 
@@ -153,7 +182,7 @@ without sending or paying for anything:
 npm run design -- --card "Mounted Eagle" --dry-run
 ```
 
-`render` needs no account and costs nothing.
+`render` and `check` need no account and cost nothing.
 
 ### What the rules reader checks
 
@@ -165,10 +194,9 @@ model with the reason, at most twice. What you get to choose from is marked
 ### How a card gets into the set
 
 A proposal is a file in `proposals/` and stays one until somebody approves
-it. To suggest a card for the Vanilla set, open an issue or a pull request
-with the proposal file, the picture, and where the picture comes from (the
-artist and licence, or that it is AI-generated). That credit is printed on
-the card.
+it. To suggest a card, open an issue or a pull request with the proposal
+file, the picture, and where the picture comes from (the artist and
+licence, or that it is AI-generated). That credit is printed on the card.
 
 The card data (`data/`), the rules reader (`rules/`) and `game.ts` are
 copies: they are exported from the game this set belongs to. Accepted
@@ -177,16 +205,14 @@ edits those files directly is read as a proposal, not merged as it is.
 
 ## Where the cards come from
 
-- **Names, artwork and stats** come from Arcmage, by the
-  [wtactics.org](https://wtactics.org) open-source card game project.
+- **Names, artwork and stats** of the Vanilla cards come from Arcmage, by
+  the [wtactics.org](https://wtactics.org) open-source card game project.
 - **Rules texts** are this project's own, written in a small strict
   vocabulary that a rules engine reads directly. They replace the Arcmage
   rules prose.
-- **Twenty cards are this project's own** and are not Arcmage cards:
-  Black Tulip, the five gem chests (Ruby, Sapphire, Emerald, Pearl, Jet),
-  Luna Ring, Faction Signet, Mire Manticore, Burning Arrow, Faction
-  Recall, Fast Walk, Time Wheel, Resurrection, the five Legendary
-  Conquerors (Red, Shadow, Beast, Blue, White) and Reinforcements.
+- **122 cards are this project's own** and are not Arcmage cards:
+  Reinforcements in Vanilla, all 55 of Power Creep and all of Olive. In
+  `cards.json` they carry `"own": true`.
 - **The faces** are printed with
   [card-pipeline](https://github.com/addiinnocent/card-pipeline).
 
@@ -199,7 +225,9 @@ and share what you make under the same licence.
 
 The code in `rules/` and `game.ts` is MIT licensed — see `LICENSE-CODE`.
 
-The table rules in `docs/` are shared under CC BY-SA 4.0 as well.
+The table rules and the PDFs in `docs/` are shared under CC BY-SA 4.0 as
+well.
 
 The artwork inside each face keeps its own licence, recorded per card in
-`cards.json` and credited on the face. See `ATTRIBUTION.md` for the sources.
+`cards.json` and credited on the face. See `ATTRIBUTION.md` for the
+sources.
