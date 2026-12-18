@@ -1,7 +1,7 @@
 # An open source trading card game — all cards included
 
 Printed card faces of the **Vanilla** set, its expansion **Power Creep**,
-and a first look at **Olive**, a set still in the making: 570 cards across
+and **Olive**, a set that stands alone: 629 cards across
 five factions, built on the libre card game
 [Arcmage](https://arcmage.org). Everything here is free to print, to
 change and to build on.
@@ -10,7 +10,7 @@ change and to build on.
 | --- | --- | --- |
 | Vanilla | 449 | The base set: all 448 cards of Arcmage with rules texts of this project's own, and one card of its own |
 | Power Creep | 55 | An expansion played with Vanilla — the strong cards with a price: five Legendary Conquerors (creatures of two colours, whose cost needs one mana of a second faction — a *Pact*), sixteen relics, three time spells, five hate spells, and more |
-| Olive | 66 so far | **A preview.** A set of ancient Greece that stands on its own — not one Arcmage card in it. It is not finished and not released; more waves are coming |
+| Olive | 125 | Ancient Greece, a set that stands on its own — not one Arcmage card in it. Two cities and a god per faction, each faction answering in its own way, and the new *suppress* rule: a breach can switch the defender's city bonus off for a day (`The enemy castle's bonus is disabled today.`) — the Siege-Breaker, for good. Still growing: more waves are coming |
 
 Every face carries the name of its set, beside its faction's.
 
@@ -24,8 +24,9 @@ Every face carries the name of its set, beside its faction's.
 <a href="docs/olive-preview.pdf"><img src="docs/pages/olive-preview-1.png" alt="Olive: ancient Greece, a set in the making — not yet released" width="420"></a>
 
 **[Olive — a preview](docs/olive-preview.pdf)** — three pages on a set that
-is still being written: how its cards are made, its five factions, and the
-cards that exist so far. Nothing in it is final.
+was still being written when it was printed: how its cards are made, its
+five factions, and the cards that existed then. The set has grown since —
+[`print/olive/`](print/olive) now holds all 125.
 
 Every page of the three PDFs is also in [`docs/pages/`](docs/pages) as a
 picture (PNG, 1588×2246).
@@ -36,7 +37,7 @@ picture (PNG, 1588×2246).
 
 - [`print/vanilla/`](print/vanilla) — the 449 cards of the base set
 - [`print/power-creep/`](print/power-creep) — the 55 cards of the expansion
-- [`print/olive/`](print/olive) — the 66 cards designed so far (a preview)
+- [`print/olive/`](print/olive) — the 125 cards of Olive so far
 
 A card is two files named by its id: `<id>.webp` is the full face,
 `<id>.s.webp` the small tile. To find a card by name, look it up in
@@ -210,8 +211,8 @@ edits those files directly is read as a proposal, not merged as it is.
 - **Rules texts** are this project's own, written in a small strict
   vocabulary that a rules engine reads directly. They replace the Arcmage
   rules prose.
-- **122 cards are this project's own** and are not Arcmage cards:
-  Reinforcements in Vanilla, all 55 of Power Creep and all of Olive. In
+- **181 cards are this project's own** and are not Arcmage cards:
+  Reinforcements in Vanilla, all 55 of Power Creep and all 125 of Olive. In
   `cards.json` they carry `"own": true`.
 - **The faces** are printed with
   [card-pipeline](https://github.com/addiinnocent/card-pipeline).

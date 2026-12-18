@@ -117,6 +117,32 @@
   "tile": "print/vanilla/5ccfbf57-ab4b-46a7-925a-f9c6a303db14.s.webp"
  },
  {
+  "id": "9cc02f52-dce7-4d3b-91e4-603ce6590474",
+  "name": "Ahren of the Drifting Isles",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Creature — Human Alchemist",
+  "cost": 4,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/9cc02f52-dce7-4d3b-91e4-603ce6590474.webp",
+  "tile": "print/olive/9cc02f52-dce7-4d3b-91e4-603ce6590474.s.webp"
+ },
+ {
+  "id": "4885eff7-3fd0-497b-b2be-5eceba60c4d2",
+  "name": "Ahren's Lamp",
+  "set": "olive",
+  "faction": "none",
+  "type": "Relic",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/4885eff7-3fd0-497b-b2be-5eceba60c4d2.webp",
+  "tile": "print/olive/4885eff7-3fd0-497b-b2be-5eceba60c4d2.s.webp"
+ },
+ {
   "id": "1df04ab2-347b-4744-8b75-99601c2aa6c9",
   "name": "Ahrog",
   "set": "vanilla",
@@ -310,6 +336,19 @@
   "own": false,
   "file": "print/vanilla/73f46ac0-6c97-4084-a7cd-96d1fde7bcf0.webp",
   "tile": "print/vanilla/73f46ac0-6c97-4084-a7cd-96d1fde7bcf0.s.webp"
+ },
+ {
+  "id": "30ba5374-c842-4e57-9b4b-0bbb6340658a",
+  "name": "Ashen Volley",
+  "set": "olive",
+  "faction": "redBanner",
+  "type": "Event",
+  "cost": 4,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/30ba5374-c842-4e57-9b4b-0bbb6340658a.webp",
+  "tile": "print/olive/30ba5374-c842-4e57-9b4b-0bbb6340658a.s.webp"
  },
  {
   "id": "c11080ec-8f68-4cc5-bded-456ac799603d",
@@ -884,6 +923,19 @@
   "tile": "print/vanilla/ec38ff9c-026f-4d56-b464-199407db7c5b.s.webp"
  },
  {
+  "id": "435eca0d-f0bc-4a5c-8c82-b5855849480d",
+  "name": "Break the Sigil",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Spell",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/435eca0d-f0bc-4a5c-8c82-b5855849480d.webp",
+  "tile": "print/olive/435eca0d-f0bc-4a5c-8c82-b5855849480d.s.webp"
+ },
+ {
   "id": "f2ee5fa8-fca5-4637-a9c5-78d0c583584a",
   "name": "Bronze Colossus",
   "set": "power-creep",
@@ -895,6 +947,19 @@
   "own": true,
   "file": "print/power-creep/f2ee5fa8-fca5-4637-a9c5-78d0c583584a.webp",
   "tile": "print/power-creep/f2ee5fa8-fca5-4637-a9c5-78d0c583584a.s.webp"
+ },
+ {
+  "id": "02509827-c8cb-4c5b-80dc-c1d1e18b041b",
+  "name": "Bronze Spearpoint",
+  "set": "olive",
+  "faction": "redBanner",
+  "type": "Event",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/02509827-c8cb-4c5b-80dc-c1d1e18b041b.webp",
+  "tile": "print/olive/02509827-c8cb-4c5b-80dc-c1d1e18b041b.s.webp"
  },
  {
   "id": "57d5c7fb-9f8e-4e38-9db5-27219371b402",
@@ -973,6 +1038,19 @@
   "own": true,
   "file": "print/olive/e408d73e-f557-40de-9286-14df6b406bc2.webp",
   "tile": "print/olive/e408d73e-f557-40de-9286-14df6b406bc2.s.webp"
+ },
+ {
+  "id": "c582c47f-0cdc-4916-b7b2-0bbe13d3f527",
+  "name": "Burning Stores",
+  "set": "olive",
+  "faction": "redBanner",
+  "type": "Event",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/c582c47f-0cdc-4916-b7b2-0bbe13d3f527.webp",
+  "tile": "print/olive/c582c47f-0cdc-4916-b7b2-0bbe13d3f527.s.webp"
  },
  {
   "id": "22f56df9-24ba-4268-b0f3-542a032e7b0f",
@@ -1077,6 +1155,19 @@
   "own": false,
   "file": "print/vanilla/fde7125b-923d-42cf-bccd-87ec176b06ab.webp",
   "tile": "print/vanilla/fde7125b-923d-42cf-bccd-87ec176b06ab.s.webp"
+ },
+ {
+  "id": "0ea3cca6-55c1-4a5b-a327-cdc4b7923ec1",
+  "name": "Censer-Bearer",
+  "set": "olive",
+  "faction": "empire",
+  "type": "Creature — Human",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/0ea3cca6-55c1-4a5b-a327-cdc4b7923ec1.webp",
+  "tile": "print/olive/0ea3cca6-55c1-4a5b-a327-cdc4b7923ec1.s.webp"
  },
  {
   "id": "d0fcb065-b13e-4fd4-946b-58c17470e8f7",
@@ -1599,6 +1690,19 @@
   "tile": "print/vanilla/158bc870-48d5-46a5-a674-5113db6ee3d3.s.webp"
  },
  {
+  "id": "a3af194e-5a98-415e-aa85-902e33c1bba2",
+  "name": "Deckhand",
+  "set": "olive",
+  "faction": "houseOfNobles",
+  "type": "Creature — Seafolk Mariner",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/a3af194e-5a98-415e-aa85-902e33c1bba2.webp",
+  "tile": "print/olive/a3af194e-5a98-415e-aa85-902e33c1bba2.s.webp"
+ },
+ {
   "id": "ae536a29-ec36-492a-942e-d1c577109891",
   "name": "Dela",
   "set": "vanilla",
@@ -1833,6 +1937,19 @@
   "tile": "print/vanilla/2c7eccba-5e9e-4c42-9c15-88cb34880fc7.s.webp"
  },
  {
+  "id": "0ff74730-c516-4f9f-98ff-7285b0902346",
+  "name": "Dryad of the Young Olive",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Creature — Dryad",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/0ff74730-c516-4f9f-98ff-7285b0902346.webp",
+  "tile": "print/olive/0ff74730-c516-4f9f-98ff-7285b0902346.s.webp"
+ },
+ {
   "id": "cc32f6ce-cf79-4884-8493-2b28dfd256ca",
   "name": "Dufus",
   "set": "vanilla",
@@ -1883,6 +2000,19 @@
   "own": false,
   "file": "print/vanilla/55f49da3-ea6c-45bf-bfe3-3ef2d08808fc.webp",
   "tile": "print/vanilla/55f49da3-ea6c-45bf-bfe3-3ef2d08808fc.s.webp"
+ },
+ {
+  "id": "7740c566-9273-40da-a346-65cb733686de",
+  "name": "Dust-Yard Boxer",
+  "set": "olive",
+  "faction": "redBanner",
+  "type": "Creature — Human",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/7740c566-9273-40da-a346-65cb733686de.webp",
+  "tile": "print/olive/7740c566-9273-40da-a346-65cb733686de.s.webp"
  },
  {
   "id": "d1353b6f-9582-45d6-863f-54f3db62a5e7",
@@ -2314,6 +2444,19 @@
   "tile": "print/vanilla/ac88c304-fa49-4ba8-987d-04dbf15534de.s.webp"
  },
  {
+  "id": "748d5e05-b1eb-4781-8701-34decb110d6c",
+  "name": "Fallen Lancer",
+  "set": "olive",
+  "faction": "darkLegion",
+  "type": "Creature — Shade",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/748d5e05-b1eb-4781-8701-34decb110d6c.webp",
+  "tile": "print/olive/748d5e05-b1eb-4781-8701-34decb110d6c.s.webp"
+ },
+ {
   "id": "bc91e84b-f231-4997-8e94-7f9fcdddc982",
   "name": "Farmland",
   "set": "vanilla",
@@ -2429,6 +2572,19 @@
   "own": false,
   "file": "print/vanilla/d25b8ad7-5448-40d2-8ce0-c33807c3b51d.webp",
   "tile": "print/vanilla/d25b8ad7-5448-40d2-8ce0-c33807c3b51d.s.webp"
+ },
+ {
+  "id": "12f94bc7-a2c0-47a2-ab6d-69e3576e0c99",
+  "name": "First Rain",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Spell — Legendary Effect",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/12f94bc7-a2c0-47a2-ab6d-69e3576e0c99.webp",
+  "tile": "print/olive/12f94bc7-a2c0-47a2-ab6d-69e3576e0c99.s.webp"
  },
  {
   "id": "86d0be1d-3c1b-4aca-8e8c-fce2f448843b",
@@ -2587,6 +2743,19 @@
   "tile": "print/vanilla/b74ae856-4f36-4449-b115-65e04864d6a6.s.webp"
  },
  {
+  "id": "6589a2fc-9213-4b01-a5fd-92461d92baa0",
+  "name": "Gate Watchman",
+  "set": "olive",
+  "faction": "empire",
+  "type": "Creature — Human",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/6589a2fc-9213-4b01-a5fd-92461d92baa0.webp",
+  "tile": "print/olive/6589a2fc-9213-4b01-a5fd-92461d92baa0.s.webp"
+ },
+ {
   "id": "36831aef-54ca-44da-b20f-ecdd937160f1",
   "name": "Gauntlet of the Host",
   "set": "power-creep",
@@ -2717,6 +2886,19 @@
   "tile": "print/vanilla/345c864e-0398-48b7-991f-1bc1e6b9c279.s.webp"
  },
  {
+  "id": "4835327c-dcd7-4b1f-a179-0f23025ebdee",
+  "name": "Goat-Gnawed Vines",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Spell",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/4835327c-dcd7-4b1f-a179-0f23025ebdee.webp",
+  "tile": "print/olive/4835327c-dcd7-4b1f-a179-0f23025ebdee.s.webp"
+ },
+ {
   "id": "d2915745-65f1-4984-addb-f9ee90bb46af",
   "name": "Goatherd",
   "set": "olive",
@@ -2767,6 +2949,32 @@
   "own": false,
   "file": "print/vanilla/8ac5e9f1-c25c-450b-8642-8d20747e43ff.webp",
   "tile": "print/vanilla/8ac5e9f1-c25c-450b-8642-8d20747e43ff.s.webp"
+ },
+ {
+  "id": "d9679c1c-f26d-42fb-b149-10191553b728",
+  "name": "Grave Garland",
+  "set": "olive",
+  "faction": "darkLegion",
+  "type": "Enchantment",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/d9679c1c-f26d-42fb-b149-10191553b728.webp",
+  "tile": "print/olive/d9679c1c-f26d-42fb-b149-10191553b728.s.webp"
+ },
+ {
+  "id": "f236276b-2827-4b83-b2f1-eb02c27ef2b8",
+  "name": "Grave Tither",
+  "set": "olive",
+  "faction": "darkLegion",
+  "type": "Creature — Shade",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/f236276b-2827-4b83-b2f1-eb02c27ef2b8.webp",
+  "tile": "print/olive/f236276b-2827-4b83-b2f1-eb02c27ef2b8.s.webp"
  },
  {
   "id": "8334ab6a-bade-41a1-b9e6-915e1f60f930",
@@ -2912,6 +3120,19 @@
   "tile": "print/vanilla/eed4f35c-f588-465a-9c39-0a19cddafe15.s.webp"
  },
  {
+  "id": "08c2721f-32ad-40e3-b7d7-44177202a6e3",
+  "name": "Heart of Marble",
+  "set": "olive",
+  "faction": "empire",
+  "type": "Enchantment",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/08c2721f-32ad-40e3-b7d7-44177202a6e3.webp",
+  "tile": "print/olive/08c2721f-32ad-40e3-b7d7-44177202a6e3.s.webp"
+ },
+ {
   "id": "6b9f5ff9-50ad-4c4c-8da6-7a493ae6fef2",
   "name": "Heavy Infantry",
   "set": "vanilla",
@@ -2962,6 +3183,19 @@
   "own": false,
   "file": "print/vanilla/096a7772-4fd7-4eac-859f-723279b81ac9.webp",
   "tile": "print/vanilla/096a7772-4fd7-4eac-859f-723279b81ac9.s.webp"
+ },
+ {
+  "id": "2d140c29-5ace-4596-b6ea-0c15619fc2a1",
+  "name": "Hill Lark",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Creature — Bird",
+  "cost": 1,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/2d140c29-5ace-4596-b6ea-0c15619fc2a1.webp",
+  "tile": "print/olive/2d140c29-5ace-4596-b6ea-0c15619fc2a1.s.webp"
  },
  {
   "id": "e00a4c8d-b1df-4afc-85a2-55491d54c74d",
@@ -3393,6 +3627,19 @@
   "tile": "print/vanilla/6d2aba61-787b-4f9c-8654-d27175a655ee.s.webp"
  },
  {
+  "id": "f566c2fb-d6f8-4876-b9b6-07f2d325c5e7",
+  "name": "Keeper of the Orchard",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Creature — Human",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/f566c2fb-d6f8-4876-b9b6-07f2d325c5e7.webp",
+  "tile": "print/olive/f566c2fb-d6f8-4876-b9b6-07f2d325c5e7.s.webp"
+ },
+ {
   "id": "1057ff5b-e743-4021-ab49-073df438a495",
   "name": "Keeper of the White Root",
   "set": "olive",
@@ -3417,6 +3664,19 @@
   "own": false,
   "file": "print/vanilla/a6dd17d6-9f29-40ff-bf06-46672b0cfa5a.webp",
   "tile": "print/vanilla/a6dd17d6-9f29-40ff-bf06-46672b0cfa5a.s.webp"
+ },
+ {
+  "id": "ac5b7b14-02e6-4422-953d-db01213f3a85",
+  "name": "Keres' Touch",
+  "set": "olive",
+  "faction": "darkLegion",
+  "type": "Spell",
+  "cost": 4,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/ac5b7b14-02e6-4422-953d-db01213f3a85.webp",
+  "tile": "print/olive/ac5b7b14-02e6-4422-953d-db01213f3a85.s.webp"
  },
  {
   "id": "629a5adf-f9d5-44ff-b389-f640f529467a",
@@ -3926,6 +4186,19 @@
   "tile": "print/vanilla/c72a5845-7b5c-4d06-be4f-67235aa49060.s.webp"
  },
  {
+  "id": "7feb39fd-ede7-41da-90de-7c528f7452c1",
+  "name": "Marble Ramparts",
+  "set": "olive",
+  "faction": "empire",
+  "type": "Spell",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/7feb39fd-ede7-41da-90de-7c528f7452c1.webp",
+  "tile": "print/olive/7feb39fd-ede7-41da-90de-7c528f7452c1.s.webp"
+ },
+ {
   "id": "b991d798-0a32-46ac-aaa4-bde1299441cd",
   "name": "Marching Orders",
   "set": "vanilla",
@@ -4420,6 +4693,19 @@
   "tile": "print/vanilla/5635a906-16af-459b-9c32-ad13bc579f4b.s.webp"
  },
  {
+  "id": "92b4ba8b-559a-414d-b1a5-d268c428780c",
+  "name": "Net-Cutter",
+  "set": "olive",
+  "faction": "houseOfNobles",
+  "type": "Creature — Seafolk",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/92b4ba8b-559a-414d-b1a5-d268c428780c.webp",
+  "tile": "print/olive/92b4ba8b-559a-414d-b1a5-d268c428780c.s.webp"
+ },
+ {
   "id": "9539a1ce-2fa2-45c0-8fa5-d4714ba6dd12",
   "name": "New Wine",
   "set": "olive",
@@ -4498,6 +4784,19 @@
   "tile": "print/vanilla/44836060-f6c4-432e-8122-8442ac9ab21a.s.webp"
  },
  {
+  "id": "bb33cc6b-a684-4a57-83c9-5e4d7fae1a42",
+  "name": "Numb of the Deep",
+  "set": "olive",
+  "faction": "houseOfNobles",
+  "type": "Spell",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/bb33cc6b-a684-4a57-83c9-5e4d7fae1a42.webp",
+  "tile": "print/olive/bb33cc6b-a684-4a57-83c9-5e4d7fae1a42.s.webp"
+ },
+ {
   "id": "29f387ff-312b-41e6-b5db-5c71262480cd",
   "name": "Nun",
   "set": "vanilla",
@@ -4535,6 +4834,19 @@
   "own": false,
   "file": "print/vanilla/fb95e9a7-d69e-492d-afb7-c9b39a9c600d.webp",
   "tile": "print/vanilla/fb95e9a7-d69e-492d-afb7-c9b39a9c600d.s.webp"
+ },
+ {
+  "id": "e95a021a-1504-4e8a-b873-6ce96d1caaff",
+  "name": "Oath-Breaker",
+  "set": "olive",
+  "faction": "redBanner",
+  "type": "Creature — Human",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/e95a021a-1504-4e8a-b873-6ce96d1caaff.webp",
+  "tile": "print/olive/e95a021a-1504-4e8a-b873-6ce96d1caaff.s.webp"
  },
  {
   "id": "56624e7d-3020-4a12-8c8b-8e32a26082a1",
@@ -4771,6 +5083,19 @@
   "tile": "print/olive/c77e7b11-c1eb-467a-9021-fe6a4304757f.s.webp"
  },
  {
+  "id": "9dd8b8af-7307-4546-b7b2-288eb1ac749c",
+  "name": "Pale Attendant",
+  "set": "olive",
+  "faction": "darkLegion",
+  "type": "Creature — Shade",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/9dd8b8af-7307-4546-b7b2-288eb1ac749c.webp",
+  "tile": "print/olive/9dd8b8af-7307-4546-b7b2-288eb1ac749c.s.webp"
+ },
+ {
   "id": "0bd497c4-93d2-413d-983f-3016d4adf677",
   "name": "Pauldron",
   "set": "vanilla",
@@ -4875,6 +5200,19 @@
   "tile": "print/vanilla/265c1f00-d267-4d0a-a041-eb96921967ba.s.webp"
  },
  {
+  "id": "2ae0acb8-058a-42fa-a4a8-c4e602d03195",
+  "name": "Pride Before the Pit",
+  "set": "olive",
+  "faction": "darkLegion",
+  "type": "Spell",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/2ae0acb8-058a-42fa-a4a8-c4e602d03195.webp",
+  "tile": "print/olive/2ae0acb8-058a-42fa-a4a8-c4e602d03195.s.webp"
+ },
+ {
   "id": "41a93a33-6b0a-4831-b611-86b22cbbfbe7",
   "name": "Prince of Thieves",
   "set": "vanilla",
@@ -4886,6 +5224,19 @@
   "own": false,
   "file": "print/vanilla/41a93a33-6b0a-4831-b611-86b22cbbfbe7.webp",
   "tile": "print/vanilla/41a93a33-6b0a-4831-b611-86b22cbbfbe7.s.webp"
+ },
+ {
+  "id": "a09f2bcb-2757-44bb-9ab6-9c1c8edbd8b5",
+  "name": "Pulled by the Current",
+  "set": "olive",
+  "faction": "houseOfNobles",
+  "type": "Spell",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/a09f2bcb-2757-44bb-9ab6-9c1c8edbd8b5.webp",
+  "tile": "print/olive/a09f2bcb-2757-44bb-9ab6-9c1c8edbd8b5.s.webp"
  },
  {
   "id": "3f7256d6-3530-4a2a-a518-7708f4640a31",
@@ -5018,6 +5369,19 @@
   "tile": "print/vanilla/80b440a3-c36f-4f0f-82cc-d84b572cbe20.s.webp"
  },
  {
+  "id": "174ebf26-9040-4cf5-9e98-089ce0ea3664",
+  "name": "Reef Lancer",
+  "set": "olive",
+  "faction": "houseOfNobles",
+  "type": "Creature — Seafolk Soldier",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/174ebf26-9040-4cf5-9e98-089ce0ea3664.webp",
+  "tile": "print/olive/174ebf26-9040-4cf5-9e98-089ce0ea3664.s.webp"
+ },
+ {
   "id": "143a0e89-58db-4945-8302-cbe155fe4dc1",
   "name": "Reinforcements",
   "set": "vanilla",
@@ -5081,6 +5445,19 @@
   "own": false,
   "file": "print/vanilla/95ffdd8b-4eb4-4e58-b92a-65c1b979cab9.webp",
   "tile": "print/vanilla/95ffdd8b-4eb4-4e58-b92a-65c1b979cab9.s.webp"
+ },
+ {
+  "id": "c003a65d-a4c8-4c73-83dc-b55970ca2d55",
+  "name": "Ridge Boar",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Creature — Boar",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/c003a65d-a4c8-4c73-83dc-b55970ca2d55.webp",
+  "tile": "print/olive/c003a65d-a4c8-4c73-83dc-b55970ca2d55.s.webp"
  },
  {
   "id": "68684593-b641-42c6-9ad8-7a69b5652450",
@@ -5265,6 +5642,19 @@
   "tile": "print/vanilla/3621d69d-991a-4cd2-be3c-88e7e209c0d0.s.webp"
  },
  {
+  "id": "f162a473-59ab-46e5-84f1-037ef050904a",
+  "name": "Sacred Truce",
+  "set": "olive",
+  "faction": "empire",
+  "type": "Spell",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/f162a473-59ab-46e5-84f1-037ef050904a.webp",
+  "tile": "print/olive/f162a473-59ab-46e5-84f1-037ef050904a.s.webp"
+ },
+ {
   "id": "caae2a09-78f3-4651-ae59-bef26b9b233f",
   "name": "Sailor",
   "set": "vanilla",
@@ -5276,6 +5666,32 @@
   "own": false,
   "file": "print/vanilla/caae2a09-78f3-4651-ae59-bef26b9b233f.webp",
   "tile": "print/vanilla/caae2a09-78f3-4651-ae59-bef26b9b233f.s.webp"
+ },
+ {
+  "id": "150eaea1-6cf5-4a05-acae-caa8ab2b6f46",
+  "name": "Salt the Roots",
+  "set": "olive",
+  "faction": "houseOfNobles",
+  "type": "Event",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/150eaea1-6cf5-4a05-acae-caa8ab2b6f46.webp",
+  "tile": "print/olive/150eaea1-6cf5-4a05-acae-caa8ab2b6f46.s.webp"
+ },
+ {
+  "id": "739d65e2-01c3-4c4d-9127-12fa89c2fb51",
+  "name": "Salvage of the Strait",
+  "set": "olive",
+  "faction": "houseOfNobles",
+  "type": "Spell",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/739d65e2-01c3-4c4d-9127-12fa89c2fb51.webp",
+  "tile": "print/olive/739d65e2-01c3-4c4d-9127-12fa89c2fb51.s.webp"
  },
  {
   "id": "a7229396-f9ec-4516-b83d-73e3291b5527",
@@ -5380,6 +5796,19 @@
   "own": false,
   "file": "print/vanilla/88e09f8c-e7a8-49c9-baf2-f8277584823c.webp",
   "tile": "print/vanilla/88e09f8c-e7a8-49c9-baf2-f8277584823c.s.webp"
+ },
+ {
+  "id": "e3474858-bd3d-4cd3-813f-e61425056c80",
+  "name": "Scarred Bear",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Creature — Bear",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/e3474858-bd3d-4cd3-813f-e61425056c80.webp",
+  "tile": "print/olive/e3474858-bd3d-4cd3-813f-e61425056c80.s.webp"
  },
  {
   "id": "898db416-6934-4f11-8e08-782d969154cb",
@@ -5653,6 +6082,19 @@
   "own": false,
   "file": "print/vanilla/bbb39454-959f-4d77-b141-fd5ee3cd6b4d.webp",
   "tile": "print/vanilla/bbb39454-959f-4d77-b141-fd5ee3cd6b4d.s.webp"
+ },
+ {
+  "id": "a06afe99-897f-40ef-bf36-c7b9bcee489c",
+  "name": "Shepherd's Crook",
+  "set": "olive",
+  "faction": "none",
+  "type": "Relic — Equipment",
+  "cost": 1,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/a06afe99-897f-40ef-bf36-c7b9bcee489c.webp",
+  "tile": "print/olive/a06afe99-897f-40ef-bf36-c7b9bcee489c.s.webp"
  },
  {
   "id": "2e8aa412-b573-44ae-8238-9a8e06e5b763",
@@ -6058,6 +6500,19 @@
   "tile": "print/power-creep/85692a46-198f-4cb8-be63-7be47629274e.s.webp"
  },
  {
+  "id": "763173de-d5ac-4177-9a03-468235e7b137",
+  "name": "Strangling Fig",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Spell",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/763173de-d5ac-4177-9a03-468235e7b137.webp",
+  "tile": "print/olive/763173de-d5ac-4177-9a03-468235e7b137.s.webp"
+ },
+ {
   "id": "e446067f-0d54-4e05-b66f-3d3772ce9032",
   "name": "Strategic Defense",
   "set": "vanilla",
@@ -6071,6 +6526,19 @@
   "tile": "print/vanilla/e446067f-0d54-4e05-b66f-3d3772ce9032.s.webp"
  },
  {
+  "id": "c9c4dda1-9e1d-462c-a1b7-08017acffb3c",
+  "name": "Stygian Withering",
+  "set": "olive",
+  "faction": "darkLegion",
+  "type": "Spell",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/c9c4dda1-9e1d-462c-a1b7-08017acffb3c.webp",
+  "tile": "print/olive/c9c4dda1-9e1d-462c-a1b7-08017acffb3c.s.webp"
+ },
+ {
   "id": "071263e6-c7a0-432e-8f43-fe80249d6b78",
   "name": "Sudden Arousal",
   "set": "vanilla",
@@ -6082,6 +6550,19 @@
   "own": false,
   "file": "print/vanilla/071263e6-c7a0-432e-8f43-fe80249d6b78.webp",
   "tile": "print/vanilla/071263e6-c7a0-432e-8f43-fe80249d6b78.s.webp"
+ },
+ {
+  "id": "77dc7235-ffad-47bd-a35c-6e746ab454f7",
+  "name": "Sudden Harvest",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Event",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/77dc7235-ffad-47bd-a35c-6e746ab454f7.webp",
+  "tile": "print/olive/77dc7235-ffad-47bd-a35c-6e746ab454f7.s.webp"
  },
  {
   "id": "7d031a38-cc52-4396-a457-b73334724b06",
@@ -6160,6 +6641,19 @@
   "own": false,
   "file": "print/vanilla/aa4655ea-fcc2-4315-a5e9-7b769e46a815.webp",
   "tile": "print/vanilla/aa4655ea-fcc2-4315-a5e9-7b769e46a815.s.webp"
+ },
+ {
+  "id": "c6a30f89-4737-412f-8e2c-07aa31fcbd86",
+  "name": "Tall Poppies",
+  "set": "olive",
+  "faction": "empire",
+  "type": "Spell",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/c6a30f89-4737-412f-8e2c-07aa31fcbd86.webp",
+  "tile": "print/olive/c6a30f89-4737-412f-8e2c-07aa31fcbd86.s.webp"
  },
  {
   "id": "79e72abb-04d4-463d-9abd-e49d6e1474ca",
@@ -6305,6 +6799,19 @@
   "tile": "print/vanilla/3315ea29-23c7-4ece-98d2-9dbdf340b33f.s.webp"
  },
  {
+  "id": "588dbd61-5389-468e-a6be-84b5b40c3da9",
+  "name": "The Ancient of the Grove",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Creature — Treefolk",
+  "cost": 6,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/588dbd61-5389-468e-a6be-84b5b40c3da9.webp",
+  "tile": "print/olive/588dbd61-5389-468e-a6be-84b5b40c3da9.s.webp"
+ },
+ {
   "id": "5b6a8023-001f-4c05-821a-9c4d633c75d3",
   "name": "The Book of Leaves",
   "set": "vanilla",
@@ -6331,6 +6838,19 @@
   "tile": "print/olive/95f57eb0-7867-466a-bfcb-871f9a071de4.s.webp"
  },
  {
+  "id": "e8d72791-e87f-481d-af15-adc913a125e6",
+  "name": "The Bronze Titan",
+  "set": "olive",
+  "faction": "empire",
+  "type": "Creature — Giant",
+  "cost": 6,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/e8d72791-e87f-481d-af15-adc913a125e6.webp",
+  "tile": "print/olive/e8d72791-e87f-481d-af15-adc913a125e6.s.webp"
+ },
+ {
   "id": "95a0573a-de30-4a3a-a9ed-695f6d8c2966",
   "name": "The Bronze-Clad Fury",
   "set": "olive",
@@ -6342,6 +6862,19 @@
   "own": true,
   "file": "print/olive/95a0573a-de30-4a3a-a9ed-695f6d8c2966.webp",
   "tile": "print/olive/95a0573a-de30-4a3a-a9ed-695f6d8c2966.s.webp"
+ },
+ {
+  "id": "45ea02da-bdab-470d-aaeb-022bc3ec7d11",
+  "name": "The Campaign Chest",
+  "set": "olive",
+  "faction": "none",
+  "type": "Relic",
+  "cost": 4,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/45ea02da-bdab-470d-aaeb-022bc3ec7d11.webp",
+  "tile": "print/olive/45ea02da-bdab-470d-aaeb-022bc3ec7d11.s.webp"
  },
  {
   "id": "748181b3-64b4-485a-bacf-5bf47ccd89b2",
@@ -6396,6 +6929,19 @@
   "tile": "print/olive/00d4772d-7844-4217-8948-8f384178ed1d.s.webp"
  },
  {
+  "id": "1bfa8ad8-f177-4251-b351-e01fa06a89f4",
+  "name": "The Fire-Drake of the Pass",
+  "set": "olive",
+  "faction": "redBanner",
+  "type": "Creature — Dragon",
+  "cost": 6,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/1bfa8ad8-f177-4251-b351-e01fa06a89f4.webp",
+  "tile": "print/olive/1bfa8ad8-f177-4251-b351-e01fa06a89f4.s.webp"
+ },
+ {
   "id": "251e5e5a-30d4-4d78-9bf9-deadd9b3162b",
   "name": "The Grave",
   "set": "vanilla",
@@ -6407,6 +6953,19 @@
   "own": false,
   "file": "print/vanilla/251e5e5a-30d4-4d78-9bf9-deadd9b3162b.webp",
   "tile": "print/vanilla/251e5e5a-30d4-4d78-9bf9-deadd9b3162b.s.webp"
+ },
+ {
+  "id": "45e4ebc1-fb9f-4ad9-aa1f-7c7b23a33f49",
+  "name": "The Grave Colossus",
+  "set": "olive",
+  "faction": "darkLegion",
+  "type": "Creature — Shade",
+  "cost": 4,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/45e4ebc1-fb9f-4ad9-aa1f-7c7b23a33f49.webp",
+  "tile": "print/olive/45e4ebc1-fb9f-4ad9-aa1f-7c7b23a33f49.s.webp"
  },
  {
   "id": "cd0497ef-00a0-4bbe-9c30-7b03718954f2",
@@ -6448,6 +7007,32 @@
   "tile": "print/olive/529c1c0e-8845-4695-972f-39c2b60021b3.s.webp"
  },
  {
+  "id": "c9475deb-ecab-4890-8ba9-3ae1434ce079",
+  "name": "The Iron Bed",
+  "set": "olive",
+  "faction": "redBanner",
+  "type": "Spell",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/c9475deb-ecab-4890-8ba9-3ae1434ce079.webp",
+  "tile": "print/olive/c9475deb-ecab-4890-8ba9-3ae1434ce079.s.webp"
+ },
+ {
+  "id": "fb50fbc1-9777-4303-b0af-5c2a03702b14",
+  "name": "The Lead Coin",
+  "set": "olive",
+  "faction": "empire",
+  "type": "Enchantment",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/fb50fbc1-9777-4303-b0af-5c2a03702b14.webp",
+  "tile": "print/olive/fb50fbc1-9777-4303-b0af-5c2a03702b14.s.webp"
+ },
+ {
   "id": "7db3a8f8-ee3e-4c09-8300-982df5cab916",
   "name": "The Long Walls",
   "set": "olive",
@@ -6459,6 +7044,19 @@
   "own": true,
   "file": "print/olive/7db3a8f8-ee3e-4c09-8300-982df5cab916.webp",
   "tile": "print/olive/7db3a8f8-ee3e-4c09-8300-982df5cab916.s.webp"
+ },
+ {
+  "id": "2828fad8-5464-4464-a3b4-f8f3994a4890",
+  "name": "The Long Withering",
+  "set": "olive",
+  "faction": "darkLegion",
+  "type": "Enchantment",
+  "cost": 4,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/2828fad8-5464-4464-a3b4-f8f3994a4890.webp",
+  "tile": "print/olive/2828fad8-5464-4464-a3b4-f8f3994a4890.s.webp"
  },
  {
   "id": "32458756-44f5-46c8-8055-ff5981459e83",
@@ -6513,6 +7111,19 @@
   "tile": "print/olive/eefd8b82-ed20-450b-9bb1-3feffa7de4b6.s.webp"
  },
  {
+  "id": "f257b244-c85f-4b0a-a2c2-e5cc4118928a",
+  "name": "The Reef's Sting",
+  "set": "olive",
+  "faction": "houseOfNobles",
+  "type": "Enchantment",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/f257b244-c85f-4b0a-a2c2-e5cc4118928a.webp",
+  "tile": "print/olive/f257b244-c85f-4b0a-a2c2-e5cc4118928a.s.webp"
+ },
+ {
   "id": "19e727a7-d945-41a7-a5de-81a129c47553",
   "name": "The River of Forgetting",
   "set": "olive",
@@ -6537,6 +7148,58 @@
   "own": false,
   "file": "print/vanilla/feb590af-f97c-447d-ac9a-5fc5247c40b3.webp",
   "tile": "print/vanilla/feb590af-f97c-447d-ac9a-5fc5247c40b3.s.webp"
+ },
+ {
+  "id": "d0f24d60-15e7-4956-9340-54caf15f7a5b",
+  "name": "The Siege-Breaker",
+  "set": "olive",
+  "faction": "redBanner",
+  "type": "Creature — Giant",
+  "cost": 7,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/d0f24d60-15e7-4956-9340-54caf15f7a5b.webp",
+  "tile": "print/olive/d0f24d60-15e7-4956-9340-54caf15f7a5b.s.webp"
+ },
+ {
+  "id": "d5c1e6a6-529b-4536-bce4-679ed39a14d2",
+  "name": "The Strait Leviathan",
+  "set": "olive",
+  "faction": "houseOfNobles",
+  "type": "Creature — Sea Monster",
+  "cost": 6,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/d5c1e6a6-529b-4536-bce4-679ed39a14d2.webp",
+  "tile": "print/olive/d5c1e6a6-529b-4536-bce4-679ed39a14d2.s.webp"
+ },
+ {
+  "id": "aecea24a-f44e-4b70-8528-a948109b2e7f",
+  "name": "The Trembler's Cloak",
+  "set": "olive",
+  "faction": "redBanner",
+  "type": "Enchantment",
+  "cost": 4,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/aecea24a-f44e-4b70-8528-a948109b2e7f.webp",
+  "tile": "print/olive/aecea24a-f44e-4b70-8528-a948109b2e7f.s.webp"
+ },
+ {
+  "id": "d324b6d1-9453-4428-b345-f8455bee5ca7",
+  "name": "The Undertow",
+  "set": "olive",
+  "faction": "houseOfNobles",
+  "type": "Enchantment",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/d324b6d1-9453-4428-b345-f8455bee5ca7.webp",
+  "tile": "print/olive/d324b6d1-9453-4428-b345-f8455bee5ca7.s.webp"
  },
  {
   "id": "1b189216-c26c-4efd-9a34-74b585f52310",
@@ -6589,6 +7252,32 @@
   "own": true,
   "file": "print/olive/65a88d6f-b218-4974-8664-b5c779a1609a.webp",
   "tile": "print/olive/65a88d6f-b218-4974-8664-b5c779a1609a.s.webp"
+ },
+ {
+  "id": "012e7899-b0e2-4820-8d92-d689b700116c",
+  "name": "The Winged Standard",
+  "set": "olive",
+  "faction": "redBanner",
+  "type": "Enchantment",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/012e7899-b0e2-4820-8d92-d689b700116c.webp",
+  "tile": "print/olive/012e7899-b0e2-4820-8d92-d689b700116c.s.webp"
+ },
+ {
+  "id": "1d9ecfac-882d-4692-ae7e-b805a6c3e1ab",
+  "name": "Third-Rank Spear",
+  "set": "olive",
+  "faction": "redBanner",
+  "type": "Creature — Spartan Soldier",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/1d9ecfac-882d-4692-ae7e-b805a6c3e1ab.webp",
+  "tile": "print/olive/1d9ecfac-882d-4692-ae7e-b805a6c3e1ab.s.webp"
  },
  {
   "id": "a32c3e02-c80c-48fa-a76e-16ce250fdc11",
@@ -6693,6 +7382,19 @@
   "own": true,
   "file": "print/power-creep/384d8a93-f1f0-4abe-bede-409eaf751cd4.webp",
   "tile": "print/power-creep/384d8a93-f1f0-4abe-bede-409eaf751cd4.s.webp"
+ },
+ {
+  "id": "46bf074e-ef2a-466d-82b8-34e30a4fce28",
+  "name": "Tomb Moth",
+  "set": "olive",
+  "faction": "darkLegion",
+  "type": "Creature — Moth",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/46bf074e-ef2a-466d-82b8-34e30a4fce28.webp",
+  "tile": "print/olive/46bf074e-ef2a-466d-82b8-34e30a4fce28.s.webp"
  },
  {
   "id": "9f99fd52-76f5-4569-8ecc-b694ec5da1b0",
@@ -7085,6 +7787,19 @@
   "tile": "print/vanilla/04680259-9a9e-49bf-a2bb-62f0fa8c6b69.s.webp"
  },
  {
+  "id": "5b910962-0eb3-496b-8ace-10e72b7c409a",
+  "name": "War Elephant",
+  "set": "olive",
+  "faction": "empire",
+  "type": "Creature — Elephant",
+  "cost": 5,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/5b910962-0eb3-496b-8ace-10e72b7c409a.webp",
+  "tile": "print/olive/5b910962-0eb3-496b-8ace-10e72b7c409a.s.webp"
+ },
+ {
   "id": "aa2a49c2-f845-4d9e-a815-806b2402dd9f",
   "name": "War Hymn",
   "set": "olive",
@@ -7096,6 +7811,19 @@
   "own": true,
   "file": "print/olive/aa2a49c2-f845-4d9e-a815-806b2402dd9f.webp",
   "tile": "print/olive/aa2a49c2-f845-4d9e-a815-806b2402dd9f.s.webp"
+ },
+ {
+  "id": "27e1edab-463d-4f30-8f97-99912c4d9a1e",
+  "name": "War Treasury",
+  "set": "olive",
+  "faction": "empire",
+  "type": "Spell",
+  "cost": 3,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/27e1edab-463d-4f30-8f97-99912c4d9a1e.webp",
+  "tile": "print/olive/27e1edab-463d-4f30-8f97-99912c4d9a1e.s.webp"
  },
  {
   "id": "3d9c7b22-58ab-48f2-9d57-468261683a93",
@@ -7148,6 +7876,19 @@
   "own": false,
   "file": "print/vanilla/a13ad9b0-6497-4022-8112-1772cd64f1d0.webp",
   "tile": "print/vanilla/a13ad9b0-6497-4022-8112-1772cd64f1d0.s.webp"
+ },
+ {
+  "id": "edd2533c-7923-46fb-9df0-c07535774277",
+  "name": "Watered by Hand",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Spell",
+  "cost": 1,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/edd2533c-7923-46fb-9df0-c07535774277.webp",
+  "tile": "print/olive/edd2533c-7923-46fb-9df0-c07535774277.s.webp"
  },
  {
   "id": "a2c2d120-0fc0-4ea8-b6fd-e6018528bbf3",
@@ -7226,6 +7967,19 @@
   "own": false,
   "file": "print/vanilla/b3863d07-9ee0-43e7-b60a-f4d39d0c8fe2.webp",
   "tile": "print/vanilla/b3863d07-9ee0-43e7-b60a-f4d39d0c8fe2.s.webp"
+ },
+ {
+  "id": "e484dd1e-d53b-4391-b6dd-2e6c58d8f1d6",
+  "name": "Wild Sap",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Spell",
+  "cost": 2,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/e484dd1e-d53b-4391-b6dd-2e6c58d8f1d6.webp",
+  "tile": "print/olive/e484dd1e-d53b-4391-b6dd-2e6c58d8f1d6.s.webp"
  },
  {
   "id": "d5410325-45d7-470f-bea5-847c8cb85dfe",
@@ -7395,6 +8149,19 @@
   "own": false,
   "file": "print/vanilla/91582611-8864-460c-bccf-830d2c305709.webp",
   "tile": "print/vanilla/91582611-8864-460c-bccf-830d2c305709.s.webp"
+ },
+ {
+  "id": "c8e0d720-494a-4e38-9e45-92982fd96143",
+  "name": "Young Centaur",
+  "set": "olive",
+  "faction": "gaian",
+  "type": "Creature — Centaur",
+  "cost": 1,
+  "artist": null,
+  "artworkLicensor": null,
+  "own": true,
+  "file": "print/olive/c8e0d720-494a-4e38-9e45-92982fd96143.webp",
+  "tile": "print/olive/c8e0d720-494a-4e38-9e45-92982fd96143.s.webp"
  },
  {
   "id": "0db34712-6606-4f45-bfe3-1da37209f57e",

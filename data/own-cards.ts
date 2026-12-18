@@ -224,6 +224,14 @@ const oliveEvent = (...args: Parameters<typeof scaleSpell>): OwnCard => ({
   subType: 'Event',
 });
 
+/** An Olive LEGENDARY EFFECT — it stays in force for its caster. */
+const oliveLegend = (...args: Parameters<typeof scaleSpell>): OwnCard => ({
+  ...olive(scaleSpell(...args)),
+  typeLine: 'Spell — Legendary Effect',
+  subType: 'Legendary Effect',
+  subTypes: ['Legendary Effect'],
+});
+
 /** An Olive ENCHANTMENT — it stays on its creature. */
 const oliveEnchantment = (...args: Parameters<typeof scaleSpell>): OwnCard => ({
   ...olive(scaleSpell(...args)),
@@ -409,7 +417,7 @@ const OWN_CARD_LIST: OwnCard[] = [
   // · Plague Rats — SWARM, and a FALLEN line that keeps the swarm fed
   scaleCreature('5d14e4ef-88bf-4d9f-bc1b-3e3ae5dce897', 'Gutter Swarm', 'darkLegion', 'Rat', 3, 'uncommon', 1, 2, 'Swarm.\nFallen: Put a 1/1 Rat token onto your board.', 'Kill one. Go on. Count again.'),
   // · Berserk — the FRENZY, with the trample it came with
-  scaleSpell('6c6d4a14-7341-4a62-9f7f-23141a670bfc', 'Blood of the Wild', 'gaian', 3, 'uncommon', 'Target creature gets double attack today. It dies at dusk.\nTarget creature gains overrun today.', 'The forest lends its strength. It always collects by nightfall.'),
+  scaleSpell('6c6d4a14-7341-4a62-9f7f-23141a670bfc', 'Blood of the Wild', 'gaian', 3, 'uncommon', 'Target creature gets double attack today. It dies at dusk.\nIt gains overrun today.', 'The forest lends its strength. It always collects by nightfall.'),
   // · Regrowth — the RAISE as a spell: a fallen creature back to hand
   scaleSpell('756c5298-96d3-4c40-ba40-52f74b28dda5', 'Second Spring', 'gaian', 2, 'common', 'Return target fallen creature to your hand.', 'Nothing the forest drops is lost. It is only early.'),
   // · Clone — SHIFTING: nobody knows its size until it lands
@@ -501,8 +509,8 @@ const OWN_CARD_LIST: OwnCard[] = [
   ...NO_PRINT,
     imageArt: 'art/e1b16d4e-b6b7-466e-a4af-9a62eb42909f.webp',
   },
-  // OLIVE (card-sets.ts) — a set that stands alone: ancient Greece in sixty-six
-  // cards, twelve per faction (thirteen Gaian) and five relics, on the mechanics the card
+  // OLIVE (card-sets.ts) — a set that stands alone: ancient Greece in seventy-nine
+  // cards, thirteen per faction (twenty-one Gaian) and six relics, on the mechanics the card
   // script already has. Its GODS are the five rare creatures of the
   // sub-type God, told by what people called them: no card names one.
   // Tuned down once, all but the gods, on the simulator (card-sets.md 0.34).
@@ -582,6 +590,93 @@ const OWN_CARD_LIST: OwnCard[] = [
   oliveEnchantment('169e0f51-eb3c-42e6-a41d-bb276a19209c', 'Song in the Blood', 'houseOfNobles', 3, 'common', 'Enchanted creature gets -3/-0.', 'He still hums it. He has not lifted the sword since.'),
   oliveEnchantment('7a383c06-ae09-42e7-8ae5-a994ed3fff69', 'Endless Thirst', 'darkLegion', 3, 'common', 'Enchanted creature gets -1/-1.', 'The water comes up to his chin. It always goes down again.'),
   olive(scaleCreature('1057ff5b-e743-4021-ab49-073df438a495', 'Keeper of the White Root', 'gaian', 'Human', 2, 'uncommon', 1, 2, 'Once: Destroy every enemy enchantment on target creature.', 'Black at the root, white at the flower. Chew, and be yourself again.')),
+  // the set's MAIN CHARACTER (card-sets.md 0.51) — and his lamp
+  olive(scaleCreature('9cc02f52-dce7-4d3b-91e4-603ce6590474', 'Ahren of the Drifting Isles', 'gaian', 'Human Alchemist', 4, 'rare', 3, 3, 'Indestructible.\nBreach: Put a +1/+1 counter on me.', 'He fell off the edge of the world once. He came back taller.')),
+  olive(relic('4885eff7-3fd0-497b-b2be-5eceba60c4d2', 'Ahren\'s Lamp', 2, 'rare', 'Use: Target creature with a +1/+1 counter gains dual attack today.', 'It grants nothing to those who have not grown.')),
+  // the COUNTERS (card-sets.md 0.53) — Gaian's theme around First Rain …
+  oliveLegend('12f94bc7-a2c0-47a2-ab6d-69e3576e0c99', 'First Rain', 'gaian', 2, 'rare', 'Creatures you cast arrive with a +1/+1 counter.', 'It fell for one night. By morning everything had ideas.'),
+  olive(scaleCreature('c8e0d720-494a-4e38-9e45-92982fd96143', 'Young Centaur', 'gaian', 'Centaur', 1, 'common', 1, 1, 'Ranged.', 'All legs. He will grow into the bow.')),
+  olive(scaleCreature('0ff74730-c516-4f9f-98ff-7285b0902346', 'Dryad of the Young Olive', 'gaian', 'Dryad', 2, 'common', 1, 1, 'Once: Put a +1/+1 counter on target creature.', 'She is forty. The tree considers that a promising start.')),
+  olive(scaleCreature('e3474858-bd3d-4cd3-813f-e61425056c80', 'Scarred Bear', 'gaian', 'Bear', 3, 'uncommon', 2, 3, 'Wounded: Put a +1/+1 counter on me.', 'Every hunter left something in it. It kept all of it.')),
+  olive(scaleCreature('f566c2fb-d6f8-4876-b9b6-07f2d325c5e7', 'Keeper of the Orchard', 'gaian', 'Human', 3, 'uncommon', 2, 2, 'Use: Your creatures with a +1/+1 counter get +1/+1 today.', 'She prunes in winter. In summer they listen to her.')),
+  olive(scaleSpell('edd2533c-7923-46fb-9df0-c07535774277', 'Watered by Hand', 'gaian', 1, 'common', 'Put a +1/+1 counter on target creature.', 'One jug, every evening, for nine years.')),
+  oliveEvent('77dc7235-ffad-47bd-a35c-6e746ab454f7', 'Sudden Harvest', 'gaian', 2, 'uncommon', 'Your creatures with a +1/+1 counter get +2/+0 today.', 'Nobody had sown for war. It came up anyway.'),
+  // … and one answer for each other faction: dead against a host without any
+  olive(scaleSpell('c6a30f89-4737-412f-8e2c-07aa31fcbd86', 'Tall Poppies', 'empire', 3, 'common', 'Destroy target creature with a +1/+1 counter.\nYour castle gains 1 defence.', 'Ask him how to rule. He will walk through the field and say nothing.')),
+  olive(scaleSpell('c9475deb-ecab-4890-8ba9-3ae1434ce079', 'The Iron Bed', 'redBanner', 2, 'common', 'Destroy target creature with a +1/+1 counter.', 'Every guest fits. He sees to that.')),
+  oliveEvent('150eaea1-6cf5-4a05-acae-caa8ab2b6f46', 'Salt the Roots', 'houseOfNobles', 3, 'common', 'Destroy target creature with a +1/+1 counter.\nAttackers without flying get -1/-0 today.', 'The sea came a mile inland, and only stayed an hour.'),
+  olive(scaleSpell('2ae0acb8-058a-42fa-a4a8-c4e602d03195', 'Pride Before the Pit', 'darkLegion', 2, 'common', 'Destroy target creature with a +1/+1 counter.', 'He had never been taller. It made the edge easier to find.')),
+  // the THIRD WAVE (card-sets.md 0.56) — the set's ANSWERS: two interaction
+  // spells per faction, each in its faction's way. Gaian destroys the small —
+  // by attack or by defence; the Red Banner deals its damage; the House of
+  // Nobles bounces and freezes; the Dark Legion weakens and destroys; the
+  // Empire raises walls and holds its peace.
+  olive(scaleSpell('f162a473-59ab-46e5-84f1-037ef050904a', 'Sacred Truce', 'empire', 3, 'uncommon', 'Creatures deal no damage to your castle today.', 'For the days of the games, even the spear waits.')),
+  olive(scaleSpell('7feb39fd-ede7-41da-90de-7c528f7452c1', 'Marble Ramparts', 'empire', 3, 'common', 'Your castle gains 3 defence.', 'Quarried from the hill the city is named for.')),
+  oliveEvent('02509827-c8cb-4c5b-80dc-c1d1e18b041b', 'Bronze Spearpoint', 'redBanner', 3, 'common', 'Deal 2 damage to any target.', 'The point settles what the speech cannot.'),
+  oliveEvent('30ba5374-c842-4e57-9b4b-0bbb6340658a', 'Ashen Volley', 'redBanner', 4, 'common', 'Deal 2 damage to any target.\nYour castle gains 1 defence.', 'They loosed at dusk. The night arrived early.'),
+  olive(scaleSpell('763173de-d5ac-4177-9a03-468235e7b137', 'Strangling Fig', 'gaian', 3, 'common', 'Destroy target creature with defence 3 or less.', 'The watchtower took thirty years to raise. The fig took one.')),
+  olive(scaleSpell('4835327c-dcd7-4b1f-a179-0f23025ebdee', 'Goat-Gnawed Vines', 'gaian', 2, 'common', 'Destroy target creature with defence 1 or less.', 'The vines came back every spring. The herd saw to it that nothing else did.')),
+  olive(scaleSpell('a09f2bcb-2757-44bb-9ab6-9c1c8edbd8b5', 'Pulled by the Current', 'houseOfNobles', 2, 'uncommon', 'Return target creature to its owner\'s hand.', 'He swam well. The current simply swam better.')),
+  olive(scaleSpell('bb33cc6b-a684-4a57-83c9-5e4d7fae1a42', 'Numb of the Deep', 'houseOfNobles', 3, 'common', 'Freeze target creature with attack 3 or less.', 'The winter keeps a room at the bottom of the sea, and lends it out.')),
+  olive(scaleSpell('ac5b7b14-02e6-4422-953d-db01213f3a85', 'Keres\' Touch', 'darkLegion', 4, 'uncommon', 'Destroy target creature with defence 4 or less.', 'They do not choose. They only arrive first.')),
+  olive(scaleSpell('c9c4dda1-9e1d-462c-a1b7-08017acffb3c', 'Stygian Withering', 'darkLegion', 3, 'common', 'Target creature gets -2/-2 today.', 'An oath binds gods. A sip of the river unbinds soldiers.')),
+  // the FOURTH WAVE (card-sets.md 0.57) — a FOCUSSED STRIKE creature for every
+  // faction the Empire does not hold: its damage to the castle cannot be
+  // prevented, so no peace can hold it. Olive alone had no striker outside
+  // Athens (the power table, card-sets.md 0.56: the peaces lead the defence).
+  olive(scaleCreature('1d9ecfac-882d-4692-ae7e-b805a6c3e1ab', 'Third-Rank Spear', 'redBanner', 'Spartan Soldier', 2, 'common', 2, 1, 'Focussed strike.', 'He fights in the second line. The point arrives all the same.')),
+  olive(scaleCreature('c003a65d-a4c8-4c73-83dc-b55970ca2d55', 'Ridge Boar', 'gaian', 'Boar', 2, 'common', 2, 1, 'Focussed strike.', 'It goes where it is pointed, through whatever is there.')),
+  olive(scaleCreature('174ebf26-9040-4cf5-9e98-089ce0ea3664', 'Reef Lancer', 'houseOfNobles', 'Seafolk Soldier', 2, 'common', 2, 1, 'Focussed strike.', 'She strikes from the trough of the wave, where no shield looks.')),
+  olive(scaleCreature('748d5e05-b1eb-4781-8701-34decb110d6c', 'Fallen Lancer', 'darkLegion', 'Shade', 3, 'common', 3, 1, 'Focussed strike.', 'He died holding the spear. He has not let go of it since.')),
+  // the FIFTH WAVE (card-sets.md 0.58) — the GENERIC SIX: one plain body per
+  // faction and one plain equipment, below the curve on purpose. The set
+  // reads a little weaker for them, and 99 cards seat nine rosters exactly.
+  olive(scaleCreature('6589a2fc-9213-4b01-a5fd-92461d92baa0', 'Gate Watchman', 'empire', 'Human', 2, 'common', 1, 3, '', 'Two thousand years of stone, and his shift is one of them.')),
+  olive(scaleCreature('7740c566-9273-40da-a346-65cb733686de', 'Dust-Yard Boxer', 'redBanner', 'Human', 2, 'common', 2, 1, '', 'There are no rounds in the dust.')),
+  olive(scaleCreature('2d140c29-5ace-4596-b6ea-0c15619fc2a1', 'Hill Lark', 'gaian', 'Bird', 1, 'common', 1, 1, 'Flying.', 'Nobody lays siege to the sky.')),
+  olive(scaleCreature('a3af194e-5a98-415e-aa85-902e33c1bba2', 'Deckhand', 'houseOfNobles', 'Seafolk Mariner', 3, 'common', 3, 2, '', 'He bails, he rows, he climbs. The ram is somebody else\'s glory.')),
+  olive(scaleCreature('46bf074e-ef2a-466d-82b8-34e30a4fce28', 'Tomb Moth', 'darkLegion', 'Moth', 2, 'common', 1, 2, 'Flying.', 'It lays its eggs where names are forgotten.')),
+  oliveEquipment('a06afe99-897f-40ef-bf36-c7b9bcee489c', 'Shepherd\'s Crook', 1, 'common', 'Equip: Bearer gets +1/+0.', 'Count the flock at dusk. Nine of nine.'),
+  // the SIXTH WAVE (card-sets.md 0.59) — ENCHANTMENTS AND THE BREAK: a boon
+  // or a curse for every faction that lacked one side (the House of Nobles
+  // and the Dark Legion had no boon, the Empire and the Red Banner no
+  // curse), and a BREAK creature for every faction the Keeper of the White
+  // Root does not stand for. Each was measured on its own on the two seed
+  // sets (card-sets.md 0.59); the curses read their factions' curse tier.
+  oliveEnchantment('08c2721f-32ad-40e3-b7d7-44177202a6e3', 'Heart of Marble', 'empire', 3, 'uncommon', 'Enchanted creature gets +2/+2.', 'Fear came to the door. Marble answered.'),
+  oliveEnchantment('012e7899-b0e2-4820-8d92-d689b700116c', 'The Winged Standard', 'redBanner', 2, 'uncommon', 'Enchanted creature gets +1/+1.\nEnchanted creature has flying.', 'The banner cannot be caught. It was never still long enough.'),
+  oliveEnchantment('f257b244-c85f-4b0a-a2c2-e5cc4118928a', 'The Reef\'s Sting', 'houseOfNobles', 3, 'common', 'Enchanted creature gets +1/+1.\nEnchanted creature has deadly.', 'The barbs point backwards. The sea does not give it back.'),
+  oliveEnchantment('d9679c1c-f26d-42fb-b149-10191553b728', 'Grave Garland', 'darkLegion', 2, 'common', 'Enchanted creature gets +2/+1.', 'The dead threw their garlands. They are letting the living borrow them.'),
+  oliveEnchantment('fb50fbc1-9777-4303-b0af-5c2a03702b14', 'The Lead Coin', 'empire', 2, 'common', 'Enchanted creature gets -2/-1.', 'It spends like silver. It weighs like a debt.'),
+  oliveEnchantment('aecea24a-f44e-4b70-8528-a948109b2e7f', 'The Trembler\'s Cloak', 'redBanner', 4, 'uncommon', 'Enchanted creature cannot attack.', 'No law flogs him. The cloak does it every morning.'),
+  oliveEnchantment('d324b6d1-9453-4428-b345-f8455bee5ca7', 'The Undertow', 'houseOfNobles', 2, 'common', 'Enchanted creature gets -1/-1.', 'He was a strong swimmer. The sea collects them all.'),
+  oliveEnchantment('2828fad8-5464-4464-a3b4-f8f3994a4890', 'The Long Withering', 'darkLegion', 4, 'uncommon', 'Enchanted creature gets -2/-2.', 'He fought all morning. By dusk the river had most of him.'),
+  olive(scaleCreature('0ea3cca6-55c1-4a5b-a327-cdc4b7923ec1', 'Censer-Bearer', 'empire', 'Human', 2, 'uncommon', 1, 3, 'Once: Destroy every enemy enchantment on target creature.', 'He walks the ranks at dusk. Whatever clings, the smoke takes.')),
+  olive(scaleCreature('92b4ba8b-559a-414d-b1a5-d268c428780c', 'Net-Cutter', 'houseOfNobles', 'Seafolk', 2, 'common', 1, 2, 'Once: Destroy every enemy enchantment on target creature.', 'One stroke, under the knot. Every net has one.')),
+  olive(scaleCreature('e95a021a-1504-4e8a-b873-6ce96d1caaff', 'Oath-Breaker', 'redBanner', 'Human', 2, 'common', 2, 2, 'Sacrifice: Destroy every enemy enchantment on target creature.', 'The oath said never. His brother said now.')),
+  olive(scaleCreature('9dd8b8af-7307-4546-b7b2-288eb1ac749c', 'Pale Attendant', 'darkLegion', 'Shade', 2, 'uncommon', 2, 2, 'Use: Destroy every enemy enchantment on target creature.', 'They followed him home from the river. They are very thorough.')),
+  // the SEVENTH WAVE (card-sets.md 0.61) — HEAVIES, RAMP AND THE SUPPRESS:
+  // the new mechanic (`The enemy castle's bonus is disabled …`) sits on the
+  // top of the curve the set had no cards on — a `Use:` engineer for the
+  // Empire, breaches for the Red Banner (for good), the House of Nobles
+  // (a focussed striker: no peace holds it) and the Dark Legion — with the
+  // mana bursts that pay for them, one per faction, and the Campaign Chest
+  // to field a heavy a day early.
+  olive(scaleCreature('e8d72791-e87f-481d-af15-adc913a125e6', 'The Bronze Titan', 'empire', 'Giant', 6, 'rare', 5, 5, 'Bodyguard.\nUse: The enemy castle\'s bonus is disabled today.', 'It does not besiege. It is the siege.')),
+  olive(scaleCreature('5b910962-0eb3-496b-8ace-10e72b7c409a', 'War Elephant', 'empire', 'Elephant', 5, 'uncommon', 4, 4, 'Overrun, charge.', 'It will not walk alone. Nothing that size walks alone.')),
+  olive(scaleSpell('27e1edab-463d-4f30-8f97-99912c4d9a1e', 'War Treasury', 'empire', 3, 'uncommon', 'Gain 4 Empire mana today.', 'The quartermaster opens the vault twice a campaign: once to start one, once to end it.')),
+  olive(scaleCreature('d0f24d60-15e7-4956-9340-54caf15f7a5b', 'The Siege-Breaker', 'redBanner', 'Giant', 7, 'rare', 6, 6, 'Overrun.\nBreach: The enemy castle\'s bonus is disabled for good.', 'Walls have rules. It was made to break rules.')),
+  olive(scaleCreature('1bfa8ad8-f177-4251-b351-e01fa06a89f4', 'The Fire-Drake of the Pass', 'redBanner', 'Dragon', 6, 'rare', 5, 5, 'Flying.\nBreach: Deal 3 damage to the enemy castle.', 'The pass is named for what it did to the last army that tried it.')),
+  oliveEvent('c582c47f-0cdc-4916-b7b2-0bbe13d3f527', 'Burning Stores', 'redBanner', 2, 'common', 'Gain 2 Red Banner mana today.\nDeal 1 damage to the enemy castle.', 'Why garrison a granary when you can spend it?'),
+  olive(scaleCreature('588dbd61-5389-468e-a6be-84b5b40c3da9', 'The Ancient of the Grove', 'gaian', 'Treefolk', 6, 'rare', 5, 6, 'Overrun.\nWounded: Put a +1/+1 counter on me.', 'It has stood through every axe that ever touched it. Each one taught it something.')),
+  olive(scaleSpell('435eca0d-f0bc-4a5c-8c82-b5855849480d', 'Break the Sigil', 'gaian', 2, 'uncommon', 'The enemy castle\'s bonus is disabled today.', 'Every ward is a promise. Roots do not keep promises.')),
+  olive(scaleSpell('e484dd1e-d53b-4391-b6dd-2e6c58d8f1d6', 'Wild Sap', 'gaian', 2, 'common', 'Gain 3 Gaian mana today.', 'The spring runs sweet where the old tree was felled.')),
+  olive(scaleCreature('d5c1e6a6-529b-4536-bce4-679ed39a14d2', 'The Strait Leviathan', 'houseOfNobles', 'Sea Monster', 6, 'rare', 5, 5, 'Focussed strike.\nBreach: The enemy castle\'s bonus is disabled today.', 'The harbour chain was a formality. The lighthouse, too.')),
+  olive(scaleSpell('739d65e2-01c3-4c4d-9127-12fa89c2fb51', 'Salvage of the Strait', 'houseOfNobles', 2, 'common', 'Gain 3 House of Nobles mana today.', 'The strait keeps what it takes. Sometimes it lets it be taken back.')),
+  olive(scaleCreature('45e4ebc1-fb9f-4ad9-aa1f-7c7b23a33f49', 'The Grave Colossus', 'darkLegion', 'Shade', 4, 'uncommon', 3, 3, 'Breach: The enemy castle\'s bonus is disabled today.', 'A city\'s luck is only as old as its dead. It carries all of them.')),
+  olive(scaleCreature('f236276b-2827-4b83-b2f1-eb02c27ef2b8', 'Grave Tither', 'darkLegion', 'Shade', 2, 'common', 1, 1, 'Sacrifice: Gain 2 Dark Legion mana today.', 'The dead tithe too. They always paid on time.')),
+  olive(relic('45ea02da-bdab-470d-aaeb-022bc3ec7d11', 'The Campaign Chest', 4, 'rare', 'Use: Gain 2 mana of the battlefield\'s faction today.', 'It rides at the back of the column, and everything ahead of it moves faster.')),
 ];
 
 /** Our own cards, each with the print of its set. */

@@ -62,6 +62,7 @@ import {
   siegeDayRefusal,
   siegeEffectSummary,
   siegeEffectTarget,
+  siegeEffectIsIt,
   siegeScriptOf,
   type SiegeAbilityHead,
   type SiegeCityBonus,
@@ -256,6 +257,9 @@ export interface SiegeCreature {
   attack: number;
   defence: number;
   dead: boolean;
+  /** It holds a +X/+Y COUNTER — what "target creature with a +1/+1
+   *  counter" asks for. Lost with the body when it is bounced. */
+  countered?: boolean;
   keywords: SiegeKeyword[];
   subTypes: string[];
   /** A COPY (a token) — the card it is a copy of: whose face it shows. */
@@ -365,6 +369,13 @@ export interface SiegeState {
   wall: number;
   /** The defended city's bonus for its defender — in force all week. */
   bonuses: SiegeCityBonus[];
+  /** THE CASTLE'S BONUS IS OFF — a suppress (card-script.md): the city's
+   *  one line does nothing. `bonusOffUntil` is the LAST battle day it does
+   *  nothing (a cast or an ability during the day: that day; a `Breach:`: it
+   *  resolves at dusk, so the NEXT one — that night's thorns and rebuild
+   *  included); `bonusOffForGood`: the whole week. */
+  bonusOffUntil?: number;
+  bonusOffForGood?: boolean;
   creatures: SiegeCreature[];
   relics: SiegeRelic[];
   /** The cards attached to the host's creatures, and loose equipment. */
@@ -407,8 +418,9 @@ export interface SiegeInForce {
   day: number;
   amount: number;
   /** WHAT lasts: absent — the city gives `amount` more mana each day (the
-   *  ramp); `forge` — its owner's relics cost `amount` less. */
-  what?: 'forge';
+   *  ramp); `forge` — its owner's relics cost `amount` less; `blessing` —
+   *  every creature its owner casts arrives with a +amount/+amount counter. */
+  what?: 'forge' | 'blessing';
   /** How: a `legendary` effect (a spell that stays in force — one per
    *  player), a plain `spell` (none in our set: a spell whose effect
    *  lasts is a Legendary Effect), a creature's `arrival`, `fallen` or `breach` line, its
@@ -421,6 +433,12 @@ export interface SiegeInForce {
  *  engine, the pilot and the read models all price a relic with it. */
 export function siegeRelicDiscount(state: Pick<SiegeState, 'inForce'>, userId: string): number {
   return state.inForce.reduce((sum, f) => sum + (f.userId === userId && f.what === 'forge' ? f.amount : 0), 0);
+}
+
+/** The counter a creature `userId` casts right now arrives with — the
+ *  blessing in force for them (a Legendary Effect: one at a time). */
+export function siegeBlessing(state: Pick<SiegeState, 'inForce'>, userId: string): SiegeInForce | undefined {
+  return state.inForce.find((f) => f.userId === userId && f.what === 'blessing');
 }
 
 export interface SiegeCityInput {
@@ -452,6 +470,8 @@ export function siegeInitialCity(city: SiegeCityInput): SiegeState {
     cityName: city.name,
     cityFaction: city.faction,
     wall: city.defence,
+    bonusOffUntil: undefined,
+    bonusOffForGood: false,
     creatures: [],
     relics: [],
     attachments: [],
@@ -483,16 +503,19 @@ export const siegeTokenKind = (label: string, attack: number, defence: number): 
 export type SiegePlayAction = 'cast' | 'use';
 
 /** One play. `slot` is its position within the day across BOTH sides —
- *  the order it was made in; a side's plays resolve in it. Bolts carry the enemy target,
- *  buffs their own target, everything else none. */
+ *  the order it was made in; a side's plays resolve in it. Bolts carry the
+ *  enemy targets, buffs their own, everything else none. A spell with
+ *  several targeted lines carries ONE target PER LINE, in printed order —
+ *  an `It …` line shares the line before it and asks for no pick of its
+ *  own (`siegePickCount`). */
 export interface SiegePlayInput {
   userId: string;
   slot: number;
   card: SiegeCard;
   /** Default: a cast. */
   action?: SiegePlayAction;
-  /** A board id (card or token id). */
-  targetCardId?: string;
+  /** Board ids (card or token ids), one per targeted line, in printed order. */
+  targetCardIds?: string[];
 }
 
 export interface SiegeDayInput {
@@ -805,6 +828,26 @@ export function siegeBonus<K extends SiegeCityBonus['kind']>(
   return bonuses.find((b): b is Extract<SiegeCityBonus, { kind: K }> => b.kind === kind);
 }
 
+/** Is the city's bonus disabled on `day`? — a suppress laid on it (null
+ *  day: no day, so no). */
+export function siegeBonusOff(
+  state: Pick<SiegeState, 'bonusOffUntil' | 'bonusOffForGood'>,
+  day: number | null | undefined,
+): boolean {
+  return day != null && (state.bonusOffForGood === true || (state.bonusOffUntil ?? -1) >= day);
+}
+
+/** The city's bonuses IN FORCE on `day` — a suppress has them disabled:
+ *  the day its cast or ability named, through the next day when a `Breach:`
+ *  laid it, or for the week (`for good`). Every reader of the city's bonus
+ *  reads this — the dusk plan, the costs, the thorns and the rebuild. */
+export function siegeBonusesInForce(
+  state: Pick<SiegeState, 'bonuses' | 'bonusOffUntil' | 'bonusOffForGood'>,
+  day: number,
+): SiegeCityBonus[] {
+  return siegeBonusOff(state, day) ? [] : state.bonuses;
+}
+
 /**
  * What the defended city changes about the cost of a side's NEXT cast
  * today — the defender's first spell is cheaper (`discount`), the
@@ -1060,6 +1103,11 @@ export function siegeEffectForRole(effect: SiegeEffect, defending: boolean): str
       // it falls on what the opponent casts the SAME day — and the
       // attacker's plays have resolved before the defender's
       return defending ? 'the attacker casts nothing more today' : null;
+    case 'suppress':
+      // only the defended castle carries a bonus — the attacker's stays home
+      return defending ? 'only the defended castle has a bonus' : null;
+    case 'blessing':
+      return defending ? SIEGE_NO_HOST : null;
     case 'forge':
     case 'rewind':
       return defending ? SIEGE_NO_RELIC : null;
@@ -1070,7 +1118,7 @@ export function siegeEffectForRole(effect: SiegeEffect, defending: boolean): str
  *  as it stands (sanctuary reads the day, a bodyguard the host). */
 export interface SiegeBoardNow {
   day: number;
-  host: readonly Pick<SiegeCreature, 'cardId' | 'userId' | 'dead' | 'keywords' | 'day' | 'faction'>[];
+  host: readonly Pick<SiegeCreature, 'cardId' | 'userId' | 'dead' | 'keywords' | 'day' | 'faction' | 'countered'>[];
   /** How many cards each side's sideboard holds right now (user id →
    *  count) — a fetch and the exchange need one; not given, they are not
    *  judged. */
@@ -1081,6 +1129,9 @@ export interface SiegeBoardNow {
   /** How many relics of each side were USED today and still stand
    *  (user id → count) — a rewind needs one; not given, it is not judged. */
   relicsUsed?: Record<string, number>;
+  /** The enemy castle's bonuses IN FORCE (a suppress already counted) —
+   *  a suppress needs one to disable; not given, it is not judged. */
+  bonuses?: readonly SiegeCityBonus[];
 }
 
 /** The enchantments a BREAK of `actorId`'s would destroy on `cardId`: the
@@ -1132,8 +1183,13 @@ export function siegeEffectRefusal(
     if ((effect.kind === 'fetch' || effect.kind === 'exchange') && board?.sideboards && !(board.sideboards[actorId]! > 0)) return 'your sideboard is empty';
     // the charge needs a host
     if (effect.kind === 'charge' && board && !board.host.some((c) => !c.dead && c.userId === actorId)) return 'no host to charge';
+    // a buff for the GROWN needs one that has
+    if (effect.kind === 'buff' && effect.countered && board && !board.host.some((c) => !c.dead && c.userId === actorId && c.countered)) return 'no creature of yours has a +1/+1 counter';
     // a rewind needs a relic that was used today
     if (effect.kind === 'rewind' && board?.relicsUsed && !(board.relicsUsed[actorId]! > 0)) return 'no relic of yours was used today';
+    // a suppress needs a bonus that does something: a plain wall, or the
+    // disable already laid, holds none
+    if (effect.kind === 'suppress' && board?.bonuses && board.bonuses.length === 0) return 'no castle bonus to disable';
     return null;
   }
   if (side === 'fallen') {
@@ -1159,9 +1215,11 @@ export function siegeEffectRefusal(
     return 'indestructible — damage and destroy do nothing to it';
   }
   if (effect.kind === 'destroy') {
+    if (effect.countered && !target.countered) return 'it has no +1/+1 counter';
     if (effect.maxAttack != null && target.attack > effect.maxAttack) return `its attack is above ${effect.maxAttack}`;
     if (effect.maxDefence != null && target.defence > effect.maxDefence) return `its defence is above ${effect.maxDefence}`;
   }
+  if (effect.kind === 'grant' && effect.countered && !target.countered) return 'it has no +1/+1 counter';
   if (effect.kind === 'break' && board?.attachments && siegeBreakable(board.attachments, actorId, target.cardId).length === 0) return 'no enemy enchantment on it';
   if (effect.kind === 'bind' && keywords?.includes('flying')) return 'a flyer cannot be held';
   if (effect.kind === 'freeze') {
@@ -1172,25 +1230,80 @@ export function siegeEffectRefusal(
 }
 
 /**
+ * How many targets a spell's (or an ability's) cast asks for as `defending`
+ * casts it: one per targeted line; an `It …` line shares the line before
+ * it, an enchantment's lasting lines share the creature it is cast at, and
+ * the other role's lines ask for nothing.
+ */
+export function siegePickCount(effects: SiegeEffect[], defending: boolean): number {
+  let count = 0;
+  let lasting = false;
+  for (const effect of effects) {
+    if (siegeEffectForRole(effect, defending) != null) continue;
+    if (isSiegeLasting(effect)) {
+      if (!lasting) count++;
+      lasting = true;
+      continue;
+    }
+    if (siegeEffectIsIt(effect) || siegeEffectTarget(effect) === 'none') continue;
+    count++;
+  }
+  return count;
+}
+
+/**
+ * The targeted line that asks for pick `n` (0-based) — so the client can
+ * check one pick's legality while the others are still open. Null: the
+ * spell has no such line.
+ */
+export function siegeLineEffect(effects: SiegeEffect[], defending: boolean, n: number): SiegeEffect | null {
+  let count = 0;
+  let lasting = false;
+  for (const effect of effects) {
+    if (siegeEffectForRole(effect, defending) != null) continue;
+    if (isSiegeLasting(effect)) {
+      if (!lasting) {
+        lasting = true;
+        if (count === n) return effect;
+        count++;
+      }
+      continue;
+    }
+    if (siegeEffectIsIt(effect) || siegeEffectTarget(effect) === 'none') continue;
+    if (count === n) return effect;
+    count++;
+  }
+  return null;
+}
+
+/**
  * Why a whole play (a spell's effects, or one ability's effect) is refused:
  * nothing in it that this role can use, or one of its usable effects needs
- * a target it does not have. Null = it resolves (effects for the other
- * role are skipped).
+ * a target it does not have. `targets` is ALIGNED with `effects` — one
+ * entry per line, in printed order (an `It …` line repeats the entry before
+ * it). Null = it resolves (effects for the other role are skipped).
  */
 export function siegePlayRefusal(
   effects: SiegeEffect[],
   actorId: string,
   defending: boolean,
-  target: SiegeCreature | undefined,
-  keywords?: readonly SiegeKeyword[],
+  targets: (SiegeCreature | undefined)[] = [],
+  keywords?: readonly (readonly SiegeKeyword[] | undefined)[],
   board?: SiegeBoardNow,
 ): string | null {
-  const usable = effects.filter((e) => siegeEffectForRole(e, defending) == null);
-  if (usable.length === 0) return (effects[0] && siegeEffectForRole(effects[0], defending)) ?? 'nothing to do';
-  for (const effect of usable) {
-    const why = siegeEffectRefusal(effect, actorId, defending, target, keywords, board);
+  let usable = 0;
+  let other: SiegeEffect | undefined;
+  for (let i = 0; i < effects.length; i++) {
+    const effect = effects[i]!;
+    if (siegeEffectForRole(effect, defending) != null) {
+      other ??= effect;
+      continue;
+    }
+    usable++;
+    const why = siegeEffectRefusal(effect, actorId, defending, targets[i], keywords?.[i] ?? targets[i]?.keywords, board);
     if (why) return why;
   }
+  if (usable === 0) return (other && siegeEffectForRole(other, defending)) ?? 'nothing to do';
   return null;
 }
 
@@ -1231,7 +1344,8 @@ export function siegeTargetSurcharge(keywords: readonly SiegeKeyword[] | undefin
  * they defend (relics are the attacker's), it is not on their board, it
  * was already used today, or its ability holds nothing for them. An
  * EQUIPMENT is used by moving it: it needs `target`, a standing creature
- * of theirs that does not carry it (the day it is cast counts as its use).
+ * of theirs that does not carry it (the day it is cast counts as its use);
+ * so does a relic that gives a keyword.
  * A refused use costs nothing.
  */
 export function siegeUseRefusal(
@@ -1240,7 +1354,8 @@ export function siegeUseRefusal(
   actorId: string,
   defending: boolean,
   day: number,
-  target?: SiegeCreature,
+  /** ALIGNED with the ability's (or the relic's) effects — one entry per line. */
+  targets: (SiegeCreature | undefined)[] = [],
   board?: SiegeBoardNow,
 ): string | null {
   if (defending) return SIEGE_NO_RELIC;
@@ -1249,22 +1364,23 @@ export function siegeUseRefusal(
     // a creature's ABILITY — it stands on my board and is ready (a
     // `Once:` not used yet, a `Use:` not used today); what it does needs
     // its own target. A REPEAT needs a spell to cast again, and that
-    // spell's target
+    // spell's targets — the picks the ability's own lines leave over
     const creature = state.creatures.find((c) => c.cardId === card.id && c.userId === actorId && !c.dead);
     if (!creature?.ability?.length) return 'not on your board';
     if (creature.head === 'once' && creature.used) return 'already used';
     if (creature.head === 'use' && creature.usedDay === day) return 'already used today';
     const plain = creature.ability.filter((e) => e.kind !== 'repeat');
     if (plain.length > 0) {
-      const why = siegePlayRefusal(plain, actorId, defending, target, undefined, board);
+      // aligned with the WHOLE ability — the repeat consumes no pick of its own
+      const why = siegePlayRefusal(plain, actorId, defending, targets, undefined, board);
       if (why) return why;
     }
     if (plain.length < creature.ability.length) {
       const last = state.lastSpell[actorId];
       const spell = last ? siegeRoleFor(last, defending) : undefined;
       if (!spell || !('effects' in spell)) return 'no spell to repeat';
-      const aimed = isSiegeAimed(spell) ? target : undefined;
-      const why = siegePlayRefusal(spell.effects, actorId, defending, aimed, undefined, board);
+      const left = targets.slice(siegePickCount(plain, defending));
+      const why = siegePlayRefusal(spell.effects, actorId, defending, left, undefined, board);
       if (why) return why;
     }
     return null;
@@ -1274,6 +1390,7 @@ export function siegeUseRefusal(
     const equipment = state.attachments.find((a) => a.cardId === card.id && a.userId === actorId && !a.gone);
     if (!equipment) return 'not on your board';
     if (equipment.usedDay === day) return 'already used today';
+    const target = targets[0];
     if (!target || target.dead || target.userId !== actorId) return 'no creature of mine there';
     if (equipment.bearerId === target.cardId) return 'it carries that already';
     return null;
@@ -1283,7 +1400,7 @@ export function siegeUseRefusal(
   if (relic.usedDay === day) return 'already used today';
   // what it does must have something to do — a fetch a sideboard, the
   // charge a host: a refused use spends nothing (a `Sacrifice:` stays)
-  return siegePlayRefusal(role.use, actorId, defending, undefined, undefined, board);
+  return siegePlayRefusal(role.use, actorId, defending, targets, undefined, board);
 }
 
 /**
@@ -1351,15 +1468,74 @@ export function resolveSiegeDay(
   /** The creature a play points at — standing or fallen: the legality
    *  rule (`siegeEffectRefusal`) says which of the two an effect takes. */
   const pointed = (cardId: string | undefined): Live | undefined => (cardId ? board.get(cardId) : undefined);
+  /** The creature each effect aims at: every targeted line takes the next
+   *  pick, in printed order — "Target creature" twice asks for TWO picks,
+   *  free to land on the same creature or on two. An `It …` line, and an
+   *  enchantment's lasting lines, stay on the pick before them; the other
+   *  role's lines take no pick at all. `any` damage, the attacker's, may
+   *  go without one (it hits the castle). A refusal string when the picks
+   *  do not fit the lines. */
+  const aimsOf = (
+    effects: SiegeEffect[],
+    ids: string[],
+    defending: boolean,
+  ): { aims: { effect: SiegeEffect; target: Live | undefined }[]; used: number } | string => {
+    const picks = ids.map(pointed);
+    const aims: { effect: SiegeEffect; target: Live | undefined }[] = [];
+    let next = 0;
+    let previous: Live | undefined;
+    let seen = false;
+    for (const effect of effects) {
+      if (siegeEffectForRole(effect, defending)) continue;
+      if (isSiegeLasting(effect)) {
+        // an enchantment is cast AT one creature: its first lasting line
+        // takes the pick, every line after stays on it
+        if (!seen && next < picks.length) {
+          previous = picks[next++];
+          seen = true;
+        }
+        aims.push({ effect, target: previous });
+        continue;
+      }
+      const aim = siegeEffectTarget(effect);
+      if (aim === 'none') {
+        aims.push({ effect, target: undefined });
+        continue;
+      }
+      if (siegeEffectIsIt(effect)) {
+        if (!seen) return 'an "It" line has no targeted line before it';
+        aims.push({ effect, target: previous });
+        continue;
+      }
+      if (aim === 'any' && !defending && next >= picks.length) {
+        aims.push({ effect, target: undefined });
+        continue;
+      }
+      // a line without a pick (none were sent) aims at nothing — the
+      // legality rule names what is missing ("no enemy creature there")
+      const target = next < picks.length ? picks[next++] : undefined;
+      previous = target;
+      seen = true;
+      aims.push({ effect, target });
+    }
+    if (next < picks.length) return 'the spell does not take that many targets';
+    return { aims, used: next };
+  };
   const nameOf = (c: Live): string => c.base.name ?? 'the creature';
 
-  // the defended city's bonus — in force all week, for its defender
-  const bonuses = state.bonuses;
-  const cityIncome = siegeBonus(bonuses, 'income')?.amount ?? 0;
-  const sharpen = siegeBonus(bonuses, 'sharpen')?.amount ?? 0;
-  const moat = !!siegeBonus(bonuses, 'moat');
-  const warded = !!siegeBonus(bonuses, 'warded');
-  const calm = !!siegeBonus(bonuses, 'calm') && input.day === 0;
+  // the defended city's bonus — in force all week, for its defender — or
+  // DISABLED: a suppress (card-script.md) turns the city's one line off for
+  // the day it names, through the next day when a Breach laid it, or for
+  // the week. It can be laid MID-DAY, so everything after dawn reads the
+  // city as it stands (`bonuses`); the dawn's mana is already drawn —
+  // `cityIncome` was judged at the pool, a disable laid today does not
+  // take it back, one laid yesterday keeps the whole day dry.
+  const bonusesAt = (): readonly SiegeCityBonus[] => siegeBonusesInForce(state, input.day);
+  let bonuses = bonusesAt();
+  const cityIncome = siegeBonus(bonusesAt(), 'income')?.amount ?? 0;
+  const sharpen = (): number => siegeBonus(bonuses, 'sharpen')?.amount ?? 0;
+  const warded = (): boolean => !!siegeBonus(bonuses, 'warded');
+  const calm = (): boolean => !!siegeBonus(bonuses, 'calm') && input.day === 0;
   /** Damage to the castle, as far as the city lets it through: nothing on
    *  a CALM Wednesday; a WARDED city is only hurt by creatures at dusk;
    *  under PEACE nothing a CREATURE deals counts (`by` — without one it is a
@@ -1367,7 +1543,7 @@ export function resolveSiegeDay(
   const hitCastle = (amount: number, atDusk: boolean, by?: Live): number => {
     const who = by ? { ...by.base, gained: ownGrants.get(by.base.cardId) } : undefined;
     const through = !!who && siegeUnpreventable(who);
-    const dealt = !through && (calm || (who && siegePeaceHolds(peace, who)) || (warded && !atDusk)) ? 0 : amount;
+    const dealt = !through && (calm() || (who && siegePeaceHolds(peace, who)) || (warded() && !atDusk)) ? 0 : amount;
     state.wall -= dealt;
     damage += dealt;
     return dealt;
@@ -1375,7 +1551,7 @@ export function resolveSiegeDay(
   /** Why a hit on the castle did nothing. */
   /** TOLLS laid on a side's spells today (user id → mana more). */
   const toll: Record<string, number> = {};
-  const cover = (by?: Live): string => (by && siegePeaceHolds(peace, by.base) ? 'peace holds today' : calm ? 'the city is calm on Wednesday' : 'the city is warded');
+  const cover = (by?: Live): string => (by && siegePeaceHolds(peace, by.base) ? 'peace holds today' : calm() ? 'the city is calm on Wednesday' : 'the city is warded');
   /** What each side has cast today — the city's discount and tax are for
    *  the FIRST spell / creature of the day. */
   const castToday = new Map<string, { spells: number; creatures: number }>([
@@ -1407,7 +1583,7 @@ export function resolveSiegeDay(
     return true;
   };
 
-  const buffs = new Map<string, { attack: number; defence: number; subTypes: string[] | null }[]>();
+  const buffs = new Map<string, { attack: number; defence: number; subTypes: string[] | null; countered?: true }[]>();
   const hostGrants = new Map<string, { keyword: SiegeKeyword; subTypes: string[] | null }[]>();
   const ownGrants = new Map<string, SiegeKeyword[]>();
 
@@ -1428,6 +1604,7 @@ export function resolveSiegeDay(
   const boardNow = (): SiegeBoardNow => ({
     day: input.day,
     host: [...board.values()].map((c) => c.base),
+    bonuses: bonusesAt(),
     attachments: state.attachments,
     sideboards: Object.fromEntries([attackerUserId, defenderUserId].map((id) => [id, siegeHandNow(state, id, input.rosters?.[id]).sideboard.length])),
     relicsUsed: Object.fromEntries(
@@ -1711,7 +1888,7 @@ export function resolveSiegeDay(
     state.creatures.push(creature);
     const live: Live = { base: creature, attack: creature.attack, defence: creature.defence, dead: false, frozen: false, shield: false, doomed: false, fresh: true, by: [] };
     for (const b of buffs.get(creature.userId) ?? []) {
-      if (matchesSubTypes(creature, b.subTypes)) {
+      if (matchesSubTypes(creature, b.subTypes) && (!b.countered || creature.countered)) {
         live.attack += b.attack;
         live.defence += b.defence;
       }
@@ -1730,6 +1907,14 @@ export function resolveSiegeDay(
    * deterministic — (source id, a number unique within the day). An effect
    * that holds nothing for the actor's role is skipped.
    */
+  /** A +X/+Y COUNTER — for good: the printed stats themselves grow. */
+  const addCounter = (c: Live, attack: number, defence: number): void => {
+    c.base.attack += attack;
+    c.base.defence += defence;
+    c.base.countered = true;
+    c.attack += attack;
+    c.defence += defence;
+  };
   /** How a ramp was gained — read from the trigger's key and the play. */
   const inForceVia = (key: number): SiegeInForce['via'] => {
     if (key === FALLEN_KEY) return 'fallen';
@@ -1779,7 +1964,7 @@ export function resolveSiegeDay(
         }
         if (!target || target.dead) return;
         // SHARPEN — the defended city makes its defender's damage spells hit harder
-        const amount = effect.amount + (defending ? sharpen : 0);
+        const amount = effect.amount + (defending ? sharpen() : 0);
         const credit = stopped;
         const how = shrink(target, 0, amount, emit, `${amount} damage`);
         // a creature of my own that I killed is no credit of the defender's
@@ -1820,10 +2005,7 @@ export function resolveSiegeDay(
       case 'counter':
         if (!target || target.dead) return;
         // +X/+Y COUNTERS — permanent: the printed stats themselves grow
-        target.base.attack += effect.attack;
-        target.base.defence += effect.defence;
-        target.attack += effect.attack;
-        target.defence += effect.defence;
+        addCounter(target, effect.attack, effect.defence);
         emit('strengthened', `+${effect.attack}/+${effect.defence} counters — ${nameOf(target)} is now ${target.attack}/${target.defence}`, target.base.cardId);
         return;
       case 'grant': {
@@ -1854,10 +2036,10 @@ export function resolveSiegeDay(
       }
       case 'buff': {
         const list = buffs.get(actor) ?? [];
-        list.push({ attack: effect.attack, defence: effect.defence, subTypes: effect.subTypes });
+        list.push({ attack: effect.attack, defence: effect.defence, subTypes: effect.subTypes, countered: effect.countered });
         buffs.set(actor, list);
         for (const c of board.values()) {
-          if (!c.dead && c.base.userId === actor && matchesSubTypes(c.base, effect.subTypes)) {
+          if (!c.dead && c.base.userId === actor && matchesSubTypes(c.base, effect.subTypes) && (!effect.countered || c.base.countered)) {
             c.attack += effect.attack;
             c.defence += effect.defence;
             touch(c, 'strengthened');
@@ -1930,6 +2112,11 @@ export function resolveSiegeDay(
         );
         emit('strengthened', siegeEffectSummary(effect));
         return;
+      case 'blessing':
+        // COUNTERS on what I cast — in force from now on, for the week
+        state.inForce.push({ userId: actor, cardId: legendary?.id ?? tokenKey[0], name: legendary?.name, day: input.day, amount: effect.amount, what: 'blessing', via: legendary ? 'legendary' : inForceVia(tokenKey[1]) });
+        emit('strengthened', siegeEffectSummary(effect));
+        return;
       case 'rewind': {
         // every relic of mine that was used today is ready again
         const used = state.relics.filter((a) => a.userId === actor && !a.gone && a.usedDay === input.day);
@@ -1994,7 +2181,7 @@ export function resolveSiegeDay(
       case 'blast': {
         // the same host — but damage, not death: a SHARPENING city adds to
         // it, and who lives through it is wounded
-        const amount = effect.amount + sharpen;
+        const amount = effect.amount + sharpen();
         for (const c of [...board.values()]) {
           if (c.dead || c.fresh || c.base.userId !== attackerUserId || c.base.keywords.includes('indestructible')) continue;
           if (shrink(c, 0, amount, emit, `${amount} damage`) !== 'alive') continue;
@@ -2024,10 +2211,7 @@ export function resolveSiegeDay(
         // the creature that prints the line — for good, like a counter
         const me = board.get(tokenKey[0]);
         if (!me || me.dead) return;
-        me.base.attack += effect.attack;
-        me.base.defence += effect.defence;
-        me.attack += effect.attack;
-        me.defence += effect.defence;
+        addCounter(me, effect.attack, effect.defence);
         emit('strengthened', `grows +${effect.attack}/+${effect.defence} — ${nameOf(me)} is now ${me.base.attack}/${me.base.defence}`, me.base.cardId);
         return;
       }
@@ -2053,6 +2237,7 @@ export function resolveSiegeDay(
           dead: false,
           keywords: of.base.keywords.filter((k) => !given.has(k) && k !== 'shifting'),
           subTypes: [...of.base.subTypes],
+          ...(of.base.countered ? { countered: true } : {}),
           ...(of.base.faction ? { faction: of.base.faction } : {}),
           ...(of.base.fallen?.length ? { fallen: of.base.fallen } : {}),
           ...(of.base.wounded?.length ? { wounded: of.base.wounded } : {}),
@@ -2145,6 +2330,26 @@ export function resolveSiegeDay(
         emit('strengthened', `a toll — the opponent's spells cost ${effect.amount} more today`);
         return;
       }
+      case 'suppress': {
+        // THE CASTLE'S BONUS IS OFF — the city's one line does nothing. From
+        // a Breach: (resolving at dusk) it holds through the whole NEXT day,
+        // to its dusk; from a cast or an ability during the day, to THIS
+        // dusk; `for good`: the week. The dusk's own readers go empty at
+        // once (`bonuses`), so tonight's thorns and rebuild are held too.
+        const fromBreach = tokenKey[1] === BREACH_KEY;
+        if (effect.forGood) state.bonusOffForGood = true;
+        else state.bonusOffUntil = Math.max(state.bonusOffUntil ?? -1, fromBreach ? input.day + 1 : input.day);
+        bonuses = bonusesAt();
+        emit(
+          'walled',
+          effect.forGood
+            ? 'the enemy castle\'s bonus is disabled — for good'
+            : fromBreach
+              ? 'the breach — the enemy castle\'s bonus is disabled through tomorrow'
+              : siegeEffectSummary(effect),
+        );
+        return;
+      }
       case 'repeat':
         // a creature's ability — resolved where it is used (the play loop)
         return;
@@ -2206,7 +2411,7 @@ export function resolveSiegeDay(
         fallen.fresh = true;
         // … as a creature that joins: the day's host buffs, and the swarm
         for (const b of buffs.get(actor) ?? []) {
-          if (matchesSubTypes(fallen.base, b.subTypes)) {
+          if (matchesSubTypes(fallen.base, b.subTypes) && (!b.countered || fallen.base.countered)) {
             fallen.attack += b.attack;
             fallen.defence += b.defence;
           }
@@ -2285,7 +2490,9 @@ export function resolveSiegeDay(
 
     if (role.kind === 'relic') {
       if (play.action === 'use') {
-        const why = siegeUseRefusal(state, play.card, play.userId, defending, input.day, undefined, boardNow());
+        // a relic that gives a keyword aims at one of my creatures
+        const aim = alive(play.targetCardIds?.[0]);
+        const why = siegeUseRefusal(state, play.card, play.userId, defending, input.day, aim?.base ? [aim.base] : [], boardNow());
         if (why) {
           push('fizzled', `${why} — the relic is not used`);
           continue;
@@ -2294,7 +2501,7 @@ export function resolveSiegeDay(
         relic.usedDay = input.day;
         if (role.sacrifice) relic.gone = true;
         push('used', role.sacrifice ? 'is sacrificed' : 'is used');
-        for (const effect of role.use) apply(effect, play.userId, undefined, push, [play.card.id, play.slot]);
+        for (const effect of role.use) apply(effect, play.userId, siegeEffectTarget(effect) !== 'none' ? aim : undefined, push, [play.card.id, play.slot]);
         continue;
       }
       if (defending) {
@@ -2321,10 +2528,10 @@ export function resolveSiegeDay(
         push('fizzled', `${SIEGE_NO_RELIC} — the equipment is not ${play.action === 'use' ? 'moved' : 'cast'}`);
         continue;
       }
-      const bearer = alive(play.targetCardId);
+      const bearer = alive(play.targetCardIds?.[0]);
       if (play.action === 'use') {
         // MOVING it — free, once a day, onto another creature of mine
-        const why = siegeUseRefusal(state, play.card, play.userId, defending, input.day, bearer?.base);
+        const why = siegeUseRefusal(state, play.card, play.userId, defending, input.day, bearer?.base ? [bearer.base] : []);
         if (why) {
           push('fizzled', `${why} — the equipment is not moved`);
           continue;
@@ -2375,9 +2582,18 @@ export function resolveSiegeDay(
       }
       // a creature's ABILITY — free, from the board: one time (`Once:`),
       // once a day and instead of its attack (`Use:`), or by dying for it
-      // (`Sacrifice:`)
-      const aim = pointed(play.targetCardId);
-      const why = siegeUseRefusal(state, play.card, play.userId, defending, input.day, aim?.base, boardNow());
+      // (`Sacrifice:`) — one pick per targeted line, and a repeat takes
+      // the picks its spell still needs
+      const picks = play.targetCardIds ?? [];
+      const why = siegeUseRefusal(
+        state,
+        play.card,
+        play.userId,
+        defending,
+        input.day,
+        picks.map((id) => pointed(id)?.base),
+        boardNow(),
+      );
       if (why) {
         push('fizzled', `${why} — the ability is not used`);
         continue;
@@ -2390,9 +2606,34 @@ export function resolveSiegeDay(
       if (!user.base.ability?.some((e) => e.kind === 'repeat')) {
         push('used', head === 'sacrifice' ? 'gives itself up for its ability' : head === 'use' ? 'uses its ability — it does not attack today' : 'uses its ability');
       }
+      let pick = 0;
+      let previous: Live | undefined;
+      let seen = false;
+      const take = (): Live | undefined => {
+        const target = pointed(picks[pick++]);
+        if (target) {
+          previous = target;
+          seen = true;
+        }
+        return target;
+      };
       for (const effect of user.base.ability ?? []) {
         if (effect.kind !== 'repeat') {
-          apply(effect, play.userId, siegeEffectTarget(effect) !== 'none' ? aim : undefined, push, [play.card.id, play.slot]);
+          let aim: Live | undefined;
+          if (isSiegeLasting(effect)) {
+            if (!seen) {
+              previous = take();
+              seen = true;
+            }
+            aim = previous;
+          } else if (siegeEffectTarget(effect) === 'none') {
+            aim = undefined;
+          } else if (siegeEffectIsIt(effect)) {
+            aim = seen ? previous : undefined;
+          } else {
+            aim = take();
+          }
+          apply(effect, play.userId, aim, push, [play.card.id, play.slot]);
           continue;
         }
         // THE REPEAT — my last spell resolves again, unpaid. It is no
@@ -2400,13 +2641,18 @@ export function resolveSiegeDay(
         const last = state.lastSpell[play.userId]!;
         const spell = siegeRoleFor(last, defending) as Extract<SiegeRole, { effects: SiegeEffect[] }>;
         push('used', `repeats ${last.name ?? 'the last spell'} — for free`);
-        const target = isSiegeAimed(spell) ? aim : undefined;
-        const again = (): void => {
-          for (const effect of spell.effects) apply(effect, play.userId, target, push, [play.card.id, play.slot]);
+        const again = aimsOf(spell.effects, picks.slice(pick), defending);
+        if (typeof again === 'string') {
+          push('fizzled', `${again} — the spell is not repeated`);
+          continue;
+        }
+        pick += again.used;
+        const run = (): void => {
+          for (const { effect, target } of again.aims) apply(effect, play.userId, target, push, [play.card.id, play.slot]);
         };
         // a Legendary Effect repeated replaces itself — nothing is gained
-        if (isSiegeLegendary(last)) asLegendary(last, play.userId, push, again);
-        else again();
+        if (isSiegeLegendary(last)) asLegendary(last, play.userId, push, run);
+        else run();
       }
       // SACRIFICE — it dies for it, after its ability resolved; its
       // Fallen line follows (it may have left the board: a withdraw)
@@ -2437,6 +2683,9 @@ export function resolveSiegeDay(
       markCast(play);
       if (neutralised(play, 'creature', push, role.attack)) continue;
       const script = siegeScriptOf(play.card);
+      // a BLESSING in force: it arrives with a counter (a shifting one rolls
+      // first), so its Arrival and the day's buffs find it grown
+      const blessing = siegeBlessing(state, play.userId);
       const live = join({
         cardId: play.card.id,
         name: play.card.name,
@@ -2452,33 +2701,42 @@ export function resolveSiegeDay(
         ...(script.wounded.length > 0 ? { wounded: script.wounded } : {}),
         ...(script.breach.length > 0 ? { breach: script.breach } : {}),
         ...(script.head ? { ability: script.ability, head: script.head } : {}),
+        ...(blessing ? { countered: true } : {}),
       });
-      push('joined', `${live.base.attack}/${live.base.defence} takes the field${script.keywords.includes('shifting') ? ' (shifting rolled)' : ''}`);
+      if (blessing) addCounter(live, blessing.amount, blessing.amount);
+      push('joined', `${live.base.attack}/${live.base.defence} takes the field${script.keywords.includes('shifting') ? ' (shifting rolled)' : ''}${blessing ? ` — with a +${blessing.amount}/+${blessing.amount} counter (${blessing.name ?? 'a blessing'})` : ''}`);
       for (const effect of script.arrival) apply(effect, play.userId, undefined, push, [play.card.id, play.slot]);
       continue;
     }
 
-    // a spell — every targeted effect shares the ONE target (a standing
-    // creature, or a fallen one for a rite), checked
-    // BEFORE payment (a fizzled cast keeps the mana). RANGED: a spell that
-    // targets it costs 1 more.
+    // a spell — every targeted line takes its OWN pick, in printed order
+    // (two picks may land on the same creature or on two), checked BEFORE
+    // payment (a fizzled cast keeps the mana). RANGED costs 1 more PER
+    // target that holds it.
     // (the attacker's damage to ANY target is an order: aimed if they like)
     const anyTarget = !defending && 'effects' in role && role.effects.some((e) => siegeEffectTarget(e) === 'any');
-    const target = isSiegeAimed(role) || anyTarget ? pointed(play.targetCardId) : undefined;
-    if (anyTarget && play.targetCardId && !target) {
+    const aimed = aimsOf(role.effects, play.targetCardIds ?? [], defending);
+    if (typeof aimed === 'string') {
+      push('fizzled', `${aimed} — the spell is not cast`);
+      continue;
+    }
+    const anyAim = anyTarget ? aimed.aims.find((a) => siegeEffectTarget(a.effect) === 'any') : undefined;
+    if (anyAim && (play.targetCardIds?.length ?? 0) > 0 && !anyAim.target) {
       push('fizzled', 'no creature of mine there — the spell is not cast');
       continue;
     }
-    const targetKeywords = target ? [...keywordsNow(target)] : undefined;
-    const why = siegeDayRefusal(play.card, input.day) ?? siegePlayRefusal(role.effects, play.userId, defending, target?.base, targetKeywords, boardNow());
+    const keywords = aimed.aims.map((a) => (a.target ? [...keywordsNow(a.target)] : undefined));
+    const why =
+      siegeDayRefusal(play.card, input.day) ??
+      siegePlayRefusal(role.effects, play.userId, defending, aimed.aims.map((a) => a.target?.base), keywords, boardNow());
     if (why) {
       push('fizzled', `${why} — the spell is not cast`);
       continue;
     }
-    // a ranged target's surcharge; a city's discount on its defender's
-    // first spell of the day
+    // a ranged target's surcharge, per target; a city's discount on its
+    // defender's first spell of the day
     const extra =
-      (role.kind === 'bolt' ? siegeTargetSurcharge(targetKeywords) : 0) +
+      (role.kind === 'bolt' ? keywords.reduce((sum, kw) => sum + siegeTargetSurcharge(kw), 0) : 0) +
       siegeCastExtra(bonuses, defending, role.kind, castToday.get(play.userId)!) +
       (toll[play.userId] ?? 0);
     if (!pay(play.userId, play.card, extra)) {
@@ -2491,14 +2749,22 @@ export function resolveSiegeDay(
     // stays on its creature: it is no spell to repeat)
     if (!role.effects.some(isSiegeLasting)) state.lastSpell[play.userId] = play.card;
     if (neutralised(play, 'spell', push)) continue;
-    // an ENCHANTMENT stays on its target — its lines are lasting effects
-    const lasting = role.effects.filter(isSiegeLasting);
-    if (lasting.length > 0 && target) {
-      enchant(play.card, play.userId, target, lasting.filter((e) => siegeEffectForRole(e, defending) == null), push);
+    // an ENCHANTMENT stays on the creature it is cast at — its lines are
+    // lasting effects, all on that one pick (an enchantment never asks for
+    // a pick per line)
+    const lasting = aimed.aims.filter((a) => isSiegeLasting(a.effect) && a.target);
+    if (lasting.length > 0) {
+      const byTarget = new Map<Live, SiegeLastingEffect[]>();
+      for (const { effect, target } of lasting) {
+        byTarget.set(target!, [...(byTarget.get(target!) ?? []), effect as SiegeLastingEffect]);
+      }
+      for (const [target, effects] of byTarget) {
+        enchant(play.card, play.userId, target, effects.filter((e) => siegeEffectForRole(e, defending) == null), push);
+      }
       continue;
     }
     const resolve = (): void => {
-      for (const effect of role.effects) apply(effect, play.userId, target, push, [play.card.id, play.slot]);
+      for (const { effect, target } of aimed.aims) apply(effect, play.userId, target, push, [play.card.id, play.slot]);
     };
     // a LEGENDARY EFFECT takes its caster's one slot
     if (isSiegeLegendary(play.card)) asLegendary(play.card, play.userId, push, resolve);
@@ -2537,7 +2803,7 @@ export function resolveSiegeDay(
       const names = c.by.filter((b) => b.did === did && b.name).map((b) => b.name);
       return names.length > 0 ? ` by ${names.join(' and ')}` : '';
     };
-    const thorns = siegeBonus(bonuses, 'thorns')?.amount ?? 0;
+    const thornsOf = (): number => siegeBonus(bonuses, 'thorns')?.amount ?? 0;
     /** A dusk outcome of the attacker's own (a Breach, a Fallen line). */
     const atDusk: Emit = (kind, text, cardId) => duskEvent(kind, cardId, attackerUserId, text);
     for (const hit of plan) {
@@ -2564,7 +2830,10 @@ export function resolveSiegeDay(
       // BREACH — its line resolves, every dusk it gets through
       for (const effect of c.base.breach ?? []) apply(effect, attackerUserId, undefined, atDusk, [hit.cardId, BREACH_KEY]);
       // THORNS — the hit costs it: dead at 0 defence, for good (they do
-      // not reach an infiltrator, and damage does nothing to the indestructible)
+      // not reach an infiltrator, and damage does nothing to the
+      // indestructible) — read fresh, so a BREACH's disable (above) holds
+      // from the hit that breached on
+      const thorns = thornsOf();
       if (thorns > 0 && !c.dead && !c.base.keywords.includes('infiltrate') && !c.base.keywords.includes('indestructible')) {
         c.defence -= thorns;
         if (c.defence <= 0) {
@@ -2630,7 +2899,7 @@ export function siegeStops(card: SiegeCard, target: SiegeCreature, sharpen = 0, 
   const role = siegeRoleOf(card);
   if (role.kind !== 'bolt') return null;
   if (board && siegeDayRefusal(card, board.day)) return null;
-  if (siegePlayRefusal(role.effects, '', true, target, undefined, board) != null) return null;
+  if (siegePlayRefusal(role.effects, '', true, [target], undefined, board) != null) return null;
   // a SHARPENING city adds to each "Deal N damage" of its defender's
   const damage = role.damage + sharpen * role.effects.filter((e) => e.kind === 'damage').length;
   if (damage >= target.defence) return 'kill';

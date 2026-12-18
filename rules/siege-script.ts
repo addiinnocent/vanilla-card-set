@@ -26,7 +26,8 @@
  *                                               mine, a curse on an enemy's
  *   relic   Use: <effect>.                   the attacker's — stays on their
  *                                               board; usable once a day
- *                                               (untargeted effects only)
+ *                                               (untargeted effects — or a
+ *                                               keyword for one of my creatures)
  *              Sacrifice: <effect>.             usable once — it leaves the board
  *              <effect>.                        further lines of the ONE ability
  *              Equip: Bearer <lasting>.         EQUIPMENT — cast at one of my
@@ -49,16 +50,20 @@
  *   Target creature gets -X/-Y today.                 (enemy)
  *   Destroy target creature.                          (enemy)
  *   Destroy target creature with attack|defence N or less.
+ *   Destroy target creature with a +1/+1 counter.
  *   Freeze target creature.                           (enemy — it does not
  *   Freeze target creature with attack N or less.      attack today)
  *   Target creature gets +X/+Y today.                 (own)
  *   Put a +X/+Y counter on target creature.           (own, permanent)
  *   Target creature gains <keyword> today.            (own)
+ *   Target creature with a +1/+1 counter gains <keyword> today.  (own — dual
+ *                                                      attack and focussed strike too)
  *   Your castle gains N defence.                      (the defender's wall)
  *   Deal N damage to the enemy castle.                (the attacker's reach)
  *   Deal N damage to the castle.                      (whoever casts it — a
  *                                                      defender hits their own wall)
  *   Your host gets +X/+Y today.     / Your Soldiers get +X/+Y today.
+ *   Your creatures with a +1/+1 counter get +X/+Y today.  (own — the grown ones)
  *   Your host gains <keyword> today. / Your Soldiers gain <keyword> today.
  *   Put a 1/1 Soldier token onto your board.
  *   Gain N <Faction> mana today.    / Gain N mana of the battlefield's faction today.
@@ -95,6 +100,8 @@
  *                                                      an extra hit, before dusk)
  *   Your opponent's spells cost N more today.         (attacker — a TOLL)
  *   Your relics cost N less.                       (attacker — a FORGE; it
+ *                                                      lasts: a Legendary Effect)
+ *   Creatures you cast arrive with a +1/+1 counter.   (attacker — a BLESSING; it
  *                                                      lasts: a Legendary Effect)
  *   Your relics can be used again today.           (attacker — a REWIND)
  *   Cast the last spell you cast this week again, for free.   (a creature's
@@ -178,25 +185,31 @@ export type SiegeEffect =
   | { kind: 'damage'; amount: number; any?: true }
   /** The creature that prints the line has a keyword for the day (a trigger). */
   | { kind: 'gain'; keyword: SiegeKeyword }
-  /** An enemy creature shrinks for the day (dead at 0 defence). */
-  | { kind: 'weaken'; attack: number; defence: number }
-  /** An enemy creature dies — optionally only a small one. */
-  | { kind: 'destroy'; maxAttack?: number; maxDefence?: number }
+  /** An enemy creature shrinks for the day (dead at 0 defence). `it` — an
+   *  `It …` line: it aims at the creature the line before it picked. */
+  | { kind: 'weaken'; attack: number; defence: number; it?: true }
+  /** An enemy creature dies — optionally only a small one, or
+   *  (`countered`) only one that holds a +X/+Y counter. */
+  | { kind: 'destroy'; maxAttack?: number; maxDefence?: number; countered?: true }
   /** An enemy creature does not attack today — optionally only a small one. */
   | { kind: 'freeze'; maxAttack?: number }
-  /** One of my creatures grows for the day. */
-  | { kind: 'pump'; attack: number; defence: number }
+  /** One of my creatures grows for the day. `it` — an `It …` line: it aims
+   *  at the creature the line before it picked. */
+  | { kind: 'pump'; attack: number; defence: number; it?: true }
   /** One of my creatures grows for good. */
   | { kind: 'counter'; attack: number; defence: number }
-  /** One of my creatures has a keyword for the day. */
-  | { kind: 'grant'; keyword: SiegeKeyword }
+  /** One of my creatures has a keyword for the day — `countered`: only one
+   *  that holds a +X/+Y counter. `it` — an `It …` line: it aims at the
+   *  creature the line before it picked. */
+  | { kind: 'grant'; keyword: SiegeKeyword; countered?: true; it?: true }
   /** The defended castle's wall rises (permanent). */
   | { kind: 'wall'; defence: number }
   /** The castle's wall is hit directly — the enemy's (an attacker only),
    *  or with `whoever` THE castle, even when its own defender casts it. */
   | { kind: 'ram'; damage: number; whoever?: true }
-  /** My host (or its named subtypes) grows for the day. */
-  | { kind: 'buff'; attack: number; defence: number; subTypes: string[] | null }
+  /** My host (or its named subtypes, or — `countered` — those that hold a
+   *  +X/+Y counter) grows for the day. */
+  | { kind: 'buff'; attack: number; defence: number; subTypes: string[] | null; countered?: true }
   /** My host (or its named subtypes) has a keyword for the day. */
   | { kind: 'keyword'; keyword: SiegeKeyword; subTypes: string[] | null }
   /** Tokens join my board. */
@@ -244,8 +257,9 @@ export type SiegeEffect =
    *  destroyed: the attacker frees one of theirs of its curses, the
    *  defender strips an enemy's boons. Never an equipment (a relic). */
   | { kind: 'break' }
-  /** FRENZY — one of my creatures attacks for double today and dies at dusk. */
-  | { kind: 'frenzy' }
+  /** FRENZY — one of my creatures attacks for double today and dies at dusk.
+   *  `it` — an `It …` line: it aims at the creature the line before it picked. */
+  | { kind: 'frenzy'; it?: true }
   /** A COUNTERSPELL — it waits for the opponent's next turn: the first
    *  card of that kind they cast is paid, spent and does nothing (a
    *  `spell` is every cast that is not a creature). */
@@ -262,9 +276,17 @@ export type SiegeEffect =
   /** A TOLL — my opponent's spells cost more for the rest of today (the
    *  attacker's: it is laid before the defender's turn). */
   | { kind: 'toll'; amount: number }
+  /** A SUPPRESS — the enemy CASTLE's bonus is disabled: its one line does
+   *  nothing. `for good` — for the rest of the week; else for the day (a
+   *  `Breach:` line resolves at dusk, so its day is the NEXT one — that
+   *  night's thorns and rebuild included). */
+  | { kind: 'suppress'; forGood?: true }
   /** A FORGE — my relics cost less, for the week: a LASTING effect, so
    *  a Legendary Effect's line (like the ramp). */
   | { kind: 'forge'; amount: number }
+  /** A BLESSING — every creature I cast arrives with a +N/+N counter, for
+   *  the week: a LASTING effect, so a Legendary Effect's line. */
+  | { kind: 'blessing'; amount: number }
   /** A REWIND — my relics that were used today can be used again. */
   | { kind: 'rewind' }
   /** THE REPEAT — the last spell or event I cast this week resolves
@@ -385,6 +407,12 @@ function parseCityBonus(t: string): SiegeCityBonus | null {
  *  `any` the same, but the attacker may leave it out — it hits the castle. */
 export type SiegeTarget = 'foe' | 'own' | 'either' | 'any' | 'fallen' | 'none';
 
+/** An `It …` line — it shares the creature the targeted line before it
+ *  picked ("Target creature gets +2/+0 today. / It gains flying today."):
+ *  one target for both lines. */
+export const siegeEffectIsIt = (effect: SiegeEffect): boolean =>
+  (effect as { it?: true }).it === true;
+
 export function siegeEffectTarget(effect: SiegeEffect): SiegeTarget {
   switch (effect.kind) {
     case 'damage':
@@ -429,15 +457,18 @@ export const SIEGE_EFFECT_TEMPLATES: { text: string; target: SiegeTarget; note: 
   { text: 'Target creature gets -2/-1 today.', target: 'foe', note: 'dies at 0 defence' },
   { text: 'Destroy target creature.', target: 'foe', note: 'unconditional removal — expensive' },
   { text: 'Destroy target creature with attack 2 or less.', target: 'foe', note: 'reads printed stats; also "with defence N or less"' },
+  { text: 'Destroy target creature with a +1/+1 counter.', target: 'foe', note: 'a kill for a creature that has GROWN (any +X/+Y counter) — dead against a host without counters, so cheap for a kill: 2 mana, 3 with an untargeted second line' },
   { text: 'Freeze target creature.', target: 'foe', note: 'it does not attack today — cheap, and as good as a kill on Sunday; not on a flyer' },
   { text: 'Freeze target creature with attack 2 or less.', target: 'foe', note: 'reads printed stats' },
   { text: 'Target creature gets +2/+2 today.', target: 'own', note: 'until dusk' },
   { text: 'Put a +1/+1 counter on target creature.', target: 'own', note: 'permanent' },
   { text: 'Target creature gains flying today.', target: 'own', note: 'flying, ranged, deadly or overrun — every other keyword is printed only' },
+  { text: 'Target creature with a +1/+1 counter gains dual attack today.', target: 'own', note: 'the same for a creature that has GROWN (any +X/+Y counter) — and it may give dual attack (double damage to the castle that day, on any day) or focussed strike as well. The one line a relic may aim: "Use: Target creature with a +1/+1 counter gains dual attack today." Nothing without a source of counters' },
   { text: 'Your castle gains 2 defence.', target: 'none', note: 'permanent wall; does nothing while attacking' },
   { text: 'Deal 2 damage to the enemy castle.', target: 'none', note: 'does nothing while defending' },
   { text: 'Deal 2 damage to the castle.', target: 'none', note: 'hits the defended castle whoever casts it — a price for the defender, a gift for the attacker' },
   { text: 'Your host gets +1/+1 today.', target: 'none', note: 'all my creatures; or a subtype: "Your Soldiers get +1/+1 today."' },
+  { text: 'Your creatures with a +1/+1 counter get +2/+0 today.', target: 'none', note: 'the host buff for those that have GROWN (any +X/+Y counter) — refused with none' },
   { text: 'Your host gains overrun today.', target: 'none', note: 'or a subtype: "Your Knights gain flying today."' },
   { text: 'Put a 1/1 Soldier token onto your board.', target: 'none', note: 'counts: a, two, three; any A/D and label' },
   { text: 'Gain 1 Empire mana today.', target: 'none', note: 'factions: Gaian, Dark Legion, Red Banner, House of Nobles, Empire' },
@@ -460,7 +491,9 @@ export const SIEGE_EFFECT_TEMPLATES: { text: string; target: SiegeTarget; note: 
   { text: 'Exchange your hand with your sideboard.', target: 'none', note: 'the EXCHANGE, both roles — every card of the hand not cast yet goes to the sideboard, the whole sideboard comes to hand; for this week only. Card advantage when the hand is nearly empty. One card in the set; nothing without a sideboard' },
   { text: 'Your host hits the castle now.', target: 'none', note: 'attacker only — the CHARGE: every creature that would hit at dusk hits at once (the city\'s moat, pass, palisade, calm and ward apply), and again at dusk. No Breach, no thorns. A second dusk: rare, and never cheap for what it does' },
   { text: 'Your opponent\'s spells cost 1 more today.', target: 'none', note: 'attacker only — a TOLL: every spell the defender casts for the rest of the day costs N more (tolls add up; never a creature or a relic). A relic\'s line' },
+  { text: 'The enemy castle\'s bonus is disabled today.', target: 'none', note: 'attacker only — a SUPPRESS: the city\'s ONE line (a moat, a palisade, thorns, the income …) does nothing. From a cast or an ability: to dusk. From a Breach: line — it resolves at dusk, so it holds through the whole NEXT day, to its dusk, that night\'s thorns and rebuild included. "… for good": the rest of the week. Refused, unpaid, against a city with no line, or with it already off' },
   { text: 'Your relics cost 1 less.', target: 'none', note: 'attacker only — a FORGE: it LASTS, so it is a Legendary Effect\'s line (the caster\'s one slot — instead of a ramp, never beside one). Every relic and equipment I cast costs N less, from the cast on' },
+  { text: 'Creatures you cast arrive with a +1/+1 counter.', target: 'none', note: 'attacker only — a BLESSING: it LASTS, so it is a Legendary Effect\'s line (the caster\'s one slot — instead of a ramp, never beside one). Creatures that are CAST, never a token, a copy or a revived one; the counter is for good' },
   { text: 'Your relics can be used again today.', target: 'none', note: 'attacker only — a REWIND: every relic of mine that was used today is ready again (not equipment, not a creature\'s ability). One more use, once: a spell line or a relic\'s "Sacrifice:"' },
   { text: 'Target creature hits the castle now.', target: 'own', note: 'attacker only — the charge for ONE creature: it hits at once as it would at dusk, and again at dusk. Strong on a big body: an ability used once, or a dear spell' },
   { text: 'Return target creature to your hand.', target: 'own', note: 'attacker only — one of MY creatures comes back with its card, to be cast (and paid) again: its Arrival once more, or out of a sweeper\'s way. Counters and attached enchantments are lost' },
@@ -538,6 +571,7 @@ function parseEffect(t: string): SiegeEffect | null {
   if (m) return { kind: 'damage', amount: Number(m[1]) };
   m = t.match(/^target creature gets -(\d+)\/-(\d+) today$/);
   if (m) return { kind: 'weaken', attack: Number(m[1]), defence: Number(m[2]) };
+  if (t === 'destroy target creature with a +1/+1 counter') return { kind: 'destroy', countered: true };
   m = t.match(/^destroy target creature(?: with (attack|defence) (\d+) or less)?$/);
   if (m) {
     if (!m[1]) return { kind: 'destroy' };
@@ -551,6 +585,8 @@ function parseEffect(t: string): SiegeEffect | null {
   if (m) return { kind: 'counter', attack: Number(m[1]), defence: Number(m[2]) };
   m = t.match(new RegExp(`^target creature gains ${KEYWORD} today$`));
   if (m) return { kind: 'grant', keyword: m[1] as SiegeKeyword };
+  m = t.match(new RegExp(`^target creature with a \\+1/\\+1 counter gains ${KEYWORD} today$`));
+  if (m) return { kind: 'grant', keyword: m[1] as SiegeKeyword, countered: true };
   m = t.match(/^your castle gains (\d+) defence$/);
   if (m) return { kind: 'wall', defence: Number(m[1]) };
   m = t.match(/^deal (\d+) damage to the enemy castle$/);
@@ -612,6 +648,12 @@ function parseEffect(t: string): SiegeEffect | null {
   if (t === 'your host hits the castle now') return { kind: 'charge' };
   m = t.match(/^your opponent['’]s spells cost (\d+) more today$/);
   if (m) return { kind: 'toll', amount: Number(m[1]) };
+  if (t === 'the enemy castle\'s bonus is disabled today') return { kind: 'suppress' };
+  if (t === 'the enemy castle\'s bonus is disabled for good') return { kind: 'suppress', forGood: true };
+  m = t.match(/^your creatures with a \+1\/\+1 counter get \+(\d+)\/\+(\d+) today$/);
+  if (m) return { kind: 'buff', attack: Number(m[1]), defence: Number(m[2]), subTypes: null, countered: true };
+  m = t.match(/^creatures you cast arrive with a \+(\d+)\/\+\1 counter$/);
+  if (m) return { kind: 'blessing', amount: Number(m[1]) };
   m = t.match(/^your relics cost (\d+) less$/);
   if (m) return { kind: 'forge', amount: Number(m[1]) };
   if (t === 'your relics can be used again today') return { kind: 'rewind' };
@@ -639,6 +681,8 @@ function parseLasting(t: string): SiegeLastingEffect | null {
 /** Why a parsed effect is not allowed on any card (null = it is). */
 function effectIssue(effect: SiegeEffect): string | null {
   if (effect.kind !== 'grant' && effect.kind !== 'keyword' && effect.kind !== 'attach keyword') return null;
+  // a creature that has GROWN may be given what a creature may gain by itself
+  if (effect.kind === 'grant' && effect.countered && GAINABLE.includes(effect.keyword)) return null;
   if (PRINTED_KEYWORDS.includes(effect.keyword)) return `${effect.keyword} is printed on a creature — it cannot be granted`;
   if (ARRIVAL_KEYWORDS.includes(effect.keyword)) return `${effect.keyword} is for the day a creature arrives — it cannot be granted`;
   return null;
@@ -655,6 +699,8 @@ const CHARGE_ONCE = 'a relic charges once — the charge is a "Sacrifice:" line,
 /** A FORGE lasts — it is a Legendary Effect's line, never a creature's or
  *  a relic's. */
 const FORGE_ONLY = 'cheaper relics last — a Legendary Effect\'s line only';
+/** … and so does a BLESSING. */
+const BLESSING_ONLY = 'a blessing lasts — a Legendary Effect\'s line only';
 /** A REWIND is one more use, once: a spell's line or a relic's
  *  `Sacrifice:` — never a `Use:` (two uses every day) or a creature's. */
 const REWIND_ONCE = 'a rewind is one more use, once — a spell line or a relic\'s "Sacrifice:" only';
@@ -663,7 +709,8 @@ const REWIND_ONCE = 'a rewind is one more use, once — a spell line or a relic\
  *  dead one (Fallen) leaves no body to copy or to grow. */
 const ofMe = (effect: SiegeEffect): boolean => effect.kind === 'grow' || effect.kind === 'perish' || effect.kind === 'gain' || (effect.kind === 'copy' && !!effect.me);
 const ME_ONLY = '"me" is the creature that prints the line — an Arrival, a Wounded or a Breach line only';
-/** What a creature may gain for the day by its own line. */
+/** What a creature may gain for the day by its own line — or be given once
+ *  it has grown. */
 const GAINABLE: SiegeKeyword[] = ['dual attack', 'focussed strike', 'overrun', 'flying', 'ranged', 'deadly'];
 
 const REPEAT_ONLY = 'the repeat is a creature\'s ability — a "Once:", "Use:" or "Sacrifice:" line only';
@@ -683,7 +730,9 @@ export function siegeEffectSummary(effect: SiegeEffect): string {
     case 'weaken':
       return `a creature gets −${effect.attack}/−${effect.defence} today`;
     case 'destroy':
-      return effect.maxAttack != null
+      return effect.countered
+        ? 'destroy a creature with a +1/+1 counter'
+        : effect.maxAttack != null
         ? `destroy a creature with attack ${effect.maxAttack} or less`
         : effect.maxDefence != null
           ? `destroy a creature with defence ${effect.maxDefence} or less`
@@ -695,13 +744,13 @@ export function siegeEffectSummary(effect: SiegeEffect): string {
     case 'counter':
       return `+${effect.attack}/+${effect.defence} counter`;
     case 'grant':
-      return `a creature gains ${effect.keyword} today`;
+      return `a creature${effect.countered ? ' with a +1/+1 counter' : ''} gains ${effect.keyword} today`;
     case 'wall':
       return `castle wall +${effect.defence}`;
     case 'ram':
       return effect.whoever ? `${effect.damage} damage to the castle` : `${effect.damage} damage to the enemy castle`;
     case 'buff':
-      return `${who(effect.subTypes)} +${effect.attack}/+${effect.defence} today`;
+      return `${effect.countered ? 'your creatures with a +1/+1 counter' : who(effect.subTypes)} +${effect.attack}/+${effect.defence} today`;
     case 'keyword':
       return `${who(effect.subTypes)} ${effect.subTypes ? 'gain' : 'gains'} ${effect.keyword} today`;
     case 'token':
@@ -748,8 +797,12 @@ export function siegeEffectSummary(effect: SiegeEffect): string {
       return 'your host hits the castle now';
     case 'toll':
       return `the opponent's spells cost ${effect.amount} more today`;
+    case 'suppress':
+      return effect.forGood ? 'the enemy castle\'s bonus is disabled, for good' : 'the enemy castle\'s bonus is disabled today';
     case 'forge':
       return `your relics cost ${effect.amount} less`;
+    case 'blessing':
+      return `creatures you cast arrive with a +${effect.amount}/+${effect.amount} counter`;
     case 'rewind':
       return 'your relics can be used again today';
     case 'repeat':
@@ -842,9 +895,9 @@ export function isSiegeLegendary(card: { types: string[]; subTypes: string[] }):
   return card.subTypes.includes(SIEGE_LEGENDARY) && !card.types.includes('Creature') && !card.types.includes('City') && !card.types.includes('Relic');
 }
 
-/** The lasting effects a Legendary Effect may carry: the ramp, and the
- *  forge (cheaper relics). */
-export const isSiegeLegendaryEffect = (effect: SiegeEffect): boolean => effect.kind === 'income' || effect.kind === 'forge';
+/** The lasting effects a Legendary Effect may carry: the ramp, the forge
+ *  (cheaper relics) and the blessing (counters on what I cast). */
+export const isSiegeLegendaryEffect = (effect: SiegeEffect): boolean => effect.kind === 'income' || effect.kind === 'forge' || effect.kind === 'blessing';
 
 /** What is wrong with a card as a Legendary Effect, or as a spell that is
  *  none: a lasting ramp on a spell IS a Legendary Effect, and a Legendary
@@ -856,7 +909,7 @@ export function siegeLegendaryIssue(card: { types: string[]; subTypes: string[];
   const { effects } = siegeScriptOf(card);
   const lasting = effects.filter(isSiegeLegendaryEffect);
   if (isSiegeLegendary(card)) {
-    return effects.length > 0 && lasting.length === effects.length ? null : 'a Legendary Effect carries only lasting effects ("Your city gives N more mana each day.", "Your relics cost N less.")';
+    return effects.length > 0 && lasting.length === effects.length ? null : 'a Legendary Effect carries only lasting effects ("Your city gives N more mana each day.", "Your relics cost N less.", "Creatures you cast arrive with a +1/+1 counter.")';
   }
   return lasting.length > 0 ? 'a spell whose effect lasts is a Legendary Effect' : null;
 }
@@ -932,6 +985,7 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
         else if (effect.kind === 'exchange' || effect.kind === 'charge') issue(SPELL_ONLY);
         else if (ofMe(effect)) issue(ME_ONLY);
         else if (effect.kind === 'forge') issue(FORGE_ONLY);
+        else if (effect.kind === 'blessing') issue(BLESSING_ONLY);
         else if (effect.kind === 'rewind') issue(REWIND_ONCE);
         else if (script.head) issue('a creature has one ability');
         else {
@@ -959,6 +1013,7 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
         else if (effect.kind === 'neutralise' && when !== 'arrival') issue('a counterspell is cast — a spell line or an Arrival');
         else if (isSpellOnly(effect)) issue(SPELL_ONLY);
         else if (effect.kind === 'forge') issue(FORGE_ONLY);
+        else if (effect.kind === 'blessing') issue(BLESSING_ONLY);
         else if (effect.kind === 'rewind') issue(REWIND_ONCE);
         else if (effect.kind === 'repeat') issue(REPEAT_ONLY);
         else if (ofMe(effect) && when === 'fallen') issue(ME_ONLY);
@@ -1008,12 +1063,13 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
       const effect = parseEffect(head ? head[2]! : t);
       if (!effect) issue('unknown effect');
       else if (effectIssue(effect)) issue(effectIssue(effect)!);
-      else if (siegeEffectTarget(effect) !== 'none') issue('a relic cannot target');
+      else if (siegeEffectTarget(effect) !== 'none' && effect.kind !== 'grant') issue('a relic cannot target — but to give one of my creatures a keyword');
       else if (ofMe(effect)) issue(ME_ONLY);
       else if (effect.kind === 'neutralise') issue('a counterspell is cast — a spell line or an Arrival');
       else if (effect.kind === 'exchange') issue(SPELL_ONLY);
       else if (effect.kind === 'charge' && !script.sacrifice) issue(CHARGE_ONCE);
       else if (effect.kind === 'forge') issue(FORGE_ONLY);
+      else if (effect.kind === 'blessing') issue(BLESSING_ONLY);
       else if (effect.kind === 'rewind' && !script.sacrifice) issue(REWIND_ONCE);
       else if (effect.kind === 'repeat') issue(REPEAT_ONLY);
       else script.use.push(effect);
@@ -1040,7 +1096,12 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
       continue;
     }
 
-    const effect = parseEffect(t);
+    // an IT line — it stays on the creature the targeted line before it
+    // picked ("Target creature gets +2/+0 today. / It gains flying today."):
+    // ONE creature for both lines, where a second "Target creature" line
+    // asks for its own pick
+    const it = t.match(/^(?:it|that creature) (.+)$/);
+    const effect = parseEffect(it ? `target creature ${it[1]}` : t);
     if (!effect) {
       issue('unknown effect');
       continue;
@@ -1055,6 +1116,19 @@ export function siegeScriptOf(card: { types: string[]; ruleText: string }): Sieg
     }
     if (effect.kind === 'repeat') {
       issue(REPEAT_ONLY);
+      continue;
+    }
+    if (it) {
+      const aim = siegeEffectTarget(effect);
+      const before = script.effects[script.effects.length - 1];
+      if (aim === 'none' || aim === 'any' || aim === 'either') {
+        issue('an "It" line aims at the creature the targeted line before it picked');
+      } else if (!before || isSiegeLasting(before) || siegeEffectIsIt(before) || siegeEffectTarget(before) === 'none') {
+        issue('an "It" line needs a targeted line before it');
+      } else {
+        (effect as { it?: true }).it = true;
+        script.effects.push(effect);
+      }
       continue;
     }
     script.effects.push(effect);
@@ -1103,6 +1177,17 @@ const woundedRule = (line: string): string => {
   return `When I am dealt damage and live.${gained && GAINED_RULE[gained] ? ` ${GAINED_RULE[gained]}` : ''}`;
 };
 
+/** What a keyword given to a GROWN creature does that day — its print's
+ *  rule speaks of the day a creature arrives. */
+const GRANTED_RULE: Partial<Record<SiegeKeyword, string>> = {
+  'dual attack': 'It deals double damage to the castle that day.',
+  'focussed strike': 'Its damage to the castle cannot be prevented that day.',
+};
+const grantedRule = (line: string): string => {
+  const keyword = line.match(/with a \+1\/\+1 counter gains ([a-z ]+) today\.?$/i)?.[1]?.toLowerCase() as SiegeKeyword | undefined;
+  return (keyword && GRANTED_RULE[keyword]) ?? '';
+};
+
 /**
  * A card's rules text as it is PRINTED — on the rendered card and in the
  * card popover alike: every keyword on its own line with its one-line
@@ -1134,6 +1219,6 @@ export function siegeTextLines(card: { types: string[]; subTypes?: string[]; rul
       head: k.charAt(0).toUpperCase() + k.slice(1),
       rule: SIEGE_KEYWORD_RULES[k as SiegeKeyword] ?? '',
     })),
-    ...rest.filter((line) => !isPactLine(line)).map((line) => ({ head: line, rule: isCreature ? woundedRule(line) : '' })),
+    ...rest.filter((line) => !isPactLine(line)).map((line) => ({ head: line, rule: (isCreature ? woundedRule(line) : '') || grantedRule(line) })),
   ];
 }
